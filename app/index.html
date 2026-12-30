@@ -16,6 +16,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.files-off .needs-files,.rec-off .needs-rec{display:none!important}
+#saveBar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);background:#fbf3e1;color:var(--ink);border:1px solid #e3cf9d;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 6px 24px rgba(13,36,35,.14)}
 html,body{max-width:100%;overflow-x:clip}
 .head,h1,h2,h3,nav button,.btn,.box,.tabs button,.pill,.cardhead b,.roleline b,.tl b,.action-title b,.mail-main b,.chip{font-family:Archivo,system-ui,sans-serif;font-stretch:108%}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -151,7 +153,7 @@ textarea{min-height:96px;resize:vertical}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .toolbar .grow{flex:1;min-width:180px}
 .toolbar select{width:auto;min-width:170px}
-.tablewrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.tablewrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:normal;word-break:normal;hyphens:none}
 .locline{display:block;margin-top:2px}
@@ -162,7 +164,7 @@ th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spac
 tr:last-child td{border-bottom:0}
 tr.detailrow td{background:var(--bg)}
 td .btnrow{gap:6px;flex-wrap:wrap}
-td.actions{white-space:nowrap}td.actions .btnrow{flex-wrap:nowrap}td.actions .small-btn{padding:7px 10px}td.actions .iconbtn{padding:7px}
+th,td{padding:12px 9px}td select.compact{max-width:none;font-size:13px;padding:6px 4px 6px 6px}td.actions{white-space:nowrap}td.actions .btnrow{flex-wrap:nowrap;gap:4px}td.actions .small-btn{padding:7px 10px}td.actions .iconbtn{padding:7px}
 .actionitem{display:flex;gap:12px;align-items:flex-start}
 .actionitem .grow{flex:1;min-width:0}
 .actionitem.done .action-title{text-decoration:line-through;color:var(--dim)}
@@ -210,7 +212,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 .settings-grid .full{grid-column:1/-1}
 
 /* ---------- table stacks earlier: 7 columns do not fit beside the rail ---------- */
-@media(max-width:1024px){
+@media(max-width:1279px){
   table,thead,tbody,tr,td{display:block;width:100%}
   thead{display:none}
   tr{border-bottom:1px solid var(--border);padding:10px 0}
@@ -308,7 +310,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
         <div id="all"></div>
       </div>
 
-      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes, recordings, transcripts and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show ↓</button></div></div></div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes,<span class="needs-files"> recordings,</span> transcripts and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show ↓</button></div></div></div>
       <div class="section-body" id="notesSection" style="margin-top:14px">
         <div id="interviewNotes"></div>
       </div>
@@ -339,7 +341,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
       <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" oninput="renderKit()">
 
       <div class="row" style="margin-top:26px">
-        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. Upload a PDF, DOC, DOCX, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), paste the text, or both — and note which version you sent with each job. Files are stored separately from your tracker data; if storage is full you will be told and nothing will pretend to save. Storage only; no tailoring.</p></div>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. <span class="needs-files">Upload a PDF, DOC, DOCX, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text below it.</span> Keep the text here so you can copy it in one tap, and note which version you sent with each job.</p></div>
         <button class="btn primary small-btn" type="button" onclick="openKitForm('resume')">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
@@ -412,7 +414,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
       </div>
       <div class="card">
         <h3>Backup</h3>
-        <p class="muted">Copy a backup of your tracker data — applications, actions, notes and transcripts, feed, Kit text and settings, plus the names and sizes of your files and recordings. <b>Uploaded files and recording audio are not included</b> in the copied backup; download those separately from Kit, Feed or the interview note if you want copies.</p>
+        <p class="muted">Copy a backup of your tracker data — applications, actions, notes and transcripts, feed, Kit text and settings.<span class="needs-files"> <b>Uploaded files and recordings are not included.</b> Download those from Kit, Feed or the interview note if you want copies.</span></p>
         <div class="btnrow"><button class="btn" type="button" onclick="copyBackup()">Copy a backup</button></div>
       </div>
     </section>
@@ -421,6 +423,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
 
+<div id="saveBar" role="status" hidden><span id="saveBarText"></span><button class="btn small-btn" type="button" id="saveBarBtn" onclick="saveBarAction()">Try now</button></div>
 <div class="overlay" id="askBox" role="alertdialog" aria-modal="true" aria-labelledby="askText" style="z-index:55">
   <div class="modal" style="max-width:440px">
     <p id="askText" style="font-size:17px"></p>
@@ -532,7 +535,47 @@ function load(){
     return base;
   }catch(e){ return emptyState(); }
 }
+/* INSTALLER: if the Space saves over the network, set SPACE_SAVE and change nothing else here:
+     const SPACE_SAVE = async (json) => { ...store json; throw if it was refused... };
+   Throw an error whose .code is "stale" when the stored copy is newer than the one this page
+   loaded (for example Muse has just imported emails). The page then stops saving and asks for a reload.
+   Saves go one at a time and only the latest is sent, so older data never lands on newer data. */
+const SPACE_SAVE = null;
+const SAVE_RETRY_MS = 5000;
+let saveQueue = null, saveBusy = false, saveStale = false, saveRetryTimer = null, saveSlowTimer = null;
+function saveBar(text, button){
+  document.getElementById("saveBar").hidden = !text;
+  document.getElementById("saveBarText").textContent = text || "";
+  const b = document.getElementById("saveBarBtn"); b.textContent = button || ""; b.hidden = !button;
+}
+function saveBarAction(){ if(saveStale) location.reload(); else pumpSave(); }
+async function pumpSave(){
+  if(saveBusy || saveStale || saveQueue === null) return;
+  clearTimeout(saveRetryTimer); saveBusy = true;
+  saveSlowTimer = setTimeout(() => saveBar("Not saved yet. Still saving, so keep this page open."), 1500);
+  try{
+    while(saveQueue !== null){
+      const json = saveQueue; saveQueue = null;
+      try{ await SPACE_SAVE(json); }
+      catch(e){ if(saveQueue === null) saveQueue = json; throw e; } // a newer change waiting wins
+    }
+    saveBar("");
+  }catch(e){
+    if(e && e.code === "stale"){
+      saveStale = true;
+      saveBar("Your last change was not saved: this tracker was updated somewhere else. Reload, then make it again.", "Reload");
+    }else{
+      saveBar("Not saved yet. Keep this page open while it tries again.", "Try now");
+      saveRetryTimer = setTimeout(pumpSave, SAVE_RETRY_MS);
+    }
+  }finally{ clearTimeout(saveSlowTimer); saveBusy = false; }
+}
+window.addEventListener("beforeunload", ev => { if(!saveStale && (saveBusy || saveQueue !== null)){ ev.preventDefault(); ev.returnValue = ""; } });
 function save(){
+  if(SPACE_SAVE){
+    if(saveStale) return false;
+    saveQueue = JSON.stringify(state); pumpSave(); return true;
+  }
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
   catch(e){ return false; /* storage full/blocked: EVERY caller must check this, undo, and say it was not saved */ }
 }
@@ -577,6 +620,13 @@ const readAs = (file, how) => new Promise((resolve, reject) => {
    far larger than localStorage, but never guaranteed; a put can still fail,
    and every caller must then say so and keep/offer the file, never drop it.
    INSTALLER: replace these three functions with the Space's file storage. */
+/* INSTALLER: leave these on only if the matching check in INSTALL.md step 5 passed
+   in this Space. Off hides the buttons and the wording; pasted text and typed notes
+   still work, and files already stored can still be opened. */
+const FILES_ON = true;       // résumé files and audio upload
+const RECORDING_ON = true;   // microphone recording (also needs FILES_ON)
+document.documentElement.classList.toggle("files-off", !FILES_ON);
+document.documentElement.classList.toggle("rec-off", !FILES_ON || !RECORDING_ON);
 const RESUME_MAX_MB = 10, AUDIO_MAX_MB = 15;
 const RECORD_BITRATE = 32000; // 32 kbps speech: ~4 KB/s, so 15 MB is about an hour, not 17 minutes
 const RECORD_MAX_SECONDS = Math.floor(AUDIO_MAX_MB * MB * 8 / RECORD_BITRATE * 0.92);
@@ -1071,6 +1121,7 @@ function copyNoteField(id, fieldName, label){
 function downloadNoteAudio(id){ const n = byId(state.notes, id); if(n) downloadFile(n.audio); }
 const fmtClock = sec => `${String(Math.floor(sec / 60)).padStart(2,"0")}:${String(Math.floor(sec % 60)).padStart(2,"0")}`;
 function noteStatus(msg){ const el = document.getElementById("noteRecStatus"); if(el) el.textContent = msg; }
+const REC_IDLE = FILES_ON && RECORDING_ON ? "Tick the consent box to record or upload audio." : "Tick the consent box to upload audio.";
 function toggleNoteRecorder(){
   const on = document.getElementById("noteConsent").checked;
   for(const id of ["noteRecordBtn","noteAudioFile","noteLiveTranscribe"]){
@@ -1081,8 +1132,8 @@ function toggleNoteRecorder(){
     noteStatus("Consent unticked, so recording stopped. What was recorded is kept below — preview, download or remove it. Tick consent again to record more.");
     return;
   }
-  noteStatus(on ? `Ready. Record (about ${Math.floor(RECORD_MAX_SECONDS / 60)} minutes max at low speech quality), or upload audio (max ${AUDIO_MAX_MB} MB).`
-                : "Tick the consent box to record or upload audio.");
+  noteStatus(on && !(FILES_ON && RECORDING_ON) ? `Ready. Upload audio (max ${AUDIO_MAX_MB} MB).` : on ? `Ready. Record (about ${Math.floor(RECORD_MAX_SECONDS / 60)} minutes max at low speech quality), or upload audio (max ${AUDIO_MAX_MB} MB).`
+                : REC_IDLE);
 }
 function setNoteAudioDraft(audio, msg){
   noteAudioDraft = audio;
@@ -1127,6 +1178,7 @@ function startLiveTranscription(){
   try{ recognition.start(); }catch(e){ recognition = null; }
 }
 async function startRecording(){
+  if(!FILES_ON || !RECORDING_ON) return formError("Recording is switched off in this tracker.");
   if(!document.getElementById("noteConsent").checked) return formError("Confirm everyone consented before recording.");
   if(!navigator.mediaDevices || !window.MediaRecorder) return formError("Recording is not supported in this browser. Upload audio instead.");
   const session = noteSession;
@@ -1206,29 +1258,29 @@ function openNoteForm(id, app){
       ${field("Company / role *", textIn("title", v.title, "Company · Role"))}
       ${field("Date", dateIn("date", v.date))}
       ${field("Notes", areaIn("body", v.body, "Questions asked, how it went, what to prepare next…"), true)}
-      ${field("Transcript", `<textarea name="transcript" id="noteTranscript" placeholder="Type or paste a transcript. Uploaded audio is not transcribed automatically.">${esc(v.transcript || "")}</textarea>`, true)}
+      ${field("Transcript", `<textarea name="transcript" id="noteTranscript" placeholder="Type or paste a transcript.">${esc(v.transcript || "")}</textarea>`, true)}
       ${field("Prep brief", areaIn("prepBrief", v.prepBrief, "What to prepare before the next round…"), true)}
     </div>
-    <div class="recbox">
+    <div class="recbox needs-files">
       <h3>Recording</h3>
       <label class="checkline"><input type="checkbox" id="noteConsent" onchange="toggleNoteRecorder()">
         Everyone being recorded has consented to this recording, and recording is lawful where we are.</label>
-      <p class="muted small">No consent, no recording: the buttons below stay off until you tick that box.</p>
-      <label class="checkline"><input type="checkbox" id="noteLiveTranscribe" disabled>
+      <p class="muted small">The buttons below stay off until you tick that box.</p>
+      <label class="checkline needs-rec"><input type="checkbox" id="noteLiveTranscribe" disabled>
         Also transcribe live while recording (optional)</label>
-      <p class="muted small">${sr
+      <p class="muted small needs-rec">${sr
         ? "Live transcription uses your browser's speech service, which may process the audio online to turn it into text. It is off unless you tick it. Check the transcript before relying on it."
         : "Live transcription is not available in this browser, so that option is off. You can still record and type a transcript."}</p>
       <div class="btnrow">
-        <button class="btn small-btn" type="button" id="noteRecordBtn" disabled onclick="startRecording()">● Record</button>
+        <button class="btn small-btn needs-rec" type="button" id="noteRecordBtn" disabled onclick="startRecording()">● Record</button>
         <button class="btn small-btn primary" type="button" id="noteStopBtn" hidden onclick="stopRecording()">■ Stop</button>
-        <span class="timer" id="noteTimer">00:00</span>
+        <span class="timer needs-rec" id="noteTimer">00:00</span>
         <button class="btn small-btn" type="button" id="noteDownloadAudio" ${v.audio ? "" : "hidden"} onclick="downloadDraftAudio()">Download recording</button>
         <button class="btn small-btn danger" type="button" id="noteRemoveAudio" ${v.audio ? "" : "hidden"} onclick="removeNoteAudio()">Remove recording</button>
       </div>
-      <p class="muted small" id="noteRecStatus">Tick the consent box to record or upload audio.</p>
+      <p class="muted small" id="noteRecStatus">${REC_IDLE}</p>
       <p class="muted small">Recordings are stored separately from your tracker data, in your own Muse account when installed as a Space. If saving ever fails, this form stays open and you can download the recording instead of losing it.</p>
-      <label class="field"><span class="k">Or upload audio (max ${AUDIO_MAX_MB} MB · not transcribed automatically)</span>
+      <label class="field"><span class="k">Upload audio (max ${AUDIO_MAX_MB} MB · not transcribed automatically)</span>
         <input type="file" id="noteAudioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" disabled onchange="handleNoteAudioUpload(this)"></label>
       <p class="fileline" id="noteAudioLine">${v.audio ? `${esc(v.audio.name)} · ${esc(fmtSize(v.audio.size))}` : "No recording yet."}</p>
       <audio id="noteAudioPreview" controls ${v.audio && fileUrl(v.audio) ? `src="${esc(fileUrl(v.audio))}"` : "hidden"}></audio>
@@ -1417,7 +1469,7 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       ${kind === "answer" ? field("Group", selectIn("group", ANSWER_GROUPS, v.group || "About me"), true) : ""}
       ${field(kind === "resume" ? "Résumé text" : kind === "workday" ? "Text to paste into Workday" : "Answer",
         areaIn("content", v.content, "Paste the text here so you can copy it in one tap."), true)}
-      ${kind === "resume" ? `${field(`Upload file (PDF, DOC, DOCX, TXT or MD · max ${RESUME_MAX_MB} MB)`,
+      ${kind === "resume" ? `${!FILES_ON ? "" : field(`Upload file (PDF, DOC, DOCX, TXT or MD · max ${RESUME_MAX_MB} MB)`,
           `<input type="file" name="resumeFile" accept=".pdf,.doc,.docx,.txt,.md">
            <span class="muted small">${v.file ? `Current file: ${esc(v.file.name)} · ${esc(fmtSize(v.file.size))}. Choosing a new file replaces it.` : "Or paste the text above, or do both."} A TXT/MD upload also fills the résumé text.</span>`, true)}
         ${v.file ? `<label class="checkline full"><input type="checkbox" name="removeFile"> Remove the uploaded file (keep the text)</label>` : ""}
@@ -1492,7 +1544,7 @@ function kitCard(kind, item){
       <h3>${esc(item.title)}</h3><span>${kind==="resume"&&item.isDefault?'<span class="chip" style="background:var(--accent);color:#fff">Default</span> ':""}${item.group?`<span class="chip">${esc(item.group)}</span> `:""}${content?'<span class="chip grey">Text copy ready</span>':""}</span>
     </div>
     ${item.file ? `<p class="fileline"><b>${esc(item.file.name)}</b> · ${esc(fmtSize(item.file.size))}</p>` : ""}
-    ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">${item.file ? "File stored. Add text too if you want one-tap copy." : "No text yet — edit to upload a file or paste text in."}</p>`}
+    ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">${item.file ? "File stored. Add text too if you want one-tap copy." : "No text yet. Tap Edit to add it."}</p>`}
     <div class="btnrow">
       <button class="btn small-btn primary" type="button" onclick="copyKit('${kind}','${item.id}')">Copy text</button>
       ${kind === "resume" && !item.isDefault
@@ -1512,13 +1564,13 @@ async function previewKit(kind, id){
   else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
   else if(i.file) body = `<p class="muted">${esc(fileExt(i.file.name).toUpperCase())} files can't be previewed here. Download it to open it.</p>
     <p><button class="btn" type="button" onclick="downloadKitFile('${kind}','${i.id}')">Download ${esc(i.file.name)}</button></p>`;
-  else body = `<p class="muted">Nothing to preview yet — upload a file or paste text.</p>`;
+  else body = `<p class="muted">Nothing to preview yet. Tap Edit to add your text.</p>`;
   openModal(i.title, body, "Close", () => closeModal());
 }
 function copyKit(kind, id){
   const item = byId(kitList(kind), id);
   if(!item) return;
-  if(!item.content){ toast(item.file ? "No text to copy — download the file, or add text in Edit." : "Nothing to copy yet — upload a file or add the text first."); return; }
+  if(!item.content){ toast(item.file ? "No text to copy — download the file, or add text in Edit." : "Nothing to copy yet. Tap Edit to add the text first."); return; }
   copyText(item.content, `“${item.title}” copied`);
 }
 function renderKit(){
@@ -1768,7 +1820,7 @@ function renderAllApps(){
         <td data-label="Source">${esc(a.source || "—")}</td>
         <td data-label="Referral"><select class="compact" onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}">${REFERRALS.map(x=>`<option${x===normalizeReferral(a.referral)?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
         <td class="nolabel actions"><div class="btnrow">
-          ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Job link ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${icon("note")} Notes · ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
+          ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Link ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')" aria-label="Notes for ${esc(a.company)}: ${appNotes(a).length}" title="Notes">${icon("note")} ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
         </div></td>
       </tr>
       ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a)}</div></td></tr>` : ""}
@@ -1906,7 +1958,7 @@ function renderFeed(){
         <div class="btnrow"><button class="btn primary" type="button" onclick="saveFeedSettings()">Save feed settings</button>
         <button class="btn ink" type="button" onclick="openDailyScan()">Set up daily scan</button></div>
       </div>
-      <div class="card">
+      <div class="card${fr ? "" : " needs-files"}">
         <h3>Feed résumé version</h3>
         <p class="muted small">The version Muse scores Feed roles against. Stored separately from your Kit résumés, and separately from your tracker data. PDF or DOCX, max ${RESUME_MAX_MB} MB.</p>
         ${fr ? `<p class="fileline"><b>${esc(fr.name)}</b> · ${esc(fmtSize(fr.size))}${fr.uploadedAt ? " · added " + esc(fmtDate(fr.uploadedAt)) : ""}</p>
@@ -1914,7 +1966,7 @@ function renderFeed(){
         <button class="btn small-btn" type="button" onclick="downloadFile(state.feedResume)">Download</button>
         <button class="btn small-btn danger" type="button" onclick="deleteFeedResume()">Delete</button></div>`
         : `<p class="muted">No Feed résumé version yet.</p>`}
-        <label class="field" style="margin-top:14px"><span class="k">${fr ? "Replace with" : "Upload"} PDF / DOCX</span>
+        <label class="field needs-files" style="margin-top:14px"><span class="k">${fr ? "Replace with" : "Upload"} PDF / DOCX</span>
           <input type="file" id="feedResumeFile" accept=".pdf,.docx" onchange="uploadFeedResume(this)"></label>
       </div>
       <div class="card">

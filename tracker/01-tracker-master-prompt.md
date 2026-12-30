@@ -35,7 +35,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 - Settled items close and never resurrect. Action bullets (apply/submit/calendar) are never parsed as interview rounds.
 
 ### All applications
-- Company-first table: company bold first with location on its own line under it, role second; unknown role = "Role not stated in email" in muted text. Words never break mid-word; status/referral dropdowns are small; the table stacks at tablet width (≤1024px), before phone width, with no sideways scroll.
+- Company-first table: company bold first with location on its own line under it, role second; unknown role = "Role not stated in email" in muted text. Words never break mid-word; status/referral dropdowns are small; the table stacks at tablet width (≤1279px), before phone width, with no sideways scroll.
 - Columns: Company · Role · Date applied · Status · Source · Referral, plus Job link / Edit / Notes actions.
 - Search, a Filters button that shows how many filters are active — "Filters (n)" — with Clear filters (status/source/referral), and sort. Count line always matches rows shown. Show/Hide stays at the right edge of the collapsed All applications and Interview notes cards, including on phone.
 
