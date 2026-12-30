@@ -524,6 +524,25 @@ function normalizeApps(){
   if(changed && !save()){ state = JSON.parse(snap); warnNotSaved(); return false; }
   return changed;
 }
+const newTextId = () => "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+function ensureIds(base){
+  const seen = new Set();
+  const fixList = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object" && !Array.isArray(x) && Object.keys(x).length).map(x => {
+    let id = (typeof x.id === "string" && x.id.trim()) ? x.id : (typeof x.id === "number" && Number.isFinite(x.id) ? String(x.id) : "");
+    if(!id || seen.has(id)){ do{ id = newTextId(); }while(seen.has(id)); }
+    seen.add(id); x.id = id; return x;
+  });
+  base.apps = fixList(base.apps);
+  for(const a of base.apps) a.rounds = fixList(a.rounds);
+  base.actions = fixList(base.actions);
+  base.notes = fixList(base.notes);
+  for(const n of base.notes) if(typeof n.appId === "number" && Number.isFinite(n.appId)) n.appId = String(n.appId);
+  base.feed = fixList(base.feed);
+  base.kitResumes = fixList(base.kitResumes);
+  base.kitWorkday = fixList(base.kitWorkday);
+  base.kitAnswers = fixList(base.kitAnswers);
+  return base;
+}
 function load(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
@@ -540,7 +559,7 @@ function load(){
       if(!a.link && a.postingUrl) a.link = a.postingUrl;
       delete a.postingUrl;
     }
-    return base;
+    return ensureIds(base);
   }catch(e){ return emptyState(); }
 }
 /* INSTALLER: if the Space saves over the network, set SPACE_SAVE and change nothing else here:
