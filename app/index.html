@@ -23,7 +23,7 @@ html,body{max-width:100%;overflow-x:clip}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body{margin:0;font-size:14.5px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+body{margin:0;font-size:14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
@@ -33,14 +33,14 @@ a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
 nav{width:208px;flex:none;padding:20px 12px;background:var(--bg);border-right:1px solid var(--border);
   position:sticky;top:0;height:100vh}
 nav button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:12px;
-  font-weight:650;font-size:14.5px;color:var(--dim);margin-bottom:5px}
+  font-weight:650;font-size:14px;color:var(--dim);margin-bottom:5px}
 nav button .n{margin-left:auto;font:600 14px "IBM Plex Mono",ui-monospace,monospace}
 nav button:hover{background:var(--surface2)}
 nav button.active{background:var(--ink);color:#fff}
-main{flex:1;min-width:0;padding:22px 24px;max-width:1020px;margin:0 auto;width:100%}
+main{flex:1;min-width:0;padding:20px 24px;max-width:1020px;margin:0 auto;width:100%}
 section.page{display:none}
 section.page.active{display:block}
-h1{font-size:27px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
+h1{font-size:26px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
 h2{font-size:19px;font-weight:800;margin:26px 0 10px;letter-spacing:-.01em;color:var(--ink)}
 h2 .n{color:var(--teal);font-size:17px;font-weight:700;margin-left:6px}
 h3{font-size:15.5px;margin:0 0 6px;color:var(--ink)}
@@ -49,7 +49,7 @@ p{margin:8px 0}
 .small{font-size:13px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:8px 15px;font-weight:650;color:var(--ink)}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:7px;border:1px solid var(--border);background:var(--surface);border-radius:11px;padding:7px 13px;font-weight:650;color:var(--ink)}
 .btn svg.i{width:17px;height:17px}
 .btn.line{color:var(--teal);border-color:var(--teal)}
 .link{border:0;background:none;padding:8px 0;color:var(--teal);font-weight:600}
@@ -65,7 +65,7 @@ p{margin:8px 0}
 
 /* ---------- home hub boxes: 3 across at every width ---------- */
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 14px}
-.box{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px 16px;text-align:left;width:100%;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
+.box{position:relative;min-height:140px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 16px;text-align:left;width:100%;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
 .box:hover{border-color:#b9c8bb}
 .box .tile{width:34px;height:34px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;margin-bottom:8px;color:var(--teal)}
 .box .down{position:absolute;right:14px;top:16px;color:var(--teal)}
@@ -81,10 +81,10 @@ p{margin:8px 0}
 .mailrow .mail-main{color:var(--dim);display:flex;align-items:center;gap:14px}
 .mailrow .mail-main b{color:var(--ink)}
 .mailrow .mail-main svg{color:var(--teal)}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px 18px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:13px 16px;margin-bottom:11px}
 .inproc{padding:0;overflow:hidden}
 .inproc .detail{border-top:3px solid var(--accent);margin:0;padding:16px 22px 20px}
-.cardhead{display:flex;align-items:center;gap:12px;background:none;border:0;width:100%;text-align:left;padding:13px 18px}
+.cardhead{display:flex;align-items:center;gap:12px;background:none;border:0;width:100%;text-align:left;padding:12px 16px}
 .cardhead .title{flex:1;min-width:0;font-size:16px;overflow-wrap:anywhere;color:var(--ink)}
 .cardhead .title b{font-weight:700}
 .cardhead .step{display:block;color:var(--dim);font-size:14px;margin-top:3px}
@@ -172,7 +172,7 @@ th,td{padding:12px 9px}td select.compact{max-width:none;font-size:13px;padding:6
 
 /* ---------- feed one-liners / tab pills ---------- */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 15px;font-weight:700}
+.tabs button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:700}
 .tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .roleline{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:0;cursor:pointer;flex-wrap:wrap}
 .roleline .who{flex:1;min-width:180px;font-size:17px;color:var(--ink);overflow-wrap:anywhere}
@@ -193,7 +193,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 /* ---------- modal / toast ---------- */
 .overlay{position:fixed;inset:0;background:rgba(12,36,34,.5);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:50;overflow-y:auto}
 .overlay.open{display:flex}
-.modal{background:var(--surface);border-radius:20px;padding:24px;width:100%;max-width:640px;margin:auto 0}
+.modal{background:var(--surface);border-radius:18px;padding:20px;width:100%;max-width:640px;margin:auto 0}
 .modal h2{margin:0 0 16px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .formgrid .full{grid-column:1/-1}
@@ -235,7 +235,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   main{padding:18px 14px 110px}
   h1{font-size:22px}
   .boxes{gap:8px}
-  .box{padding:12px 10px;border-radius:16px}
+  .box{padding:12px 10px;border-radius:16px;min-height:104px}
   .box .tile{width:32px;height:32px;margin-bottom:8px}
   .box .down{right:8px;top:18px}
   .box b{font-size:20px}
@@ -273,8 +273,8 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
       <div class="row">
         <h1>Home</h1>
         <div class="btnrow">
-          <button class="btn" type="button" onclick="showPage('how')"><svg class="i"><use href="#i-help"/></svg>How to use</button>
-          <button class="btn primary" type="button" onclick="openAppForm()"><svg class="i"><use href="#i-plus"/></svg>Add a job</button>
+          <button class="btn" type="button" data-action="show-page" data-page="how"><svg class="i"><use href="#i-help"/></svg>How to use</button>
+          <button class="btn primary" type="button" data-action="open-app-form"><svg class="i"><use href="#i-plus"/></svg>Add a job</button>
         </div>
       </div>
 
@@ -282,7 +282,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 
       <div class="mailrow">
         <div class="mail-main" id="mailText">Gmail or Outlook · Not synced yet</div>
-        <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
+        <button class="btn line" type="button" data-action="open-sync"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
       </div>
 
       <h2 id="sec-inprocess">In process<span class="n" id="n-inprocess"></span></h2>
@@ -291,26 +291,26 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 
       <div class="row" style="margin-top:30px">
         <h2 id="sec-actions" style="margin:0">Take action<span class="n" id="n-actions"></span></h2>
-        <button class="btn small-btn" type="button" onclick="openActionForm()">Add action</button>
+        <button class="btn small-btn" type="button" data-action="open-action-form">Add action</button>
       </div>
       <div id="actions" style="margin-top:14px"></div>
 
-      <div class="collapsedcard"><div class="row"><div><h2 id="sec-all">All applications<span class="n" id="n-all"></span></h2><p class="muted" id="allSub" style="margin:4px 0 0"></p></div><button class="showbtn" type="button" id="allToggle" aria-expanded="false" onclick="toggleSection('all')">Show ↓</button></div></div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-all">All applications<span class="n" id="n-all"></span></h2><p class="muted" id="allSub" style="margin:4px 0 0"></p></div><button class="showbtn" type="button" id="allToggle" aria-expanded="false" data-action="toggle-section" data-section="all">Show ↓</button></div></div>
       <div class="section-body" id="allSection" style="margin-top:14px">
         <div class="toolbar">
-          <input class="grow" type="text" id="search" placeholder="Search company, role, status, location, referral..." aria-label="Search applications" oninput="renderAllApps()">
-          <button class="btn small-btn" type="button" id="filtersToggle" aria-expanded="false" onclick="toggleFilters()">Filters ↓</button>
-          <span id="filtersRow"><select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
-          <select id="sourceFilter" aria-label="Filter by source" onchange="renderAllApps()"></select>
-          <select id="referralFilter" aria-label="Filter by referral" onchange="renderAllApps()"></select>
-          <button class="btn small-btn" type="button" id="clearFilters" onclick="clearFilters()">Clear filters</button></span>
-          <select id="sortBy" aria-label="Sort applications" onchange="renderAllApps()"><option value="new">Recently applied first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
+          <input class="grow" type="text" id="search" placeholder="Search company, role, status, location, referral..." aria-label="Search applications" data-action="search-apps">
+          <button class="btn small-btn" type="button" id="filtersToggle" aria-expanded="false" data-action="toggle-filters">Filters ↓</button>
+          <span id="filtersRow"><select id="statusFilter" aria-label="Filter by status" data-action="render-all-apps"></select>
+          <select id="sourceFilter" aria-label="Filter by source" data-action="render-all-apps"></select>
+          <select id="referralFilter" aria-label="Filter by referral" data-action="render-all-apps"></select>
+          <button class="btn small-btn" type="button" id="clearFilters" data-action="clear-filters">Clear filters</button></span>
+          <select id="sortBy" aria-label="Sort applications" data-action="render-all-apps"><option value="new">Recently applied first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
         </div>
         <p class="muted small" id="allCount"></p>
         <div id="all"></div>
       </div>
 
-      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes,<span class="needs-files"> recordings,</span> transcripts and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show ↓</button></div></div></div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes,<span class="needs-files"> recordings,</span> transcripts and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" data-action="open-note-form">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" data-action="toggle-section" data-section="notes">Show ↓</button></div></div></div>
       <div class="section-body" id="notesSection" style="margin-top:14px">
         <div id="interviewNotes"></div>
       </div>
@@ -320,42 +320,42 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
     <section class="page" id="page-feed">
       <div class="row">
         <h1>Roles worth your next move</h1>
-        <button class="btn" type="button" onclick="openFeedForm()">Add a role</button>
+        <button class="btn" type="button" data-action="open-feed-form">Add a role</button>
       </div>
       <div class="scanline">
-        <button class="btn primary round" type="button" onclick="openScan()">Scan for new roles now</button>
+        <button class="btn primary round" type="button" data-action="open-scan">Scan for new roles now</button>
         <span class="muted" id="scanStatus"></span>
       </div>
       <details><summary>What the last scan checked and rejected</summary><p class="muted" id="scanNotes" style="white-space:pre-wrap"></p></details>
       <div class="tabs" id="feedTabs" role="tablist"></div>
       <div id="feedTools">
         <p class="muted">Score = profile match: <b style="color:var(--green)">70+ Strong</b> · <b style="color:var(--gold)">60–69 Medium</b> · under 60 Weak (archive). <b style="color:var(--green)">✓</b> verified employer page &amp; fresh · <b style="color:var(--gold)">!</b> proof pending — verify before applying.</p>
-        <div class="feedbar"><input type="search" id="feedSearch" placeholder="Search company, role, city…" aria-label="Search feed" oninput="renderFeedList()"><div class="tabs" id="fitFilters" style="margin:0;padding:0"></div></div>
+        <div class="feedbar"><input type="search" id="feedSearch" placeholder="Search company, role, city…" aria-label="Search feed" data-action="search-feed"><div class="tabs" id="fitFilters" style="margin:0;padding:0"></div></div>
       </div>
       <div id="feedList"></div>
     </section>
 
     <!-- ================= KIT ================= -->
     <section class="page" id="page-kit">
-      <div class="row"><div><h1>Kit</h1><p class="muted">Résumé versions and standard answers, ready to paste.</p></div><button class="btn primary" type="button" onclick="openKitForm('answer')">+ Add answer</button></div>
-      <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" oninput="renderKit()">
+      <div class="row"><div><h1>Kit</h1><p class="muted">Résumé versions and standard answers, ready to paste.</p></div><button class="btn primary" type="button" data-action="open-kit-form" data-kind="answer">+ Add answer</button></div>
+      <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" data-action="search-kit">
 
       <div class="row" style="margin-top:26px">
         <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. <span class="needs-files">Upload a PDF, DOC, DOCX, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text below it.</span> Keep the text here so you can copy it in one tap, and note which version you sent with each job.</p></div>
-        <button class="btn primary small-btn" type="button" onclick="openKitForm('resume')">+ Add résumé</button>
+        <button class="btn primary small-btn" type="button" data-action="open-kit-form" data-kind="resume">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
 
       <div class="row" style="margin-top:30px">
         <h2 style="margin:0">Workday</h2>
-        <button class="btn small-btn" type="button" onclick="openKitForm('workday')">Add Workday text</button>
+        <button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="workday">Add Workday text</button>
       </div>
       <p class="muted small">Role descriptions and history text Workday asks you to paste, kept ready to copy.</p>
       <div id="kitWorkday" style="margin-top:14px"></div>
 
       <div class="row" style="margin-top:30px">
         <h2 style="margin:0">Saved answers</h2>
-        <button class="btn small-btn" type="button" onclick="openKitForm('answer')">Add answer</button>
+        <button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="answer">Add answer</button>
       </div>
       <p class="muted small">Start from a preset heading, or add your own. Answers are grouped below.</p>
       <div class="presets" id="kitPresets"></div>
@@ -364,7 +364,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 
     <!-- ================= HOW TO USE ================= -->
     <section class="page" id="page-how">
-      <div class="row"><h1>How to use</h1><button class="btn" type="button" onclick="showPage('home')"><svg class="i"><use href="#i-home"/></svg>Open Home</button></div>
+      <div class="row"><h1>How to use</h1><button class="btn" type="button" data-action="show-page" data-page="home"><svg class="i"><use href="#i-home"/></svg>Open Home</button></div>
       <div style="margin-top:22px"><div class="howcard">
         <p><b>Home</b> is your tracker: roles in process, what needs you under Take action, and every application below.</p>
         <p><b>Feed</b> is your Opportunity Radar: Strong and Medium fit roles ranked by score, with pursuing, archive and the already-applied registry. Marking a role applied there adds it to your tracker.</p>
@@ -378,14 +378,14 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
         <p><b>People and ATS senders are never companies.</b> A recruiter's name becomes the contact; Greenhouse, Workday, foundit and similar senders are read through to the real employer.</p>
         <p><b>Closed without an email?</b> If an application closed but no email said so, sync can't know — mark it closed (Rejected) manually.</p>
         <p id="howDailyState"><b>Daily scan is off.</b> Nothing runs automatically until you set it up in Feed → Profile &amp; resumes (below). A manual sync simply covers the time since your last sync.</p>
-        <p><button class="btn primary" type="button" onclick="openSync()"><svg class="i"><use href="#i-mail"/></svg>Sync Gmail or Outlook now</button></p>
+        <p><button class="btn primary" type="button" data-action="open-sync"><svg class="i"><use href="#i-mail"/></svg>Sync Gmail or Outlook now</button></p>
       </div><div class="howcard">
         <h2 style="margin-top:0">Add a job by link, or manually</h2>
         <p><b>Paste a link:</b> on Home, tap <b>Add a job</b>, paste the job posting into <b>Job link</b>, add the company and role, and save. The link stays on the row so you can reopen the posting, and the source is set to Pasted link.</p>
         <p><b>Add manually:</b> tap <b>Add a job</b> and fill in what you know — no link needed. You can add or change the Job link later with <b>Edit</b>.</p>
         <h2>Set up the daily scan</h2>
         <p id="howDailySetup">In <b>Feed → Profile &amp; resumes</b>, choose a morning time, tap <b>Set up daily scan</b>, and send Muse the message it gives you. Tick “Muse has set up my daily scan” only once Muse confirms the daily job exists.</p>
-        <p><button class="btn" type="button" onclick="openFeedProfile()">Open Feed profile</button></p>
+        <p><button class="btn" type="button" data-action="open-feed-profile">Open Feed profile</button></p>
       </div></div>
     </section>
 
@@ -395,7 +395,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
       <div class="card" style="margin-top:18px">
         <div class="mailrow" style="border:0;padding:0">
           <div class="mail-main" id="settingsMailMain">Gmail or Outlook · Not synced yet</div>
-          <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
+          <button class="btn line" type="button" data-action="open-sync"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
         </div>
       </div>
       <div class="card">
@@ -408,14 +408,14 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
           <label class="field full"><span class="k">What roles are you looking for?</span><input type="text" id="set-targetRoles" placeholder="e.g. job titles you want"></label>
         </div>
         <div class="btnrow" style="margin-top:18px">
-          <button class="btn primary" type="button" onclick="saveSettings()">Save</button>
+          <button class="btn primary" type="button" data-action="save-settings">Save</button>
           <span class="muted small" id="settingsSaved"></span>
         </div>
       </div>
       <div class="card">
         <h3>Backup</h3>
         <p class="muted">Copy a backup of your tracker data — applications, actions, notes and transcripts, feed, Kit text and settings.<span class="needs-files"> <b>Uploaded files and recordings are not included.</b> Download those from Kit, Feed or the interview note if you want copies.</span></p>
-        <div class="btnrow"><button class="btn" type="button" onclick="copyBackup()">Copy a backup</button></div>
+        <div class="btnrow"><button class="btn" type="button" data-action="copy-backup">Copy a backup</button></div>
       </div>
     </section>
   </main>
@@ -423,21 +423,21 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
 
-<div id="saveBar" role="status" hidden><span id="saveBarText"></span><button class="btn small-btn" type="button" id="saveBarBtn" onclick="saveBarAction()">Try now</button></div>
+<div id="saveBar" role="status" hidden><span id="saveBarText"></span><button class="btn small-btn" type="button" id="saveBarBtn" data-action="save-bar">Try now</button></div>
 <div class="overlay" id="askBox" role="alertdialog" aria-modal="true" aria-labelledby="askText" style="z-index:55">
   <div class="modal" style="max-width:440px">
     <p id="askText" style="font-size:17px"></p>
-    <div class="modal-actions"><button class="btn" type="button" id="askNo">Go back</button><button class="btn primary" type="button" id="askYes"></button></div>
+    <div class="modal-actions"><button class="btn" type="button" id="askNo" data-action="ask-no">Go back</button><button class="btn primary" type="button" id="askYes" data-action="ask-yes"></button></div>
   </div>
 </div>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="overlay" id="overlay" data-action="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <h2 id="modalTitle"></h2>
     <div class="formerr" id="formErr"></div>
-    <form id="modalForm" novalidate>
+    <form id="modalForm" data-action="modal-submit" novalidate>
       <div id="modalBody"></div>
       <div class="modal-actions">
-        <button class="btn" type="button" onclick="tryClose()">Cancel</button>
+        <button class="btn" type="button" data-action="try-close">Cancel</button>
         <button class="btn primary" type="submit" id="modalSubmit">Save</button>
       </div>
     </form>
@@ -448,6 +448,9 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 <script>
 "use strict";
 /* TrackToHired — single-file recreation. Starts EMPTY: no personal or sample data.
+   Architecture: one delegated event handler (data-action attributes, zero
+   inline handlers), bound before the first render; each render section is
+   isolated in its own try/catch so one bad row cannot kill the page.
    Persistence (standalone file): tracker state in localStorage key "tth_v11";
    uploaded files and recording audio in IndexedDB (see FileStore below).
    state NEVER holds file/audio contents — only a small reference
@@ -614,7 +617,8 @@ function checkFile(file, exts, maxMB, label){
 }
 const readAs = (file, how) => new Promise((resolve, reject) => {
   const r = new FileReader();
-  r.onload = () => resolve(r.result); r.onerror = () => reject(new Error("read failed"));
+  r.addEventListener("load", () => resolve(r.result));
+  r.addEventListener("error", () => reject(new Error("read failed")));
   how === "text" ? r.readAsText(file) : r.readAsDataURL(file);
 });
 /* ---- file/audio storage, separate from state ----
@@ -824,36 +828,40 @@ function tryClose(){
     ask("Close without saving? What you typed or recorded will be lost.", "Close", closeModal);
   else closeModal();
 }
-// In-page question. Browser confirm() boxes can be blocked where this is hosted.
+// In-page question (askBox). Browser pop-up boxes can be blocked where this
+// is hosted, so deletes and unsaved-form closes ask here instead. The Yes
+// callback waits in pendingAsk; the delegated click handler runs it.
+let pendingAsk = null;
 function ask(text, yes, onYes){
   const box = document.getElementById("askBox");
   document.getElementById("askText").textContent = text;
-  const y = document.getElementById("askYes");
-  y.textContent = yes;
-  y.onclick = () => { box.classList.remove("open"); onYes(); };
-  document.getElementById("askNo").onclick = () => box.classList.remove("open");
+  document.getElementById("askYes").textContent = yes;
+  pendingAsk = onYes;
   box.classList.add("open"); document.getElementById("askNo").focus();
+}
+function answerAsk(yes){
+  document.getElementById("askBox").classList.remove("open");
+  const onYes = pendingAsk; pendingAsk = null;
+  if(yes && onYes) onYes();
 }
 function formError(msg){
   const e = document.getElementById("formErr");
   e.textContent = msg; e.classList.add("show");
   e.scrollIntoView({block:"nearest"});
 }
-document.getElementById("modalForm").addEventListener("submit", ev => {
+function submitModal(ev){
   ev.preventDefault();
   if(!modalHandler) return;
   const data = {};
   new FormData(ev.target).forEach((v,k) => { data[k] = typeof v === "string" ? v.trim() : v; });
   ev.target.querySelectorAll('input[type="file"][name]').forEach(el => { data[el.name] = el.files && el.files[0] ? el.files[0] : null; });
   modalHandler(data);
-});
-document.getElementById("overlay").addEventListener("click", ev => {
-  if(ev.target.id === "overlay") tryClose();
-});
-document.addEventListener("keydown", ev => { if(ev.key !== "Escape") return;
+}
+function escapeKey(){
   const box = document.getElementById("askBox");
-  if(box.classList.contains("open")) box.classList.remove("open");
-  else if(document.getElementById("overlay").classList.contains("open")) tryClose(); });
+  if(box.classList.contains("open")) answerAsk(false);
+  else if(document.getElementById("overlay").classList.contains("open")) tryClose();
+}
 
 /* ---------------- sync (asks Muse; page cannot read email) ---------------- */
 function providerLabel(){
@@ -873,8 +881,8 @@ function openSync(){
   const p = state.settings.emailProvider === "outlook" ? "Outlook" : "Gmail";
   openModal("Sync now",
     `<p>Muse reads your job emails and fills this tracker. Send Muse this message:</p>
-     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select onchange="refreshSyncMsg()"'))}
-     ${state.settings.lastSynced ? "" : field("How far back?", selectIn("period", ["30 days","60 days (recommended)","90 days"], "60 days (recommended)").replace("<select", '<select onchange="refreshSyncMsg()"'))}
+     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select data-action="refresh-sync-msg"'))}
+     ${state.settings.lastSynced ? "" : field("How far back?", selectIn("period", ["30 days","60 days (recommended)","90 days"], "60 days (recommended)").replace("<select", '<select data-action="refresh-sync-msg"'))}
      ${field("Message for Muse", `<textarea id="syncMsg" readonly rows="6">${esc(syncPrompt(p))}</textarea>`, true)}
      <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " 60 days is recommended — enough context to club rounds and name roles. 30 is quicker; 90 catches older applications."}</p>`,
     "Copy message", data => {
@@ -981,7 +989,7 @@ function openAppNotes(id){
   const list = appNotes(a);
   if(!list.length) return openNoteForm(null, a);
   openModal(`Interview notes · ${a.company}`, list.map(n => `<div class="card"><div class="row"><b>${n.date ? fmtDate(n.date) : "No date"}</b>
-    <button class="link" type="button" onclick="openNoteForm('${n.id}')">Edit</button></div>${noteBodyHtml(n)}</div>`).join(""),
+    <button class="link" type="button" data-action="open-note-form" data-id="${esc(n.id)}">Edit</button></div>${noteBodyHtml(n)}</div>`).join(""),
     "Add note", () => openNoteForm(null, a));
 }
 function roundState(r){
@@ -1000,12 +1008,12 @@ function roundsHtml(a){
     const done = roundState(r) === "done", extra = [r.date && fmtShort(r.date), r.note].filter(Boolean).map(esc).join(" · ");
     return `<li class="${done ? "done" : "next"}"><span class="mark">${icon(done ? "check" : "arrow")}<span class="sr">${done ? "Done" : ""}</span></span>
       <span class="txt">${done ? "" : "<em>Next:</em> "}<b>${esc(r.text)}</b>${extra ? " · " + extra : ""}</span>
-      <button class="link" type="button" onclick="openRound('${a.id}','${r.id}')">${done && !r.note ? "Add title / note" : "Edit"}</button></li>`;
+      <button class="link" type="button" data-action="open-round" data-id="${esc(a.id)}" data-round-id="${esc(r.id)}">${done && !r.note ? "Add title / note" : "Edit"}</button></li>`;
   });
   if(!nextRound(a) && (a.chase || a.status === "Outcome awaited")){
     const label = a.chase && a.chaseLabel && a.chaseLabel !== "Next round" ? a.chaseLabel : "Next";
     items.push(`<li class="next"><span class="mark">${icon("arrow")}</span><span class="txt"><em>${esc(label)}:</em> <b>${esc(a.chase || "Outcome awaited")}</b></span>
-      <button class="link" type="button" onclick="openAppForm('${a.id}')">Edit</button></li>`);
+      <button class="link" type="button" data-action="open-app-form" data-id="${esc(a.id)}">Edit</button></li>`);
   }
   return items.length ? `<ol class="tl">${items.join("")}</ol>` : "";
 }
@@ -1019,7 +1027,7 @@ function openRound(appId, roundId){
       ${field("Stage", `<select name="state"><option value="next">Next</option><option value="done"${r && roundState(r) === "done" ? " selected" : ""}>Done</option></select>`)}
       ${field("Title / note", textIn("note", v.note, "e.g. Hiring manager, asked about team size"), true)}
     </div><p class="muted small">A round with a past date always shows as done.</p>
-    ${r ? `<button class="link" type="button" style="color:var(--danger)" onclick="deleteRound('${a.id}','${r.id}')">Delete this round</button>` : ""}`,
+    ${r ? `<button class="link" type="button" style="color:var(--danger)" data-action="delete-round" data-id="${esc(a.id)}" data-round-id="${esc(r.id)}">Delete this round</button>` : ""}`,
     r ? "Save changes" : "Add round",
     data => {
       if(!data.text) return formError("Name the round or interviewer.");
@@ -1035,21 +1043,21 @@ function appDetail(a){
   return `
   <div class="topline"><span>${esc(a.location || "Location not added")}</span>
     <label class="statussel"><span class="dot ${esc(dotClass(a.status))}"></span>
-      <select onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">
+      <select data-action="set-app-field" data-id="${esc(a.id)}" data-field="status" aria-label="Status for ${esc(a.company)}">
         ${STATUSES.map(s => `<option${s === a.status ? " selected" : ""}>${esc(s)}</option>`).join("")}
       </select></label></div>
   ${a.contact ? `<p class="muted">Contact: ${esc(a.contact)}</p>` : ""}
   ${safeUrl(a.link) ? `<p><a href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Job link ↗</a></p>` : ""}
   ${roundsHtml(a)}
-  <button class="link" type="button" onclick="openRound('${a.id}')">+ Add a round</button>
+  <button class="link" type="button" data-action="open-round" data-id="${esc(a.id)}">+ Add a round</button>
   ${notesHtml(a)}
   <details><summary>History</summary>
     <dl>${facts.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}${(a.history || []).map(h => `<dt>${esc(fmtShort(h.at))}</dt><dd>${esc(h.text)}</dd>`).join("")}</dl>
   </details>
   <div class="cardfoot">
-    <button class="btn line" type="button" onclick="openAppNotes('${a.id}')">${icon("note")}Interview notes · ${appNotes(a).length}</button>
-    <button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
-    <button class="btn push" type="button" onclick="openAppForm('${a.id}')">Edit</button>
+    <button class="btn line" type="button" data-action="open-app-notes" data-id="${esc(a.id)}">${icon("note")}Interview notes · ${appNotes(a).length}</button>
+    <button class="iconbtn" type="button" data-action="delete-app" data-id="${esc(a.id)}" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
+    <button class="btn push" type="button" data-action="open-app-form" data-id="${esc(a.id)}">Edit</button>
   </div>`;
 }
 
@@ -1104,19 +1112,19 @@ function deleteAction(id){
 
 /* ---------------- interview notes ---------------- */
 let noteAudioDraft = null, noteAudioInitial = "", noteSession = 0;
-let mediaRecorder = null, mediaStream = null, recordedChunks = [], recordedBytes = 0, recordStartedAt = 0, recordTimer = null, recognition = null, recordAutoStop = "";
+let mediaRecorder = null, mediaStream = null, recordStopHandler = null, recordedChunks = [], recordedBytes = 0, recordStartedAt = 0, recordTimer = null, recognition = null, recordAutoStop = "";
 const noteAudioKey = a => a ? `${a.ref || a.draftId || ""}|${a.name}|${a.size}` : "";
 function noteAudioChanged(){ return noteAudioKey(noteAudioDraft) !== noteAudioInitial; }
 function noteBodyHtml(n){
   const part = (label, text, fieldName) => text ? `<div class="k" style="margin-top:14px">${label}</div>
     <p style="white-space:pre-wrap">${esc(text)}</p>
-    <button class="btn small-btn" type="button" onclick="copyNoteField('${n.id}','${fieldName}','${label}')">Copy ${label.toLowerCase()}</button>` : "";
+    <button class="btn small-btn" type="button" data-action="copy-note-field" data-id="${esc(n.id)}" data-field="${esc(fieldName)}" data-label="${esc(label)}">Copy ${label.toLowerCase()}</button>` : "";
   return `${n.body ? `<p style="white-space:pre-wrap">${esc(n.body)}</p>` : ""}
     ${n.audio
       ? `<p class="fileline"><b>${esc(n.audio.name)}</b> · ${esc(fmtSize(n.audio.size))}${n.audio.duration ? " · " + esc(fmtClock(n.audio.duration)) : ""}</p>
          ${fileUrl(n.audio) ? `<audio controls src="${esc(fileUrl(n.audio))}"></audio>`
            : `<p class="muted small">${n.audio.ref && fileMissing.has(n.audio.ref) ? "This recording could not be found in storage." : "Loading recording…"}</p>`}
-         <p><button class="btn small-btn" type="button" onclick="downloadNoteAudio('${n.id}')">Download audio</button></p>` : ""}
+         <p><button class="btn small-btn" type="button" data-action="download-note-audio" data-id="${esc(n.id)}">Download audio</button></p>` : ""}
     ${part("Transcript", n.transcript, "transcript")}
     ${part("Prep brief", n.prepBrief, "prepBrief")}
     ${!n.body && !n.audio && !n.transcript && !n.prepBrief ? `<p class="muted">Blank — add your notes after the round.</p>` : ""}`;
@@ -1176,13 +1184,13 @@ function startLiveTranscription(){
   recognition = new SR();
   recognition.continuous = true; recognition.interimResults = true;
   recognition.lang = navigator.language || "en";
-  recognition.onresult = ev => {
+  recognition.addEventListener("result", ev => {
     const box = document.getElementById("noteTranscript"); if(!box) return;
     for(let i = ev.resultIndex; i < ev.results.length; i++){
       if(ev.results[i].isFinal) box.value = (box.value ? box.value.replace(/\s+$/,"") + " " : "") + ev.results[i][0].transcript.trim();
     }
-  };
-  recognition.onerror = () => noteStatus("Live transcription stopped (browser speech service error). Recording continues.");
+  });
+  recognition.addEventListener("error", () => noteStatus("Live transcription stopped (browser speech service error). Recording continues."));
   try{ recognition.start(); }catch(e){ recognition = null; }
 }
 async function startRecording(){
@@ -1199,19 +1207,19 @@ async function startRecording(){
   if(mime) options.mimeType = mime;
   try{ mediaRecorder = new MediaRecorder(mediaStream, options); }
   catch(e){ mediaRecorder = new MediaRecorder(mediaStream); } // browser refused options: byte/time guards below still apply
-  mediaRecorder.ondataavailable = ev => {
+  mediaRecorder.addEventListener("dataavailable", ev => {
     if(ev.data && ev.data.size){ recordedChunks.push(ev.data); recordedBytes += ev.data.size; }
     if(isRecording() && recordedBytes >= AUDIO_MAX_MB * MB * 0.98){
       recordAutoStop = "size"; stopRecording();
     }
-  };
-  mediaRecorder.onstop = () => {
+  });
+  recordStopHandler = () => {
     const secs = Math.max(1, Math.round((Date.now() - recordStartedAt) / 1000));
     const type = (mediaRecorder && mediaRecorder.mimeType) || mime || "audio/webm";
     const blob = new Blob(recordedChunks, {type});
     const auto = recordAutoStop; recordAutoStop = "";
     stopNoteTracks();
-    if(session !== noteSession) return; // form was closed after an explicit discard confirm
+    if(session !== noteSession) return; // form was closed after an explicit discard
     const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
     // Kept whatever its size: preview/download/save from here, never silently dropped.
     setNoteAudioDraft({draftId: uid(), blob, url: URL.createObjectURL(blob),
@@ -1219,6 +1227,7 @@ async function startRecording(){
       auto ? `Stopped at the ${AUDIO_MAX_MB} MB / ${Math.floor(RECORD_MAX_SECONDS / 60)}-minute limit — the recording is kept below. Preview, download or save it.`
            : "Recording ready — preview it below, then save. Download it now if you want a copy outside the tracker.");
   };
+  mediaRecorder.addEventListener("stop", recordStopHandler);
   mediaRecorder.start(1000); // 1s chunks so the size guard can stop in time
   if(document.getElementById("noteLiveTranscribe").checked) startLiveTranscription();
   document.getElementById("noteRecordBtn").hidden = true;
@@ -1247,8 +1256,9 @@ function stopRecording(){
 }
 function stopNoteRecorder(discard){
   if(discard) noteSession++;
+  if(mediaRecorder && recordStopHandler) mediaRecorder.removeEventListener("stop", recordStopHandler);
+  recordStopHandler = null;
   if(mediaRecorder && mediaRecorder.state !== "inactive"){
-    mediaRecorder.onstop = null;
     try{ mediaRecorder.stop(); }catch(e){}
   }
   mediaRecorder = null;
@@ -1271,7 +1281,7 @@ function openNoteForm(id, app){
     </div>
     <div class="recbox needs-files">
       <h3>Recording</h3>
-      <label class="checkline"><input type="checkbox" id="noteConsent" onchange="toggleNoteRecorder()">
+      <label class="checkline"><input type="checkbox" id="noteConsent" data-action="toggle-note-recorder">
         Everyone being recorded has consented to this recording, and recording is lawful where we are.</label>
       <p class="muted small">The buttons below stay off until you tick that box.</p>
       <label class="checkline needs-rec"><input type="checkbox" id="noteLiveTranscribe" disabled>
@@ -1280,16 +1290,16 @@ function openNoteForm(id, app){
         ? "Live transcription uses your browser's speech service, which may process the audio online to turn it into text. It is off unless you tick it. Check the transcript before relying on it."
         : "Live transcription is not available in this browser, so that option is off. You can still record and type a transcript."}</p>
       <div class="btnrow">
-        <button class="btn small-btn needs-rec" type="button" id="noteRecordBtn" disabled onclick="startRecording()">● Record</button>
-        <button class="btn small-btn primary" type="button" id="noteStopBtn" hidden onclick="stopRecording()">■ Stop</button>
+        <button class="btn small-btn needs-rec" type="button" id="noteRecordBtn" disabled data-action="start-recording">● Record</button>
+        <button class="btn small-btn primary" type="button" id="noteStopBtn" hidden data-action="stop-recording">■ Stop</button>
         <span class="timer needs-rec" id="noteTimer">00:00</span>
-        <button class="btn small-btn" type="button" id="noteDownloadAudio" ${v.audio ? "" : "hidden"} onclick="downloadDraftAudio()">Download recording</button>
-        <button class="btn small-btn danger" type="button" id="noteRemoveAudio" ${v.audio ? "" : "hidden"} onclick="removeNoteAudio()">Remove recording</button>
+        <button class="btn small-btn" type="button" id="noteDownloadAudio" ${v.audio ? "" : "hidden"} data-action="download-draft-audio">Download recording</button>
+        <button class="btn small-btn danger" type="button" id="noteRemoveAudio" ${v.audio ? "" : "hidden"} data-action="remove-note-audio">Remove recording</button>
       </div>
       <p class="muted small" id="noteRecStatus">${REC_IDLE}</p>
       <p class="muted small">Recordings are stored separately from your tracker data, in your own Muse account when installed as a Space. If saving ever fails, this form stays open and you can download the recording instead of losing it.</p>
       <label class="field"><span class="k">Upload audio (max ${AUDIO_MAX_MB} MB · not transcribed automatically)</span>
-        <input type="file" id="noteAudioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" disabled onchange="handleNoteAudioUpload(this)"></label>
+        <input type="file" id="noteAudioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" disabled data-action="note-audio-upload"></label>
       <p class="fileline" id="noteAudioLine">${v.audio ? `${esc(v.audio.name)} · ${esc(fmtSize(v.audio.size))}` : "No recording yet."}</p>
       <audio id="noteAudioPreview" controls ${v.audio && fileUrl(v.audio) ? `src="${esc(fileUrl(v.audio))}"` : "hidden"}></audio>
     </div>`,
@@ -1554,11 +1564,11 @@ function kitCard(kind, item){
     ${item.file ? `<p class="fileline"><b>${esc(item.file.name)}</b> · ${esc(fmtSize(item.file.size))}</p>` : ""}
     ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">${item.file ? "File stored. Add text too if you want one-tap copy." : "No text yet. Tap Edit to add it."}</p>`}
     <div class="btnrow">
-      <button class="btn small-btn primary" type="button" onclick="copyKit('${kind}','${item.id}')">Copy text</button>
+      <button class="btn small-btn primary" type="button" data-action="copy-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Copy text</button>
       ${kind === "resume" && !item.isDefault
-        ? `<button class="btn small-btn" type="button" onclick="setDefaultResume('${item.id}')">Make default</button>` : ""}
-      ${item.file ? `<button class="btn small-btn" type="button" onclick="downloadKitFile('${kind}','${item.id}')">Download</button>` : ""}
-      <button class="btn small-btn" type="button" onclick="previewKit('${kind}','${item.id}')">Preview</button><button class="btn small-btn" type="button" onclick="openKitForm('${kind}','${item.id}')">Edit</button><button class="iconbtn" type="button" aria-label="Delete" onclick="deleteKit('${kind}','${item.id}')">${icon("bin")}</button>
+        ? `<button class="btn small-btn" type="button" data-action="set-default-resume" data-id="${esc(item.id)}">Make default</button>` : ""}
+      ${item.file ? `<button class="btn small-btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Download</button>` : ""}
+      <button class="btn small-btn" type="button" data-action="preview-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Preview</button><button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Edit</button><button class="iconbtn" type="button" aria-label="Delete" data-action="delete-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">${icon("bin")}</button>
     </div>
   </article>`;
 }
@@ -1571,7 +1581,7 @@ async function previewKit(kind, id){
     body = `<iframe class="preview" title="Résumé preview" src="${esc(url)}"></iframe>`;
   else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
   else if(i.file) body = `<p class="muted">${esc(fileExt(i.file.name).toUpperCase())} files can't be previewed here. Download it to open it.</p>
-    <p><button class="btn" type="button" onclick="downloadKitFile('${kind}','${i.id}')">Download ${esc(i.file.name)}</button></p>`;
+    <p><button class="btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(i.id)}">Download ${esc(i.file.name)}</button></p>`;
   else body = `<p class="muted">Nothing to preview yet. Tap Edit to add your text.</p>`;
   openModal(i.title, body, "Close", () => closeModal());
 }
@@ -1588,9 +1598,9 @@ function renderKit(){
  const done=checks.filter(x=>x[1]).length;
  document.getElementById("kitReady").innerHTML=`<div class="card" style="margin-bottom:0"><div class="row"><h3>Your Kit ${done===4?"is ready ✓":""}</h3><span class="muted">${done} of 4 essentials</span></div><div class="progress"><div style="width:${done*25}%"></div></div>${checks.map(([l,ok])=>`<div class="readycheck"><span>${ok?"✓":"○"}</span>${esc(l)}</div>`).join("")}<p class="muted">${done===4?"Résumé and essential answers are ready — applying is paste, paste, submit.":"Add the missing essentials so applying is paste, paste, submit."}</p></div>`;
  document.getElementById("resumeHead").textContent=`Your résumés · ${state.kitResumes.length}`;
- window._kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")+" "+((x.file&&x.file.name)||"")).includes(q);
+ const kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")+" "+((x.file&&x.file.name)||"")).includes(q);
  const noMatch = what => `<div class="empty">No ${what} match your Kit search. Clear the search to see everything.</div>`;
- const resumes = state.kitResumes.filter(window._kitMatch), workday = state.kitWorkday.filter(window._kitMatch);
+ const resumes = state.kitResumes.filter(kitMatch), workday = state.kitWorkday.filter(kitMatch);
  document.getElementById("kitResumes").innerHTML = !state.kitResumes.length
     ? `<div class="empty">No résumé versions yet. Add your first version and mark it default.</div>`
     : resumes.length ? `<div class="kitgrid">${resumes.map(r => kitCard("resume", r)).join("")}</div>` : noMatch("résumés");
@@ -1598,8 +1608,8 @@ function renderKit(){
     ? `<div class="empty">No Workday text yet. Add the role descriptions Workday asks you to paste.</div>`
     : workday.length ? `<div class="kitgrid">${workday.map(x => kitCard("workday", x)).join("")}</div>` : noMatch("Workday text");
   document.getElementById("kitPresets").innerHTML = ANSWER_GROUPS.filter(g => g !== "Other").map(g =>
-    `<button type="button" onclick="openKitForm('answer', null, '${esc(g)}', '${esc(g)}')">+ ${esc(g)}</button>`).join("");
-  const answers = state.kitAnswers.filter(window._kitMatch);
+    `<button type="button" data-action="open-kit-form" data-kind="answer" data-preset-title="${esc(g)}" data-preset-group="${esc(g)}">+ ${esc(g)}</button>`).join("");
+  const answers = state.kitAnswers.filter(kitMatch);
   document.getElementById("kitAnswers").innerHTML = !state.kitAnswers.length
     ? `<div class="empty">No saved answers yet. Start from a preset heading above.</div>`
     : !answers.length ? noMatch("saved answers")
@@ -1687,7 +1697,7 @@ function renderBoxes(){
     ["All applications", state.apps.length, "sec-all", say([["saved",count("Saved")],["applied",count("Applied")],["rejected",count("Rejected")],["in process",inProc]]) || "Every job you apply to", "folder"]
   ];
   document.getElementById("boxes").innerHTML = boxes.map(([label, n, target, sub, ic], i) =>
-    `<button class="box${i ? "" : " dark"}" type="button" onclick="scrollToSection('${target}')"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
+    `<button class="box${i ? "" : " dark"}" type="button" data-action="scroll-to-section" data-target="${esc(target)}"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
   document.getElementById("n-inprocess").textContent = inProc || "";
   document.getElementById("n-actions").textContent = pending || "";
   document.getElementById("n-all").textContent = state.apps.length || ""; document.getElementById("allSub").textContent = `${count("Applied")} applied · ${count("Rejected")} rejected · ${inProc} in process`; document.getElementById("n-notes").textContent = state.notes.length || "";
@@ -1699,7 +1709,7 @@ function renderInProcess(){
   document.getElementById("inprocess").innerHTML = list.length ? list.map(a => {
     const open = openCardId === a.id;
     return `<article class="card inproc${open ? " open" : ""}">
-      <button class="cardhead" type="button" onclick="toggleCard('${a.id}')" aria-expanded="${open}">
+      <button class="cardhead" type="button" data-action="toggle-card" data-id="${esc(a.id)}" aria-expanded="${open}">
         <span class="title"><b>${esc(a.company)}</b> · ${esc(a.role)}<span class="step">${esc(nextStep(a))}</span></span>
         ${pill(a.status)}<span class="chev">${icon(open ? "up" : "down")}</span>
       </button>
@@ -1732,7 +1742,7 @@ function actionCard(x, extra){
   return `
     <div class="card actionitem${x.done ? " done" : ""}">
       <input class="check" type="checkbox" ${x.done ? "checked" : ""} aria-label="Mark done: ${esc(x.title)}"
-             onchange="toggleAction('${x.id}', this.checked)">
+             data-action="toggle-action" data-id="${esc(x.id)}">
       <div class="grow">
         <div class="action-title"><span class="chip${x.done ? " grey" : ""}">${esc(x.kind)}</span> <b>${esc(x.title)}</b>
           <span class="chip ${age.cls}">${esc(age.text)}</span></div>
@@ -1741,13 +1751,12 @@ function actionCard(x, extra){
         ${extra || ""}
       </div>
       <div class="btnrow">
-        <button class="btn small-btn" type="button" onclick="openActionForm('${x.id}')">Edit</button>
-        <button class="btn small-btn danger" type="button" onclick="deleteAction('${x.id}')">Delete</button>
+        <button class="btn small-btn" type="button" data-action="open-action-form" data-id="${esc(x.id)}">Edit</button>
+        <button class="btn small-btn danger" type="button" data-action="delete-action" data-id="${esc(x.id)}">Delete</button>
       </div>
     </div>`;
 }
-function toggleClub(encodedKey){
-  const key = decodeURIComponent(encodedKey);
+function toggleClub(key){
   if(clubOpen.has(key)) clubOpen.delete(key); else clubOpen.add(key);
   renderActions();
 }
@@ -1774,7 +1783,7 @@ function renderActions(){
     if(g.items.length === 1) return actionCard(g.items[0]);
     const open = clubOpen.has(g.key);
     const extra = `<p><button class="btn small-btn" type="button" aria-expanded="${open}"
-        onclick="toggleClub('${encodeURIComponent(g.key)}')">${open ? "Hide" : `+${g.items.length - 1} similar`}</button></p>
+        data-action="toggle-club" data-key="${esc(g.key)}">${open ? "Hide" : `+${g.items.length - 1} similar`}</button></p>
       ${open ? `<div class="clubsub">${g.items.slice(1).map(x => actionCard(x)).join("")}</div>` : ""}`;
     return actionCard(g.items[0], extra);
   }).join("");
@@ -1824,11 +1833,11 @@ function renderAllApps(){
         <td data-label="Company"><b>${esc(a.company)}</b>${a.location ? `<span class="locline muted">${esc(a.location)}</span>` : ""}</td>
         <td data-label="Role">${esc(a.role)}</td>
         <td data-label="Date applied">${fmtDate(a.dateApplied)}</td>
-        <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select class="compact" onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
+        <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select class="compact" data-action="set-app-field" data-id="${esc(a.id)}" data-field="status" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
         <td data-label="Source">${esc(a.source || "—")}</td>
-        <td data-label="Referral"><select class="compact" onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}">${REFERRALS.map(x=>`<option${x===normalizeReferral(a.referral)?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
+        <td data-label="Referral"><select class="compact" data-action="set-app-field" data-id="${esc(a.id)}" data-field="referral" aria-label="Referral for ${esc(a.company)}">${REFERRALS.map(x=>`<option${x===normalizeReferral(a.referral)?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
         <td class="nolabel actions"><div class="btnrow">
-          ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Link ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')" aria-label="Notes for ${esc(a.company)}: ${appNotes(a).length}" title="Notes">${icon("note")} ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
+          ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Link ↗</a>` : ""}<button class="btn small-btn" type="button" data-action="open-app-form" data-id="${esc(a.id)}">Edit</button><button class="btn small-btn" type="button" data-action="toggle-row" data-id="${esc(a.id)}" aria-label="Notes for ${esc(a.company)}: ${appNotes(a).length}" title="Notes">${icon("note")} ${appNotes(a).length}</button><button class="iconbtn" type="button" data-action="delete-app" data-id="${esc(a.id)}" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
         </div></td>
       </tr>
       ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a)}</div></td></tr>` : ""}
@@ -1842,8 +1851,8 @@ function renderNotes(){
         <h3>${esc(n.title)}</h3>
         <div class="btnrow">
           ${n.date ? `<span class="muted small">${fmtDate(n.date)}</span>` : ""}
-          <button class="btn small-btn" type="button" onclick="openNoteForm('${n.id}')">Edit</button>
-          <button class="btn small-btn danger" type="button" onclick="deleteNote('${n.id}')">Delete</button>
+          <button class="btn small-btn" type="button" data-action="open-note-form" data-id="${esc(n.id)}">Edit</button>
+          <button class="btn small-btn danger" type="button" data-action="delete-note" data-id="${esc(n.id)}">Delete</button>
         </div>
       </div>
       ${noteBodyHtml(n)}
@@ -1857,7 +1866,7 @@ function feedCard(f){
   const open = openFeedId === f.id;
   return `
   <article class="card${open ? " open" : ""}">
-    <button class="roleline" type="button" onclick="toggleFeed('${f.id}')" aria-expanded="${open}">
+    <button class="roleline" type="button" data-action="toggle-feed" data-id="${esc(f.id)}" aria-expanded="${open}">
       <span class="score ${label.cls}">${hasScore(f) ? esc(f.score) : "—"}</span>
       <span class="who"><b>${esc(f.company)}</b> · ${esc(f.role)}</span>
       <span class="loc">${esc(f.location || "City not stated")}</span>
@@ -1873,14 +1882,14 @@ function feedCard(f){
       ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Apply link ↗</a></p>` : ""}
       <div class="row" style="margin-top:14px">
         <label class="field" style="min-width:210px"><span class="k">Move to</span>
-          <select onchange="moveFeed('${f.id}', this.value)" aria-label="Move ${esc(f.company)} to section">
+          <select data-action="move-feed" data-id="${esc(f.id)}" aria-label="Move ${esc(f.company)} to section">
             ${FEED_SECTIONS.slice(0,4).map(x => `<option${x === f.section ? " selected" : ""}>${esc(x)}</option>`).join("")}
           </select></label>
         <div class="btnrow">
-          ${f.section === "Already applied/excluded" ? "" : `<button class="btn primary small-btn" type="button" onclick="feedToTracker('${f.id}','Applied')">I applied</button>`}
-          ${f.section === "Shortlist" || f.section === "Archive" ? `<button class="btn small-btn" type="button" onclick="feedToTracker('${f.id}','Saved')">Save for later</button>` : ""}
-          <button class="btn small-btn" type="button" onclick="openFeedForm('${f.id}')">Edit</button>
-          <button class="btn small-btn danger" type="button" onclick="deleteFeed('${f.id}')">Delete</button>
+          ${f.section === "Already applied/excluded" ? "" : `<button class="btn primary small-btn" type="button" data-action="feed-to-tracker" data-id="${esc(f.id)}" data-status="Applied">I applied</button>`}
+          ${f.section === "Shortlist" || f.section === "Archive" ? `<button class="btn small-btn" type="button" data-action="feed-to-tracker" data-id="${esc(f.id)}" data-status="Saved">Save for later</button>` : ""}
+          <button class="btn small-btn" type="button" data-action="open-feed-form" data-id="${esc(f.id)}">Edit</button>
+          <button class="btn small-btn danger" type="button" data-action="delete-feed" data-id="${esc(f.id)}">Delete</button>
         </div>
       </div>
     </div>
@@ -1920,7 +1929,7 @@ async function previewFeedResume(){
   openModal(fr.name, fileExt(fr.name) === "pdf" && url
     ? `<iframe class="preview" title="Feed résumé preview" src="${esc(url)}"></iframe>`
     : `<p class="muted">DOCX files can't be previewed here. Download it to open it.</p>
-       <p><button class="btn" type="button" onclick="downloadFeedResume()">Download</button></p>`,
+       <p><button class="btn" type="button" data-action="download-feed-resume">Download</button></p>`,
     "Close", () => closeModal());
 }
 function renderFeed(){
@@ -1931,7 +1940,7 @@ function renderFeed(){
   document.getElementById("feedTools").hidden = feedTab === "Profile & resumes" || !state.feed.length;
   document.getElementById("feedTabs").innerHTML = FEED_SECTIONS.map(s => {
     const n = s === "Profile & resumes" ? "" : ` (${state.feed.filter(f => f.section === s).length})`;
-    return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" onclick="setFeedTab('${esc(s)}')">${esc(s.replace("Already applied/excluded","Already applied / excluded"))}${n}</button>`;
+    return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" data-action="set-feed-tab" data-tab="${esc(s)}">${esc(s.replace("Already applied/excluded","Already applied / excluded"))}${n}</button>`;
   }).join("");
   const box = document.getElementById("feedList");
   if(feedTab === "Profile & resumes"){
@@ -1946,7 +1955,7 @@ function renderFeed(){
           ? `<div class="grid" style="margin-top:14px">${rows.map(([k,val]) =>
               `<div><div class="k">${esc(k)}</div>${esc(val || "—")}</div>`).join("")}</div>`
           : `<p class="muted">No profile yet. Add your name, email, country, experience and what roles you want in Settings.</p>`}
-        <p style="margin-top:16px"><button class="btn" type="button" onclick="showPage('settings')">Edit in Settings</button></p>
+        <p style="margin-top:16px"><button class="btn" type="button" data-action="show-page" data-page="settings">Edit in Settings</button></p>
       </div>
       <div class="card">
         <h3>Feed search settings</h3>
@@ -1963,19 +1972,19 @@ function renderFeed(){
           <label class="field"><span class="k">Last scan</span><input type="text" id="feed-lastScan" value="${esc(s.lastScan || "")}" placeholder="Not scanned yet"></label>
         </div>
         <p class="muted small" id="feedDailyText"></p>
-        <div class="btnrow"><button class="btn primary" type="button" onclick="saveFeedSettings()">Save feed settings</button>
-        <button class="btn ink" type="button" onclick="openDailyScan()">Set up daily scan</button></div>
+        <div class="btnrow"><button class="btn primary" type="button" data-action="save-feed-settings">Save feed settings</button>
+        <button class="btn ink" type="button" data-action="open-daily-scan">Set up daily scan</button></div>
       </div>
       <div class="card${fr ? "" : " needs-files"}">
         <h3>Feed résumé version</h3>
         <p class="muted small">The version Muse scores Feed roles against. Stored separately from your Kit résumés, and separately from your tracker data. PDF or DOCX, max ${RESUME_MAX_MB} MB.</p>
         ${fr ? `<p class="fileline"><b>${esc(fr.name)}</b> · ${esc(fmtSize(fr.size))}${fr.uploadedAt ? " · added " + esc(fmtDate(fr.uploadedAt)) : ""}</p>
-        <div class="btnrow"><button class="btn small-btn" type="button" onclick="previewFeedResume()">Preview</button>
-        <button class="btn small-btn" type="button" onclick="downloadFeedResume()">Download</button>
-        <button class="btn small-btn danger" type="button" onclick="deleteFeedResume()">Delete</button></div>`
+        <div class="btnrow"><button class="btn small-btn" type="button" data-action="preview-feed-resume">Preview</button>
+        <button class="btn small-btn" type="button" data-action="download-feed-resume">Download</button>
+        <button class="btn small-btn danger" type="button" data-action="delete-feed-resume">Delete</button></div>`
         : `<p class="muted">No Feed résumé version yet.</p>`}
         <label class="field needs-files" style="margin-top:14px"><span class="k">${fr ? "Replace with" : "Upload"} PDF / DOCX</span>
-          <input type="file" id="feedResumeFile" accept=".pdf,.docx" onchange="uploadFeedResume(this)"></label>
+          <input type="file" id="feedResumeFile" accept=".pdf,.docx" data-action="feed-resume-upload"></label>
       </div>
       <div class="card">
         <h3>Kit résumés</h3>
@@ -1983,7 +1992,7 @@ function renderFeed(){
           ? `<ul class="plainlist">${state.kitResumes.map(r =>
               `<li><b>${esc(r.title)}</b>${r.isDefault ? ' <span class="chip">Default</span>' : ""} <span class="muted small">${r.file ? esc(r.file.name) : (r.content || "").length + " characters"}</span></li>`).join("")}</ul>`
           : `<p class="muted">No Kit résumé versions yet — add them in Kit.</p>`}
-        <p><button class="btn" type="button" onclick="showPage('kit')">Open Kit</button></p>
+        <p><button class="btn" type="button" data-action="show-page" data-page="kit">Open Kit</button></p>
       </div>`;
     renderDailyText();
     return;
@@ -1996,7 +2005,7 @@ function renderFeedList(){
   const all = state.feed.filter(f => f.section === feedTab);
   const strong = all.filter(f => hasScore(f) && Number(f.score) >= 70), medium = all.filter(f => hasScore(f) && Number(f.score) >= 60 && Number(f.score) < 70);
   document.getElementById("fitFilters").innerHTML = short ? [["All","All"],["Strong",`Strong fit 70+ (${strong.length})`],["Medium",`Medium fit 60–69 (${medium.length})`]]
-    .map(([k,t]) => `<button type="button" class="${fitFilter === k ? "active" : ""}" aria-pressed="${fitFilter === k}" onclick="setFitFilter('${k}')">${t}</button>`).join("") : "";
+    .map(([k,t]) => `<button type="button" class="${fitFilter === k ? "active" : ""}" aria-pressed="${fitFilter === k}" data-action="set-fit-filter" data-filter="${esc(k)}">${t}</button>`).join("") : "";
   let list = !short || fitFilter === "All" ? all : fitFilter === "Strong" ? strong : medium;
   list = list.filter(f => !q || norm([f.company, f.role, f.location].join(" ")).includes(q)).sort((x,y) => (Number(y.score) || 0) - (Number(x.score) || 0));
   const empties = {
@@ -2010,16 +2019,121 @@ function renderFeedList(){
     : `<div class="empty">${all.length ? "No roles match that search or filter." : empties[feedTab]}</div>`);
 }
 function renderAll(){
-  // Each section renders on its own: one bad row must never kill the page
-  // (or, when installed in a Space, stop click handlers being registered).
-  [hydrateFiles,normalizeApps,tidyFeed,renderDailyText,renderBoxes,renderMailStatus,
-   renderInProcess,renderActions,renderAllApps,renderNotes,renderFeed,renderKit]
-   .forEach(fn => { try{ fn(); }catch(e){ console.error(fn.name, e); } });
+  // Each section renders on its own: one bad row must never kill the page.
+  // Click handling is delegated (below) and bound before the first render,
+  // so a failing section can never stop the rest of the page responding.
+  const sections = [
+    ["files", hydrateFiles], ["normalize", normalizeApps], ["feed cleanup", tidyFeed],
+    ["daily text", renderDailyText], ["hub boxes", renderBoxes],
+    ["mail status", renderMailStatus], ["in process", renderInProcess],
+    ["take action", renderActions], ["all applications", renderAllApps],
+    ["interview notes", renderNotes], ["feed", renderFeed], ["kit", renderKit]
+  ];
+  for(const [name, fn] of sections){
+    try{ fn(); }catch(e){ console.error("TrackToHired section failed:", name, e); }
+  }
 }
 
-/* ---------------- init ---------------- */
+/* ---------------- one delegated event handler ----------------
+   Every interactive element carries data-action (plus data-* arguments).
+   There are no inline handlers anywhere: markup, including rows rendered
+   later, never needs wiring of its own. ACTIONS maps each action to the
+   one event type it answers, so e.g. a checkbox click cannot also fire
+   its change action. bindDelegation() runs before the first render. */
+const ACTIONS = {
+  "show-page": ["click", el => showPage(el.dataset.page)],
+  "scroll-to-section": ["click", el => scrollToSection(el.dataset.target)],
+  "toggle-section": ["click", el => toggleSection(el.dataset.section)],
+  "toggle-filters": ["click", () => toggleFilters()],
+  "clear-filters": ["click", () => clearFilters()],
+  "open-sync": ["click", () => openSync()],
+  "refresh-sync-msg": ["change", () => refreshSyncMsg()],
+  "open-scan": ["click", () => openScan()],
+  "open-daily-scan": ["click", () => openDailyScan()],
+  "open-feed-profile": ["click", () => openFeedProfile()],
+  "save-settings": ["click", () => saveSettings()],
+  "save-feed-settings": ["click", () => saveFeedSettings()],
+  "copy-backup": ["click", () => copyBackup()],
+  "save-bar": ["click", () => saveBarAction()],
+  "try-close": ["click", () => tryClose()],
+  "ask-yes": ["click", () => answerAsk(true)],
+  "ask-no": ["click", () => answerAsk(false)],
+  "overlay-backdrop": ["click", (el, ev) => { if(ev.target === el) tryClose(); }],
+  "modal-submit": ["submit", (el, ev) => submitModal(ev)],
+  "render-all-apps": ["change", () => renderAllApps()],
+  "search-apps": ["input", () => renderAllApps()],
+  "search-feed": ["input", () => renderFeedList()],
+  "search-kit": ["input", () => renderKit()],
+  "open-app-form": ["click", el => openAppForm(el.dataset.id || undefined)],
+  "delete-app": ["click", el => deleteApp(el.dataset.id)],
+  "set-app-field": ["change", el => setAppField(el.dataset.id, el.dataset.field, el.value)],
+  "toggle-card": ["click", el => toggleCard(el.dataset.id)],
+  "toggle-row": ["click", el => toggleRow(el.dataset.id)],
+  "open-round": ["click", el => openRound(el.dataset.id, el.dataset.roundId || undefined)],
+  "delete-round": ["click", el => deleteRound(el.dataset.id, el.dataset.roundId)],
+  "open-app-notes": ["click", el => openAppNotes(el.dataset.id)],
+  "open-action-form": ["click", el => openActionForm(el.dataset.id || undefined)],
+  "toggle-action": ["change", el => toggleAction(el.dataset.id, el.checked)],
+  "delete-action": ["click", el => deleteAction(el.dataset.id)],
+  "toggle-club": ["click", el => toggleClub(el.dataset.key)],
+  "open-note-form": ["click", el => openNoteForm(el.dataset.id || undefined)],
+  "delete-note": ["click", el => deleteNote(el.dataset.id)],
+  "copy-note-field": ["click", el => copyNoteField(el.dataset.id, el.dataset.field, el.dataset.label)],
+  "download-note-audio": ["click", el => downloadNoteAudio(el.dataset.id)],
+  "toggle-note-recorder": ["change", () => toggleNoteRecorder()],
+  "start-recording": ["click", () => startRecording()],
+  "stop-recording": ["click", () => stopRecording()],
+  "download-draft-audio": ["click", () => downloadDraftAudio()],
+  "remove-note-audio": ["click", () => removeNoteAudio()],
+  "note-audio-upload": ["change", el => handleNoteAudioUpload(el)],
+  "open-feed-form": ["click", el => openFeedForm(el.dataset.id || undefined)],
+  "toggle-feed": ["click", el => toggleFeed(el.dataset.id)],
+  "move-feed": ["change", el => moveFeed(el.dataset.id, el.value)],
+  "feed-to-tracker": ["click", el => feedToTracker(el.dataset.id, el.dataset.status)],
+  "delete-feed": ["click", el => deleteFeed(el.dataset.id)],
+  "set-feed-tab": ["click", el => setFeedTab(el.dataset.tab)],
+  "set-fit-filter": ["click", el => setFitFilter(el.dataset.filter)],
+  "preview-feed-resume": ["click", () => previewFeedResume()],
+  "download-feed-resume": ["click", () => downloadFeedResume()],
+  "delete-feed-resume": ["click", () => deleteFeedResume()],
+  "feed-resume-upload": ["change", el => uploadFeedResume(el)],
+  "open-kit-form": ["click", el => openKitForm(el.dataset.kind, el.dataset.id || null,
+    el.dataset.presetTitle || undefined, el.dataset.presetGroup || undefined)],
+  "copy-kit": ["click", el => copyKit(el.dataset.kind, el.dataset.id)],
+  "set-default-resume": ["click", el => setDefaultResume(el.dataset.id)],
+  "download-kit-file": ["click", el => downloadKitFile(el.dataset.kind, el.dataset.id)],
+  "preview-kit": ["click", el => previewKit(el.dataset.kind, el.dataset.id)],
+  "delete-kit": ["click", el => deleteKit(el.dataset.kind, el.dataset.id)]
+};
+function handleDelegatedEvent(ev){
+  try{
+    if(ev.type === "keydown"){ if(ev.key === "Escape") escapeKey(); return; }
+    const el = ev.target.closest ? ev.target.closest("[data-action]") : null;
+    if(!el) return;
+    const action = ACTIONS[el.dataset.action];
+    if(!action) return;
+    const [type, run] = action;
+    if(ev.type !== type) return;
+    run(el, ev);
+  }catch(e){
+    console.error("TrackToHired action failed:", ev.type, e);
+    try{ toast("Something went wrong there — the rest of your tracker still works. Try again."); }catch(_){}
+  }
+}
+let delegationBound = false;
+function bindDelegation(){
+  if(delegationBound) return;
+  delegationBound = true;
+  for(const type of ["click", "change", "input", "submit", "keydown"])
+    document.addEventListener(type, handleDelegatedEvent);
+}
+
+/* ---------------- init ----------------
+   Handlers first, then static scaffolding, then the first render: even if
+   a section throws while rendering, every button already works. */
+bindDelegation();
 document.getElementById("nav").innerHTML = PAGES.map(([id,label],i) =>
-  `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" onclick="showPage('${id}')">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
+  `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" data-action="show-page">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
 document.getElementById("referralFilter").innerHTML=`<option>All referrals</option>`+REFERRALS.map(x=>`<option>${esc(x)}</option>`).join("");
 document.getElementById("sourceFilter").innerHTML = `<option>All sources</option>` + SOURCES.map(x => `<option>${esc(x)}</option>`).join("");
 document.getElementById("statusFilter").innerHTML =
