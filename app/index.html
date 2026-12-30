@@ -152,11 +152,15 @@ textarea{min-height:96px;resize:vertical}
 .toolbar select{width:auto;min-width:170px}
 .tablewrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:normal;word-break:normal;hyphens:none}
+.locline{display:block;margin-top:2px}
+td select.compact{width:auto;max-width:100%;padding:6px 26px 6px 9px;font-size:14px;border-radius:9px}
+#filtersRow{display:none;gap:10px;flex-wrap:wrap;align-items:center}
+#filtersRow.open{display:flex}
 th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 tr:last-child td{border-bottom:0}
 tr.detailrow td{background:var(--bg)}
-td .btnrow{gap:6px;flex-wrap:nowrap}
+td .btnrow{gap:6px;flex-wrap:wrap}
 .actionitem{display:flex;gap:12px;align-items:flex-start}
 .actionitem .grow{flex:1;min-width:0}
 .actionitem.done .action-title{text-decoration:line-through;color:var(--dim)}
@@ -203,6 +207,17 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .settings-grid .full{grid-column:1/-1}
 
+/* ---------- table stacks earlier: 7 columns do not fit beside the rail ---------- */
+@media(max-width:1024px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--border);padding:10px 0}
+  tr:last-child{border-bottom:0}
+  td{border-bottom:0;padding:5px 14px}
+  td::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+  td.nolabel::before{content:none}
+}
 /* ---------- phone: fixed bottom nav, 5 tabs, no horizontal scroll ---------- */
 @media(max-width:760px){
   .layout{flex-direction:column}
@@ -233,19 +248,12 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   .card{padding:16px}.card.inproc{padding:0}
   .toolbar select{width:100%}
   #toast{bottom:92px}
-  table,thead,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
-  tr{border-bottom:1px solid var(--border);padding:10px 0}
-  tr:last-child{border-bottom:0}
-  td{border-bottom:0;padding:5px 14px}
-  td::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
-  td.nolabel::before{content:none}
-  td .btnrow{flex-wrap:wrap}
   .mailrow .btn{width:100%}
   .roleline .who{min-width:140px}
 }
-.collapsedcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-top:18px}.collapsedcard h2{margin:0}.showbtn{color:var(--teal);font-weight:800;background:none;border:0}.howcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 26px;margin-bottom:18px;line-height:1.65}.kitsearch{margin:22px 0;width:100%}.readycheck{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--dim)}
+.collapsedcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-top:18px}.collapsedcard h2{margin:0}.collapsedcard>.row{flex-wrap:nowrap;align-items:flex-start}.collapsedcard>.row>div:first-child{flex:1;min-width:0}.collapsedcard .btnrow{margin-left:auto;flex:none;flex-wrap:nowrap}.showbtn{color:var(--teal);font-weight:800;background:none;border:0;margin-left:auto;flex:none;white-space:nowrap;padding:6px 0 6px 12px}.howcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 26px;margin-bottom:18px;line-height:1.65}.kitsearch{margin:22px 0;width:100%}.readycheck{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--dim)}
+input[type=file]{width:100%;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;background:var(--bg)}
+audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margin:8px 0;overflow-wrap:anywhere}.recbox{border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:16px}.recbox .timer{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700}iframe.preview{width:100%;height:62vh;border:1px solid var(--border);border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -286,17 +294,18 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div class="section-body" id="allSection" style="margin-top:14px">
         <div class="toolbar">
           <input class="grow" type="text" id="search" placeholder="Search company, role, status, location, referral..." aria-label="Search applications" oninput="renderAllApps()">
-          <button class="btn small-btn" type="button" onclick="const f=document.getElementById('filtersRow');f.style.display=f.style.display==='flex'?'none':'flex'">Filters ↓</button>
-          <span id="filtersRow" style="display:none;gap:10px;flex-wrap:wrap"><select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
+          <button class="btn small-btn" type="button" id="filtersToggle" aria-expanded="false" onclick="toggleFilters()">Filters ↓</button>
+          <span id="filtersRow"><select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
           <select id="sourceFilter" aria-label="Filter by source" onchange="renderAllApps()"></select>
-          <select id="referralFilter" aria-label="Filter by referral" onchange="renderAllApps()"></select></span>
+          <select id="referralFilter" aria-label="Filter by referral" onchange="renderAllApps()"></select>
+          <button class="btn small-btn" type="button" id="clearFilters" onclick="clearFilters()">Clear filters</button></span>
           <select id="sortBy" aria-label="Sort applications" onchange="renderAllApps()"><option value="new">Recently applied first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
         </div>
         <p class="muted small" id="allCount"></p>
         <div id="all"></div>
       </div>
 
-      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes, recordings and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show ↓</button></div></div></div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes, recordings, transcripts and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show ↓</button></div></div></div>
       <div class="section-body" id="notesSection" style="margin-top:14px">
         <div id="interviewNotes"></div>
       </div>
@@ -327,7 +336,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" oninput="renderKit()">
 
       <div class="row" style="margin-top:26px">
-        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. Upload the file, paste the text, or both — and note which version you sent with each job. Storage only; no tailoring.</p></div>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. Upload a PDF, DOC, DOCX, TXT or MD file (max 10 MB), paste the text, or both — and note which version you sent with each job. Storage only; no tailoring.</p></div>
         <button class="btn primary small-btn" type="button" onclick="openKitForm('resume')">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
@@ -350,87 +359,59 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
     <!-- ================= HOW TO USE ================= -->
     <section class="page" id="page-how">
-      <div class="row"><h1>How to use</h1><button class="btn" type="button" onclick="showPage('home')">⌂ Open Home</button></div>
+      <div class="row"><h1>How to use</h1><button class="btn" type="button" onclick="showPage('home')"><svg class="i"><use href="#i-home"/></svg>Open Home</button></div>
       <div style="margin-top:22px"><div class="howcard">
         <p><b>Home</b> is your tracker: roles in process, what needs you under Take action, and every application below.</p>
         <p><b>Feed</b> is your Opportunity Radar: Strong and Medium fit roles ranked by score, with pursuing, archive and the already-applied registry. Marking a role applied there adds it to your tracker.</p>
         <p><b>Kit</b> holds your résumé versions and standard answers, ready to paste.</p>
-        <p><b>Settings</b> holds your profile and Gmail or Outlook sync.</p>
-        <p><b>Gmail or Outlook</b> keeps Home current: the first sync covers the last 30 days (60/90 below, takes longer), every email about one company + role is clubbed into a single row, people and ATS senders (Greenhouse, Workday, foundit) are never treated as companies, and an application closed without an email must be marked closed manually. After that, daily refreshes cover just the last day or so.</p>
+        <p><b>Settings</b> holds your name, email, country, experience and target roles, plus Gmail or Outlook sync. Feed search settings, the daily scan and your Feed résumé version live in <b>Feed → Profile &amp; resumes</b>.</p>
+        <p><b>Gmail or Outlook</b> keeps Home current: the first sync covers the last 30 days (you can expand it to 60 or 90 days; that takes longer), every email about one company + role is clubbed into a single row, people and ATS senders (Greenhouse, Workday, foundit) are never treated as companies, and an application closed without an email must be marked closed manually. <span id="howDailyRefresh">After that, sync again whenever you like — or set up a daily scan in Feed → Profile &amp; resumes.</span></p>
       </div><div class="howcard">
         <h2 style="margin-top:0">Sync Gmail or Outlook again</h2>
         <p><b>First sync covers the last 30 days</b> by default. You can expand it to 60 or 90 days — it takes longer, and older applications are more likely to be stale or already closed.</p>
         <p><b>One row per company + role.</b> Confirmations, referrals, replies, invites and rejections about the same application are clubbed into that single row — never repeated rows.</p>
         <p><b>People and ATS senders are never companies.</b> A recruiter's name becomes the contact; Greenhouse, Workday, foundit and similar senders are read through to the real employer.</p>
         <p><b>Closed without an email?</b> If an application closed but no email said so, sync can't know — mark it closed (Rejected) manually.</p>
-        <p><b>Then it stays current daily.</b> After the first sync, automatic daily refreshes only cover the last day or so, so they're quick. Open the tracker after a week and that sync simply covers the week.</p>
-        <p><button class="btn primary" type="button" onclick="openSync()">✉ Sync Gmail or Outlook now</button></p>
+        <p id="howDailyState"><b>Daily scan is off.</b> Nothing runs automatically until you set it up in Feed → Profile &amp; resumes (below). A manual sync simply covers the time since your last sync.</p>
+        <p><button class="btn primary" type="button" onclick="openSync()"><svg class="i"><use href="#i-mail"/></svg>Sync Gmail or Outlook now</button></p>
+      </div><div class="howcard">
+        <h2 style="margin-top:0">Add a job by link, or manually</h2>
+        <p><b>Paste a link:</b> on Home, tap <b>Add a job</b>, paste the job posting into <b>Job link</b>, add the company and role, and save. The link stays on the row so you can reopen the posting, and the source is set to Pasted link.</p>
+        <p><b>Add manually:</b> tap <b>Add a job</b> and fill in what you know — no link needed. You can add or change the Job link later with <b>Edit</b>.</p>
+        <h2>Set up the daily scan</h2>
+        <p id="howDailySetup">In <b>Feed → Profile &amp; resumes</b>, choose a morning time, tap <b>Set up daily scan</b>, and send Muse the message it gives you. Tick “Muse has set up my daily scan” only once Muse confirms the daily job exists.</p>
+        <p><button class="btn" type="button" onclick="openFeedProfile()">Open Feed profile</button></p>
       </div></div>
     </section>
 
     <!-- ================= SETTINGS ================= -->
     <section class="page" id="page-settings">
       <h1>Settings</h1>
-
       <div class="card" style="margin-top:18px">
-        <h3>Email</h3>
-        <div class="mailrow" style="border:0;padding:6px 0 14px">
+        <div class="mailrow" style="border:0;padding:0">
           <div class="mail-main" id="settingsMailMain">Gmail or Outlook · Not synced yet</div>
           <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
         </div>
-        <div class="settings-grid">
-          <label class="field"><span class="k">Email to import from</span>
-            <select id="set-emailProvider">
-              <option value="">Not chosen yet</option>
-              <option value="gmail">Gmail</option>
-              <option value="outlook">Outlook</option>
-              <option value="none">None — I'll add jobs myself</option>
-            </select>
-          </label>
-          <label class="field"><span class="k">Last synced</span><input type="text" id="set-lastSynced" placeholder="Not synced yet"></label>
-        </div>
       </div>
-
-      <div class="card">
-        <h3>Daily scan</h3>
-        <div class="settings-grid">
-          <label class="checkline"><input type="checkbox" id="set-dailyScan"> Muse has set up my daily scan</label>
-          <label class="field"><span class="k">Around</span><input type="time" id="set-dailyScanTime" value="08:00"></label>
-          <label class="field"><span class="k">Last scan</span><input type="text" id="set-lastScan" placeholder="Not scanned yet"></label>
-        </div>
-        <p class="muted small">Once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.</p>
-        <p><button class="btn ink" type="button" onclick="openDailyScan()">Set up daily scan</button></p>
-      </div>
-
       <div class="card">
         <h3>Profile</h3>
-        <p class="muted small">Used to score Feed roles and tailor applications. Nothing is pre-filled.</p>
         <div class="settings-grid">
           <label class="field"><span class="k">Name</span><input type="text" id="set-name" autocomplete="name"></label>
           <label class="field"><span class="k">Email</span><input type="email" id="set-email" autocomplete="email" placeholder="you@example.com"></label>
           <label class="field"><span class="k">Country</span><input type="text" id="set-country" placeholder="Your country"></label>
           <label class="field"><span class="k">Experience</span><input type="text" id="set-experience" placeholder="e.g. years and field"></label>
           <label class="field full"><span class="k">What roles are you looking for?</span><input type="text" id="set-targetRoles" placeholder="e.g. job titles you want"></label>
-          <label class="field full"><span class="k">Locations</span><input type="text" id="set-locations" placeholder="e.g. cities, or Remote"></label>
-          <label class="field"><span class="k">Pay floor</span><input type="text" id="set-payFloor" placeholder="Your minimum pay"></label>
-          <label class="field"><span class="k">Notice period</span><input type="text" id="set-notice" placeholder="e.g. 30 days"></label>
-          <label class="field full"><span class="k">Hard no's</span><input type="text" id="set-hardNos" placeholder="e.g. No sales quota roles"></label>
         </div>
-      </div>
-      <div class="card">
-        <h3>Backup</h3>
-        <p class="muted small">Copies everything in this tracker as text. Keep it somewhere private: it includes your applications and notes.</p>
-        <p><button class="btn" type="button" onclick="copyText(JSON.stringify(state), 'Backup copied')">Copy a backup</button></p>
-      </div>
-      <div class="btnrow">
-        <button class="btn primary" type="button" onclick="saveSettings()">Save settings</button>
-        <span class="muted small" id="settingsSaved"></span>
+        <div class="btnrow" style="margin-top:18px">
+          <button class="btn primary" type="button" onclick="saveSettings()">Save</button>
+          <span class="muted small" id="settingsSaved"></span>
+        </div>
       </div>
     </section>
   </main>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
 
 <div class="overlay" id="askBox" role="alertdialog" aria-modal="true" aria-labelledby="askText" style="z-index:55">
   <div class="modal" style="max-width:440px">
@@ -462,7 +443,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
    on every change) so the tracker survives across devices. Keep the shape. */
 const STORE_KEY = "tth_v11";
 const STATUSES = ["Saved","Applied","Screening","Interviewing","Outcome awaited","Offer","Rejected"];
-const REFERRALS = ["Referral","Direct application","Looking for referral"];
+const REFERRALS = ["Not set","Referral","Direct application","Looking for referral"];
 const SOURCES = ["From email","Curated feed","Pasted link","Added manually"];
 const IN_PROCESS = ["Screening","Interviewing","Outcome awaited","Offer"];
 const IN_PROCESS_ORDER = ["Offer","Interviewing","Outcome awaited","Screening"];
@@ -471,13 +452,14 @@ const FEED_SECTIONS = ["Shortlist","Pursuing","Archive","Already applied/exclude
 const PAGES = [["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"],["settings","Settings"]];
 
 const emptyState = () => ({
-  apps: [],        // {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
+  apps: [],        // {id,company,role,location,link,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
   actions: [],     // {id,kind,title,detail,due,done,createdAt}
-  notes: [],       // interview notes {id,appId,title,date,body}
+  notes: [],       // interview notes {id,appId,title,date,body,transcript,prepBrief,audio:{name,type,size,dataUrl,duration}|null}
   feed: [],        // {id,company,role,location,score,section,link,why,risks,resumeVersion,postedDate,verified,archiveReason}
-  kitResumes: [],  // {id,title,content,isDefault}
+  kitResumes: [],  // {id,title,content,isDefault,file:{name,type,size,dataUrl,uploadedAt}|null}
   kitWorkday: [],  // {id,title,content} Workday role descriptions
   kitAnswers: [],  // {id,title,group,content}
+  feedResume: null, // Feed Profile résumé version, stored separately from Kit: {name,type,size,dataUrl,uploadedAt} | null
   settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"",lastSynced:"",dailyScan:false,dailyScanTime:"08:00",lastScan:"",lastScanNotes:""}
 });
 let state = load();
@@ -496,6 +478,19 @@ const dotClass = s => String(s).split(" ")[0];
 const pill = s => `<span class="pill"><span class="dot ${esc(dotClass(s))}"></span>${esc(s)}</span>`;
 function logHistory(a, text){ (a.history = a.history || []).unshift({at: today(), text}); }
 
+function normalizeReferral(v){ return v === "Direct" ? "Direct application" : REFERRALS.includes(v) ? v : "Not set"; }
+// One referral list and one job-link field everywhere, however the data arrived.
+function normalizeApps(){
+  let changed = false;
+  for(const a of state.apps){
+    const r = normalizeReferral(a.referral);
+    if(a.referral !== r){ a.referral = r; changed = true; }
+    if(!a.link && a.postingUrl){ a.link = a.postingUrl; changed = true; }
+    if("postingUrl" in a){ delete a.postingUrl; changed = true; }
+  }
+  if(changed) save();
+  return changed;
+}
 function load(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
@@ -504,13 +499,20 @@ function load(){
     const base = emptyState();
     for(const k of Object.keys(base)){
       if(k === "settings") base.settings = Object.assign(base.settings, parsed.settings || {});
+      else if(k === "feedResume") base.feedResume = parsed.feedResume && typeof parsed.feedResume === "object" ? parsed.feedResume : null;
       else if(Array.isArray(parsed[k])) base[k] = parsed[k];
+    }
+    for(const a of base.apps){
+      a.referral = normalizeReferral(a.referral);
+      if(!a.link && a.postingUrl) a.link = a.postingUrl;
+      delete a.postingUrl;
     }
     return base;
   }catch(e){ return emptyState(); }
 }
 function save(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){ /* storage full/blocked: keep working in-memory */ }
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
+  catch(e){ return false; /* storage full/blocked: caller decides; app keeps working in-memory */ }
 }
 const uid = () => "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -519,6 +521,29 @@ const byId = (list,id) => list.find(x => x.id === id);
 function safeUrl(u){
   const s = String(u ?? "").trim();
   return /^https?:\/\/[^\s]+$/i.test(s) ? s : "";
+}
+const MB = 1024 * 1024;
+const fmtSize = n => !n ? "" : n < MB ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / MB).toFixed(1) + " MB";
+const fileExt = name => String(name || "").split(".").pop().toLowerCase();
+function checkFile(file, exts, maxMB, label){
+  if(!file || !file.size) return `Choose a ${label} file first.`;
+  if(exts && !exts.includes(fileExt(file.name))) return `${label} must be ${exts.map(e => e.toUpperCase()).join(", ")}.`;
+  if(file.size > maxMB * MB) return `${label} is ${fmtSize(file.size)} — the limit is ${maxMB} MB.`;
+  return "";
+}
+const readAs = (file, how) => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(r.result); r.onerror = () => reject(new Error("read failed"));
+  how === "text" ? r.readAsText(file) : r.readAsDataURL(file);
+});
+async function fileRecord(file){
+  return {name: file.name, type: file.type || "", size: file.size, dataUrl: await readAs(file, "data"), uploadedAt: today()};
+}
+function downloadFile(file){
+  if(!file || !String(file.dataUrl || "").startsWith("data:")) return toast("No file stored to download.");
+  const a = document.createElement("a");
+  a.href = file.dataUrl; a.download = file.name || "download";
+  document.body.appendChild(a); a.click(); a.remove();
 }
 function fmtDate(d){
   if(!d) return "—";
@@ -598,13 +623,15 @@ function openModal(title, bodyHtml, submitLabel, handler){
   const first = document.querySelector("#modalBody input, #modalBody textarea, #modalBody select");
   if(first) first.focus();
 }
-function formText(){ return JSON.stringify([...new FormData(document.getElementById("modalForm"))]); }
+function formText(){ return JSON.stringify([...new FormData(document.getElementById("modalForm"))].map(([k,v]) => v instanceof File ? [k, v.name, v.size] : [k, v])); }
 function closeModal(){
+  stopNoteRecorder(true);
   document.getElementById("overlay").classList.remove("open");
   modalHandler = null;
 }
 function tryClose(){
-  if(modalHandler && formText() !== modalStart) ask("Close without saving? What you typed will be lost.", "Close", closeModal);
+  if(modalHandler && (formText() !== modalStart || noteAudioChanged()))
+    ask("Close without saving? What you typed or recorded will be lost.", "Close", closeModal);
   else closeModal();
 }
 // In-page question. Browser confirm() boxes can be blocked where this is hosted.
@@ -627,6 +654,7 @@ document.getElementById("modalForm").addEventListener("submit", ev => {
   if(!modalHandler) return;
   const data = {};
   new FormData(ev.target).forEach((v,k) => { data[k] = typeof v === "string" ? v.trim() : v; });
+  ev.target.querySelectorAll('input[type="file"][name]').forEach(el => { data[el.name] = el.files && el.files[0] ? el.files[0] : null; });
   modalHandler(data);
 });
 document.getElementById("overlay").addEventListener("click", ev => {
@@ -647,13 +675,6 @@ function syncPrompt(provider){
   return `Import my job applications from ${from}, ${last ? "since my last sync (" + last + ")" : "last 30 days"}. Read-only, job-application email only. Club one row per company + role, update my TrackToHired tracker and its Last synced time, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
 }
 function openSync(){
-  if(state.settings.emailProvider === "none"){
-    openModal("Sync now",
-      `<p>You chose <b>None</b> for email in Settings, so there's nothing to import from.</p>
-       <p class="muted">Pick Gmail or Outlook in Settings if you'd like Muse to import your job-application email (read-only), or keep adding jobs yourself with <b>Add a job</b>.</p>`,
-      "Open Settings", () => { closeModal(); showPage("settings"); });
-    return;
-  }
   const p = state.settings.emailProvider === "outlook" ? "Outlook" : "Gmail";
   openModal("Sync now",
     `<p>Muse reads your job emails and fills this tracker. Send Muse this message:</p>
@@ -668,12 +689,12 @@ function openSync(){
 
 function dailyScanPrompt(){
   const t = state.settings.dailyScanTime || "08:00";
-  return `Set up a daily TrackToHired scan for me, every morning around ${t}. Each day: (1) import my job applications from ${providerLabel()} since the last sync, read-only, job-application email only, clubbing one row per company + role; (2) scan employer career pages and public job boards (no LinkedIn scraping) for new Strong fit (70+) and Medium fit (60–69) roles for my profile, excluding anything already applied to; (3) update my tracker and Feed, note the last synced / last scan times in Settings, and report only what changed plus new Take action items. Never send, edit, label, archive or delete mail.`;
+  return `Set up a daily TrackToHired scan for me, every morning around ${t}. Each day: (1) import my job applications from ${providerLabel()} since the last sync, read-only, job-application email only, clubbing one row per company + role; (2) scan employer career pages and public job boards (no LinkedIn scraping) for new Strong fit (70+) and Medium fit (60–69) roles for my profile, excluding anything already applied to; (3) update my tracker and Feed, note the last synced / last scan times in my tracker, and report only what changed plus new Take action items. Never send, edit, label, archive or delete mail.`;
 }
 function openDailyScan(){
   openModal("Daily scan — ask Muse to schedule it",
     `<p>This page can't run on a schedule. <b>Daily scan means asking Muse</b> to create a daily morning job that syncs ${esc(providerLabel())} (read-only) and scans the Feed, then reports only changes.</p>
-     <p class="muted">Save your Daily scan time in Settings first, then copy this message and send it to Muse in chat:</p>
+     <p class="muted">Save your daily scan time in Feed → Profile &amp; resumes first, then copy this message and send it to Muse in chat:</p>
      ${field("Message for Muse", `<textarea readonly>${esc(dailyScanPrompt())}</textarea>`, true)}`,
     "Copy message", () => { copyText(dailyScanPrompt(), "Daily scan message copied"); closeModal(); });
 }
@@ -684,7 +705,7 @@ function duplicateApp(company, role, exceptId){
 }
 function openAppForm(id){
   const a = id ? byId(state.apps, id) : null;
-  const v = a || {status:"Applied", referral:"Direct application", source:"Added manually", chaseLabel:"Chase outcome"};
+  const v = a || {status:"Applied", referral:"Not set", source:"Added manually", chaseLabel:"Chase outcome"};
   openModal(a ? "Edit application" : "Add a job",
     `<div class="formgrid">
       ${field("Company *", textIn("company", v.company, "Company name"))}
@@ -696,19 +717,22 @@ function openAppForm(id){
       ${field("Follow-up label", selectIn("chaseLabel", ["Chase outcome","Next round","Decide by"], v.chaseLabel || "Chase outcome"))}
       ${field("Follow-up date / note", textIn("chase", v.chase, "e.g. 12 Jan"))}
       ${field("Status", selectIn("status", STATUSES, v.status))}
-      ${field("Referral", selectIn("referral", REFERRALS, v.referral))}
+      ${field("Referral", selectIn("referral", REFERRALS, normalizeReferral(v.referral)))}
       ${field("Source", selectIn("source", SOURCES, v.source))}
-      <div></div>
+      ${field("Job link", `<input type="url" name="link" value="${esc(v.link || v.postingUrl || "")}" placeholder="https://…">`, true)}
       ${field("Notes (one per line)", areaIn("notes", v.notes, "Stage: …\nNext: …"), true)}
     </div>`,
     a ? "Save changes" : "Add job",
     data => {
       if(!data.company || !data.role) return formError("Company and role are both needed.");
       if(!validDate(data.dateApplied)) return formError("That date applied isn't a real date — please fix it.");
+      if(data.link && !safeUrl(data.link)) return formError("Job link must start with http:// or https://");
+      data.referral = normalizeReferral(data.referral);
       if(duplicateApp(data.company, data.role, id))
         return formError(`Already tracked: ${data.company} · ${data.role}. One row per company + role — edit that row instead.`);
-      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); toast("Application updated."); }
-      else{ const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); toast("Job added to your tracker."); }
+      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); delete a.postingUrl; toast("Application updated."); }
+      else{ if(data.link && data.source === "Added manually") data.source = "Pasted link";
+        const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); toast("Job added to your tracker."); }
       save(); closeModal(); renderAll();
     });
 }
@@ -724,7 +748,7 @@ function deleteApp(id){
 function setAppField(id, key, value){
   const a = byId(state.apps, id); if(!a) return;
   if(key === "status" && a.status !== value) logHistory(a, `${a.status} → ${value}`);
-  a[key] = value; save(); renderAll();
+  a[key] = key === "referral" ? normalizeReferral(value) : value; save(); renderAll();
   if(key === "status") toast(`${a.company} is now ${value}.`);
 }
 function toggleCard(id){ openCardId = openCardId === id ? null : id; renderInProcess(); }
@@ -751,7 +775,7 @@ function openAppNotes(id){
   const list = appNotes(a);
   if(!list.length) return openNoteForm(null, a);
   openModal(`Interview notes · ${a.company}`, list.map(n => `<div class="card"><div class="row"><b>${n.date ? fmtDate(n.date) : "No date"}</b>
-    <button class="link" type="button" onclick="openNoteForm('${n.id}')">Edit</button></div><p style="white-space:pre-wrap">${esc(n.body || "Blank")}</p></div>`).join(""),
+    <button class="link" type="button" onclick="openNoteForm('${n.id}')">Edit</button></div>${noteBodyHtml(n)}</div>`).join(""),
     "Add note", () => openNoteForm(null, a));
 }
 function roundState(r){
@@ -799,7 +823,7 @@ function openRound(appId, roundId){
     });
 }
 function appDetail(a){
-  const facts = [["Date applied", a.dateApplied ? fmtDate(a.dateApplied) : ""],["Résumé sent", a.resumeSent],["Source", a.source],["Referral", a.referral]].filter(x => x[1]);
+  const facts = [["Date applied", a.dateApplied ? fmtDate(a.dateApplied) : ""],["Résumé sent", a.resumeSent],["Source", a.source],["Referral", normalizeReferral(a.referral)]].filter(x => x[1]);
   return `
   <div class="topline"><span>${esc(a.location || "Location not added")}</span>
     <label class="statussel"><span class="dot ${esc(dotClass(a.status))}"></span>
@@ -807,6 +831,7 @@ function appDetail(a){
         ${STATUSES.map(s => `<option${s === a.status ? " selected" : ""}>${esc(s)}</option>`).join("")}
       </select></label></div>
   ${a.contact ? `<p class="muted">Contact: ${esc(a.contact)}</p>` : ""}
+  ${safeUrl(a.link) ? `<p><a href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Job link ↗</a></p>` : ""}
   ${roundsHtml(a)}
   <button class="link" type="button" onclick="openRound('${a.id}')">+ Add a round</button>
   ${notesHtml(a)}
@@ -814,7 +839,7 @@ function appDetail(a){
     <dl>${facts.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}${(a.history || []).map(h => `<dt>${esc(fmtShort(h.at))}</dt><dd>${esc(h.text)}</dd>`).join("")}</dl>
   </details>
   <div class="cardfoot">
-    <button class="btn line" type="button" onclick="openAppNotes('${a.id}')">${icon("mic")}Interview notes · ${appNotes(a).length}</button>
+    <button class="btn line" type="button" onclick="openAppNotes('${a.id}')">${icon("note")}Interview notes · ${appNotes(a).length}</button>
     <button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
     <button class="btn push" type="button" onclick="openAppForm('${a.id}')">Edit</button>
   </div>`;
@@ -861,27 +886,187 @@ function deleteAction(id){
 }
 
 /* ---------------- interview notes ---------------- */
+let noteAudioDraft = null, noteAudioInitial = "", noteSession = 0;
+let mediaRecorder = null, mediaStream = null, recordedChunks = [], recordStartedAt = 0, recordTimer = null, recognition = null;
+const noteAudioKey = a => a ? `${a.name}|${a.size}` : "";
+function noteAudioChanged(){ return noteAudioKey(noteAudioDraft) !== noteAudioInitial; }
+function noteBodyHtml(n){
+  const part = (label, text, fieldName) => text ? `<div class="k" style="margin-top:14px">${label}</div>
+    <p style="white-space:pre-wrap">${esc(text)}</p>
+    <button class="btn small-btn" type="button" onclick="copyNoteField('${n.id}','${fieldName}','${label}')">Copy ${label.toLowerCase()}</button>` : "";
+  return `${n.body ? `<p style="white-space:pre-wrap">${esc(n.body)}</p>` : ""}
+    ${n.audio && String(n.audio.dataUrl || "").startsWith("data:")
+      ? `<p class="fileline"><b>${esc(n.audio.name)}</b> · ${esc(fmtSize(n.audio.size))}${n.audio.duration ? " · " + esc(fmtClock(n.audio.duration)) : ""}</p>
+         <audio controls src="${esc(n.audio.dataUrl)}"></audio>
+         <p><button class="btn small-btn" type="button" onclick="downloadNoteAudio('${n.id}')">Download audio</button></p>` : ""}
+    ${part("Transcript", n.transcript, "transcript")}
+    ${part("Prep brief", n.prepBrief, "prepBrief")}
+    ${!n.body && !n.audio && !n.transcript && !n.prepBrief ? `<p class="muted">Blank — add your notes after the round.</p>` : ""}`;
+}
+function copyNoteField(id, fieldName, label){
+  const n = byId(state.notes, id);
+  if(n && n[fieldName]) copyText(n[fieldName], `${label} copied`);
+  else toast(`No ${label.toLowerCase()} to copy yet.`);
+}
+function downloadNoteAudio(id){ const n = byId(state.notes, id); if(n) downloadFile(n.audio); }
+const fmtClock = sec => `${String(Math.floor(sec / 60)).padStart(2,"0")}:${String(Math.floor(sec % 60)).padStart(2,"0")}`;
+function noteStatus(msg){ const el = document.getElementById("noteRecStatus"); if(el) el.textContent = msg; }
+function toggleNoteRecorder(){
+  const on = document.getElementById("noteConsent").checked;
+  for(const id of ["noteRecordBtn","noteAudioFile","noteLiveTranscribe"]){
+    const el = document.getElementById(id); if(el) el.disabled = !on || (id === "noteLiveTranscribe" && !window.SpeechRecognition && !window.webkitSpeechRecognition);
+  }
+  noteStatus(on ? "Ready. Record, or upload audio (max 15 MB)." : "Tick the consent box to record or upload audio.");
+}
+function setNoteAudioDraft(audio, msg){
+  noteAudioDraft = audio;
+  const prev = document.getElementById("noteAudioPreview"), line = document.getElementById("noteAudioLine");
+  if(prev){ if(audio){ prev.src = audio.dataUrl; prev.hidden = false; } else { prev.removeAttribute("src"); prev.hidden = true; } }
+  if(line) line.textContent = audio ? `${audio.name} · ${fmtSize(audio.size)}${audio.duration ? " · " + fmtClock(audio.duration) : ""}` : "No recording yet.";
+  const rm = document.getElementById("noteRemoveAudio"); if(rm) rm.hidden = !audio;
+  if(msg) noteStatus(msg);
+}
+function removeNoteAudio(){ setNoteAudioDraft(null, "Recording removed. Save to keep that change."); }
+async function handleNoteAudioUpload(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  if(!document.getElementById("noteConsent").checked){ formError("Confirm everyone consented before uploading a recording."); input.value = ""; return; }
+  const err = checkFile(file, ["mp3","wav","m4a","ogg","webm","aac","flac"], 15, "Audio file");
+  if(err || (file.type && !file.type.startsWith("audio/"))){
+    formError(err || "That is not an audio file."); input.value = ""; return;
+  }
+  try{
+    const rec = await fileRecord(file);
+    setNoteAudioDraft(rec, "Audio uploaded. It is not transcribed automatically — type or paste a transcript below if you have one.");
+  }catch(e){ formError("That audio file could not be read."); }
+  input.value = "";
+}
+function startLiveTranscription(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return;
+  recognition = new SR();
+  recognition.continuous = true; recognition.interimResults = true;
+  recognition.lang = navigator.language || "en";
+  recognition.onresult = ev => {
+    const box = document.getElementById("noteTranscript"); if(!box) return;
+    for(let i = ev.resultIndex; i < ev.results.length; i++){
+      if(ev.results[i].isFinal) box.value = (box.value ? box.value.replace(/\s+$/,"") + " " : "") + ev.results[i][0].transcript.trim();
+    }
+  };
+  recognition.onerror = () => noteStatus("Live transcription stopped (browser speech service error). Recording continues.");
+  try{ recognition.start(); }catch(e){ recognition = null; }
+}
+async function startRecording(){
+  if(!document.getElementById("noteConsent").checked) return formError("Confirm everyone consented before recording.");
+  if(!navigator.mediaDevices || !window.MediaRecorder) return formError("Recording is not supported in this browser. Upload audio instead.");
+  const session = noteSession;
+  try{ mediaStream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch(e){ return formError("Microphone access was not allowed, so nothing was recorded."); }
+  if(session !== noteSession){ mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; return; }
+  const mime = ["audio/webm","audio/mp4","audio/ogg"].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+  recordedChunks = []; recordStartedAt = Date.now();
+  mediaRecorder = new MediaRecorder(mediaStream, mime ? {mimeType: mime} : undefined);
+  mediaRecorder.ondataavailable = ev => { if(ev.data && ev.data.size) recordedChunks.push(ev.data); };
+  mediaRecorder.onstop = async () => {
+    const secs = Math.max(1, Math.round((Date.now() - recordStartedAt) / 1000));
+    const type = mediaRecorder.mimeType || mime || "audio/webm";
+    const blob = new Blob(recordedChunks, {type});
+    stopNoteTracks();
+    if(session !== noteSession) return;
+    if(blob.size > 15 * MB) return formError(`That recording is ${fmtSize(blob.size)} — over the 15 MB limit, so it was not kept.`);
+    const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+    const file = new File([blob], `interview-note-${today()}.${ext}`, {type});
+    try{
+      const rec = await fileRecord(file); rec.duration = secs;
+      if(session === noteSession) setNoteAudioDraft(rec, "Recording ready — preview it below, then save.");
+    }catch(e){ formError("That recording could not be read."); }
+  };
+  mediaRecorder.start();
+  if(document.getElementById("noteLiveTranscribe").checked) startLiveTranscription();
+  document.getElementById("noteRecordBtn").hidden = true;
+  document.getElementById("noteStopBtn").hidden = false;
+  const tick = () => { const el = document.getElementById("noteTimer");
+    if(el) el.textContent = fmtClock((Date.now() - recordStartedAt) / 1000); };
+  tick(); recordTimer = setInterval(tick, 500);
+  noteStatus("Recording…");
+}
+function stopNoteTracks(){
+  clearInterval(recordTimer); recordTimer = null;
+  if(recognition){ try{ recognition.stop(); }catch(e){} recognition = null; }
+  if(mediaStream){ mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+  const rec = document.getElementById("noteRecordBtn"), stop = document.getElementById("noteStopBtn");
+  if(rec) rec.hidden = false; if(stop) stop.hidden = true;
+}
+function stopRecording(){
+  if(mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+  else stopNoteTracks();
+  noteStatus("Finishing recording…");
+}
+function stopNoteRecorder(discard){
+  if(discard) noteSession++;
+  if(mediaRecorder && mediaRecorder.state !== "inactive"){
+    mediaRecorder.onstop = null;
+    try{ mediaRecorder.stop(); }catch(e){}
+  }
+  mediaRecorder = null;
+  stopNoteTracks();
+}
 function openNoteForm(id, app){
   const n = id ? byId(state.notes, id) : null;
   const v = n || (app ? {title: `${app.company} · ${app.role}`, date: ""} : {});
+  noteSession++;
+  noteAudioDraft = v.audio || null;
+  noteAudioInitial = noteAudioKey(noteAudioDraft);
+  const sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   openModal(n ? "Edit interview note" : "Add interview note",
     `<div class="formgrid">
       ${field("Company / role *", textIn("title", v.title, "Company · Role"))}
       ${field("Date", dateIn("date", v.date))}
       ${field("Notes", areaIn("body", v.body, "Questions asked, how it went, what to prepare next…"), true)}
+      ${field("Transcript", `<textarea name="transcript" id="noteTranscript" placeholder="Type or paste a transcript. Uploaded audio is not transcribed automatically.">${esc(v.transcript || "")}</textarea>`, true)}
+      ${field("Prep brief", areaIn("prepBrief", v.prepBrief, "What to prepare before the next round…"), true)}
+    </div>
+    <div class="recbox">
+      <h3>Recording</h3>
+      <label class="checkline"><input type="checkbox" id="noteConsent" onchange="toggleNoteRecorder()">
+        Everyone being recorded has consented to this recording, and recording is lawful where we are.</label>
+      <p class="muted small">No consent, no recording: the buttons below stay off until you tick that box.</p>
+      <label class="checkline"><input type="checkbox" id="noteLiveTranscribe" disabled>
+        Also transcribe live while recording (optional)</label>
+      <p class="muted small">${sr
+        ? "Live transcription uses your browser's speech service, which may process the audio online to turn it into text. It is off unless you tick it. Check the transcript before relying on it."
+        : "Live transcription is not available in this browser, so that option is off. You can still record and type a transcript."}</p>
+      <div class="btnrow">
+        <button class="btn small-btn" type="button" id="noteRecordBtn" disabled onclick="startRecording()">● Record</button>
+        <button class="btn small-btn primary" type="button" id="noteStopBtn" hidden onclick="stopRecording()">■ Stop</button>
+        <span class="timer" id="noteTimer">00:00</span>
+        <button class="btn small-btn danger" type="button" id="noteRemoveAudio" ${v.audio ? "" : "hidden"} onclick="removeNoteAudio()">Remove recording</button>
+      </div>
+      <p class="muted small" id="noteRecStatus">Tick the consent box to record or upload audio.</p>
+      <label class="field"><span class="k">Or upload audio (max 15 MB · not transcribed automatically)</span>
+        <input type="file" id="noteAudioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" disabled onchange="handleNoteAudioUpload(this)"></label>
+      <p class="fileline" id="noteAudioLine">${v.audio ? `${esc(v.audio.name)} · ${esc(fmtSize(v.audio.size))}` : "No recording yet."}</p>
+      <audio id="noteAudioPreview" controls ${v.audio ? `src="${esc(v.audio.dataUrl)}"` : "hidden"}></audio>
     </div>`,
     n ? "Save changes" : "Add note",
     data => {
+      if(mediaRecorder && mediaRecorder.state !== "inactive") return formError("Stop the recording first, then save.");
       if(!data.title) return formError("Add the company / role for this note.");
       if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
-      if(n) Object.assign(n, data);
-      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data));
-      save(); closeModal(); if(!app) setSection("notes", true); renderAll(); toast("Interview note saved.");
+      const before = JSON.stringify(state.notes);
+      if(n) Object.assign(n, data, {audio: noteAudioDraft});
+      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data, {audio: noteAudioDraft}));
+      if(!save()){
+        state.notes = JSON.parse(before);
+        return formError("Storage is full here, so that note was not saved. Try a shorter recording.");
+      }
+      noteAudioInitial = noteAudioKey(noteAudioDraft);
+      closeModal(); if(!app) setSection("notes", true); renderAll(); toast("Interview note saved.");
     });
 }
 function deleteNote(id){
   const n = byId(state.notes, id); if(!n) return;
-  ask(`Delete the interview note for ${n.title}?`, "Delete", () => {
+  ask(`Delete the interview note for ${n.title}? Its recording, transcript and prep brief go too.`, "Delete", () => {
   state.notes = state.notes.filter(x => x.id !== id);
   save(); renderAll(); toast("Note deleted.");
   });
@@ -907,11 +1092,11 @@ function openScan(){
   const s = state.settings;
   const profile = [s.targetRoles && "roles: " + s.targetRoles, s.locations && "locations: " + s.locations,
     s.payFloor && "pay floor: " + s.payFloor, s.hardNos && "hard no's: " + s.hardNos].filter(Boolean).join("; ");
-  const msg = "Scan for new roles for my TrackToHired feed" + (profile ? " (" + profile + ")" : " — use my profile in Settings") +
+  const msg = "Scan for new roles for my TrackToHired feed" + (profile ? " (" + profile + ")" : " — use my profile and Feed search settings") +
     ". Employer career pages and public job boards only, no LinkedIn scraping. Score each role 0–100 against my profile: Shortlist is Strong fit (70+) and Medium fit (60–69) only, ranked by score; archive weak fit, closed/expired and hard-gate roles with reasons. Exclude anything already in my tracker or already applied to. Mark ✓ only when verified live on the employer page, otherwise !. Then update Last scan and list what you checked and rejected.";
   openModal("Scan now — ask Muse to scan",
     `<p>This page can't browse job boards. <b>Scan now means asking Muse</b> to search employer career pages and public boards (never scraping LinkedIn), score roles against your profile, and fill this feed.</p>
-     ${profile ? "" : `<p class="muted">Tip: fill your profile in Settings first — what roles, locations, pay floor — so scores mean something.</p>`}
+     ${profile ? "" : `<p class="muted">Tip: fill your profile in Settings and your locations / pay floor in Feed → Profile &amp; resumes first, so scores mean something.</p>`}
      <p class="muted">Copy this message and send it to Muse in chat:</p>
      ${field("Message for Muse", `<textarea readonly>${esc(msg)}</textarea>`, true)}`,
     "Copy message", () => { copyText(msg, "Scan message copied"); closeModal(); });
@@ -977,14 +1162,16 @@ function feedToTracker(id, status){
   const f = byId(state.feed, id); if(!f) return;
   const app = state.apps.find(a => norm(a.company) === norm(f.company) && norm(a.role) === norm(f.role));
   if(app){
+    if(!app.link && safeUrl(f.link)) app.link = safeUrl(f.link); // fill a missing job link only; touch nothing else
     if(status === "Applied" && app.status === "Saved"){ app.dateApplied = app.dateApplied || today(); return setAppField(app.id, "status", "Applied"); }
+    save(); renderAll();
     return toast(`${f.company} is already in your tracker.`);
   }
   const n = {
     id: uid(), company: f.company, role: f.role, location: f.location || "",
     dateApplied: status === "Applied" ? today() : "", contact: "", resumeSent: "",
-    chaseLabel: "Chase outcome", chase: "", source: "Curated feed",
-    status, referral: "Direct application", notes: "", rounds: []
+    chaseLabel: "Chase outcome", chase: "", source: "Curated feed", link: safeUrl(f.link) || "",
+    status, referral: "Direct application", notes: "", rounds: [] // link copied; why/risks stay in Feed
   };
   logHistory(n, `Added from Feed as ${status}`);
   state.apps.unshift(n);
@@ -1007,22 +1194,44 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       ${kind === "answer" ? field("Group", selectIn("group", ANSWER_GROUPS, v.group || "About me"), true) : ""}
       ${field(kind === "resume" ? "Résumé text" : kind === "workday" ? "Text to paste into Workday" : "Answer",
         areaIn("content", v.content, "Paste the text here so you can copy it in one tap."), true)}
-      ${kind === "resume" ? `<label class="checkline full"><input type="checkbox" name="isDefault" ${v.isDefault ? "checked" : ""}> Default résumé</label>` : ""}
+      ${kind === "resume" ? `${field("Upload file (PDF, DOC, DOCX, TXT or MD · max 10 MB)",
+          `<input type="file" name="resumeFile" accept=".pdf,.doc,.docx,.txt,.md">
+           <span class="muted small">${v.file ? `Current file: ${esc(v.file.name)} · ${esc(fmtSize(v.file.size))}. Choosing a new file replaces it.` : "Or paste the text above, or do both."} A TXT/MD upload also fills the résumé text.</span>`, true)}
+        ${v.file ? `<label class="checkline full"><input type="checkbox" name="removeFile"> Remove the uploaded file (keep the text)</label>` : ""}
+        <label class="checkline full"><input type="checkbox" name="isDefault" ${v.isDefault ? "checked" : ""}> Default résumé</label>` : ""}
     </div>`,
     item ? "Save changes" : "Add",
-    data => {
+    async data => {
       if(!data.title) return formError("Give it a name first.");
       const isDefault = kind === "resume" && data.isDefault === "on";
-      delete data.isDefault;
-      if(item) Object.assign(item, data, kind === "resume" ? {isDefault} : {});
-      else list.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault} : {}));
+      const upload = kind === "resume" ? data.resumeFile : null;
+      const removeFile = data.removeFile === "on";
+      delete data.isDefault; delete data.resumeFile; delete data.removeFile;
+      let file = item && item.file ? item.file : null;
+      if(upload && upload.size){
+        const err = checkFile(upload, ["pdf","doc","docx","txt","md"], 10, "Résumé file");
+        if(err) return formError(err);
+        try{
+          file = await fileRecord(upload);
+          if(["txt","md"].includes(fileExt(upload.name))) data.content = await readAs(upload, "text");
+        }catch(e){ return formError("That file could not be read."); }
+      }else if(removeFile) file = null;
+      const before = JSON.stringify(list);
+      if(item) Object.assign(item, data, kind === "resume" ? {isDefault, file} : {});
+      else list.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault, file} : {}));
       if(kind === "resume"){
         const savedId = item ? item.id : list[0].id;
         if(isDefault) state.kitResumes.forEach(r => { r.isDefault = r.id === savedId; });
         else if(!state.kitResumes.some(r => r.isDefault) && state.kitResumes.length)
           state.kitResumes[0].isDefault = true;
       }
-      save(); closeModal(); renderAll(); toast("Kit updated.");
+      if(!save()){
+        const restored = JSON.parse(before);
+        if(kind === "resume") state.kitResumes = restored;
+        else if(kind === "workday") state.kitWorkday = restored; else state.kitAnswers = restored;
+        return formError("Storage is full here, so that was not saved. Try a smaller file.");
+      }
+      closeModal(); renderAll(); toast("Kit updated.");
     });
 }
 function deleteKit(kind, id){
@@ -1050,66 +1259,102 @@ function kitCard(kind, item){
     <div class="row">
       <h3>${esc(item.title)}</h3><span>${kind==="resume"&&item.isDefault?'<span class="chip" style="background:var(--accent);color:#fff">Default</span> ':""}${item.group?`<span class="chip">${esc(item.group)}</span> `:""}${content?'<span class="chip grey">Text copy ready</span>':""}</span>
     </div>
-    ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">No text yet — edit to paste it in.</p>`}
+    ${item.file ? `<p class="fileline"><b>${esc(item.file.name)}</b> · ${esc(fmtSize(item.file.size))}</p>` : ""}
+    ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">${item.file ? "File stored. Add text too if you want one-tap copy." : "No text yet — edit to upload a file or paste text in."}</p>`}
     <div class="btnrow">
       <button class="btn small-btn primary" type="button" onclick="copyKit('${kind}','${item.id}')">Copy text</button>
       ${kind === "resume" && !item.isDefault
         ? `<button class="btn small-btn" type="button" onclick="setDefaultResume('${item.id}')">Make default</button>` : ""}
+      ${item.file ? `<button class="btn small-btn" type="button" onclick="downloadKitFile('${kind}','${item.id}')">Download</button>` : ""}
       <button class="btn small-btn" type="button" onclick="previewKit('${kind}','${item.id}')">Preview</button><button class="btn small-btn" type="button" onclick="openKitForm('${kind}','${item.id}')">Edit</button><button class="iconbtn" type="button" aria-label="Delete" onclick="deleteKit('${kind}','${item.id}')">${icon("bin")}</button>
     </div>
   </article>`;
 }
-function previewKit(kind,id){const i=byId(kitList(kind),id);if(i)openModal(i.title,`<pre class="kitbody">${esc(i.content||"No text yet.")}</pre>`,"Close",()=>closeModal());}
+function downloadKitFile(kind, id){ const i = byId(kitList(kind), id); if(i) downloadFile(i.file); }
+function previewKit(kind, id){
+  const i = byId(kitList(kind), id); if(!i) return;
+  let body;
+  if(i.file && fileExt(i.file.name) === "pdf")
+    body = `<iframe class="preview" title="Résumé preview" src="${esc(i.file.dataUrl)}"></iframe>`;
+  else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
+  else if(i.file) body = `<p class="muted">${esc(fileExt(i.file.name).toUpperCase())} files can't be previewed here. Download it to open it.</p>
+    <p><button class="btn" type="button" onclick="downloadKitFile('${kind}','${i.id}')">Download ${esc(i.file.name)}</button></p>`;
+  else body = `<p class="muted">Nothing to preview yet — upload a file or paste text.</p>`;
+  openModal(i.title, body, "Close", () => closeModal());
+}
 function copyKit(kind, id){
   const item = byId(kitList(kind), id);
   if(!item) return;
-  if(!item.content){ toast("Nothing to copy yet — add the text first."); return; }
+  if(!item.content){ toast(item.file ? "No text to copy — download the file, or add text in Edit." : "Nothing to copy yet — upload a file or add the text first."); return; }
   copyText(item.content, `“${item.title}” copied`);
 }
 function renderKit(){
  const q=norm((document.getElementById("kitSearch")||{}).value||"");
  const has=(list,pat)=>list.some(x=>x.content&&(!pat||norm(x.title+" "+(x.group||"")).includes(pat)));
- const checks=[["Résumé in your kit",state.kitResumes.some(x=>x.content)],["“Tell us about yourself”",has(state.kitAnswers,"about")],["“Why this role?”",has(state.kitAnswers,"why this role")],["Workday role description",state.kitWorkday.some(x=>x.content)]];
+ const checks=[["Résumé in your kit",state.kitResumes.some(x=>x.content||x.file)],["“Tell us about yourself”",has(state.kitAnswers,"about")],["“Why this role?”",has(state.kitAnswers,"why this role")],["Workday role description",state.kitWorkday.some(x=>x.content)]];
  const done=checks.filter(x=>x[1]).length;
  document.getElementById("kitReady").innerHTML=`<div class="card" style="margin-bottom:0"><div class="row"><h3>Your Kit ${done===4?"is ready ✓":""}</h3><span class="muted">${done} of 4 essentials</span></div><div class="progress"><div style="width:${done*25}%"></div></div>${checks.map(([l,ok])=>`<div class="readycheck"><span>${ok?"✓":"○"}</span>${esc(l)}</div>`).join("")}<p class="muted">${done===4?"Résumé and essential answers are ready — applying is paste, paste, submit.":"Add the missing essentials so applying is paste, paste, submit."}</p></div>`;
  document.getElementById("resumeHead").textContent=`Your résumés · ${state.kitResumes.length}`;
- window._kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")).includes(q);
- document.getElementById("kitResumes").innerHTML = state.kitResumes.length
-    ? `<div class="kitgrid">${state.kitResumes.filter(window._kitMatch).map(r => kitCard("resume", r)).join("")}</div>`
-    : `<div class="empty">No résumé versions yet. Add your first version and mark it default.</div>`;
-  document.getElementById("kitWorkday").innerHTML = state.kitWorkday.length
-    ? `<div class="kitgrid">${state.kitWorkday.filter(window._kitMatch).map(x => kitCard("workday", x)).join("")}</div>`
-    : `<div class="empty">No Workday text yet. Add the role descriptions Workday asks you to paste.</div>`;
+ window._kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")+" "+((x.file&&x.file.name)||"")).includes(q);
+ const noMatch = what => `<div class="empty">No ${what} match your Kit search. Clear the search to see everything.</div>`;
+ const resumes = state.kitResumes.filter(window._kitMatch), workday = state.kitWorkday.filter(window._kitMatch);
+ document.getElementById("kitResumes").innerHTML = !state.kitResumes.length
+    ? `<div class="empty">No résumé versions yet. Add your first version and mark it default.</div>`
+    : resumes.length ? `<div class="kitgrid">${resumes.map(r => kitCard("resume", r)).join("")}</div>` : noMatch("résumés");
+  document.getElementById("kitWorkday").innerHTML = !state.kitWorkday.length
+    ? `<div class="empty">No Workday text yet. Add the role descriptions Workday asks you to paste.</div>`
+    : workday.length ? `<div class="kitgrid">${workday.map(x => kitCard("workday", x)).join("")}</div>` : noMatch("Workday text");
   document.getElementById("kitPresets").innerHTML = ANSWER_GROUPS.filter(g => g !== "Other").map(g =>
     `<button type="button" onclick="openKitForm('answer', null, '${esc(g)}', '${esc(g)}')">+ ${esc(g)}</button>`).join("");
-  document.getElementById("kitAnswers").innerHTML = state.kitAnswers.length
-    ? ANSWER_GROUPS.map(g => {
-        const items = state.kitAnswers.filter(a => (a.group || "Other") === g);
+  const answers = state.kitAnswers.filter(window._kitMatch);
+  document.getElementById("kitAnswers").innerHTML = !state.kitAnswers.length
+    ? `<div class="empty">No saved answers yet. Start from a preset heading above.</div>`
+    : !answers.length ? noMatch("saved answers")
+    : ANSWER_GROUPS.map(g => {
+        const items = answers.filter(a => (a.group || "Other") === g);
         return items.length
-          ? `<h3 class="grouphead">${esc(g)}</h3><div class="kitgrid">${items.filter(window._kitMatch).map(a => kitCard("answer", a)).join("")}</div>`
+          ? `<h3 class="grouphead">${esc(g)}</h3><div class="kitgrid">${items.map(a => kitCard("answer", a)).join("")}</div>`
           : "";
-      }).join("")
-    : `<div class="empty">No saved answers yet. Start from a preset heading above.</div>`;
+      }).join("");
 }
 /* ---------------- settings ---------------- */
+const PROFILE_FIELDS = ["name","email","country","experience","targetRoles"];
 function fillSettings(){
-  const s = state.settings;
-  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
-    document.getElementById("set-" + k).value = s[k] || "";
-  document.getElementById("set-emailProvider").value = s.emailProvider || "";
-  document.getElementById("set-dailyScan").checked = !!s.dailyScan;
-  if(!document.getElementById("set-dailyScanTime").value) document.getElementById("set-dailyScanTime").value = "08:00";
+  for(const k of PROFILE_FIELDS) document.getElementById("set-" + k).value = state.settings[k] || "";
   renderMailStatus();
 }
 function saveSettings(){
-  const s = state.settings;
-  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
-    s[k] = document.getElementById("set-" + k).value.trim();
-  s.emailProvider = document.getElementById("set-emailProvider").value;
-  s.dailyScan = document.getElementById("set-dailyScan").checked;
+  for(const k of PROFILE_FIELDS) state.settings[k] = document.getElementById("set-" + k).value.trim();
   save(); renderAll();
   document.getElementById("settingsSaved").textContent = "Saved ✓";
-  toast("Settings saved.");
+  toast("Profile saved.");
+}
+// Feed search settings live in Feed -> Profile & resumes, not Settings.
+function saveFeedSettings(){
+  const s = state.settings, val = id => document.getElementById(id).value.trim();
+  s.locations = val("feed-locations"); s.payFloor = val("feed-payFloor");
+  s.notice = val("feed-notice"); s.hardNos = val("feed-hardNos");
+  s.dailyScan = document.getElementById("feed-dailyScan").checked;
+  s.dailyScanTime = val("feed-dailyScanTime") || "08:00";
+  s.lastScan = val("feed-lastScan");
+  save(); renderAll(); toast("Feed settings saved.");
+}
+function openFeedProfile(){ showPage("feed"); setFeedTab("Profile & resumes"); }
+function renderDailyText(){
+  const on = !!state.settings.dailyScan, t = state.settings.dailyScanTime || "08:00";
+  const set = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+  set("howDailyRefresh", on
+    ? `After that, your daily scan (around ${esc(t)}) covers just the last day or so.`
+    : "After that, sync again whenever you like — or set up a daily scan in Feed → Profile &amp; resumes.");
+  set("howDailyState", on
+    ? `<b>Daily scan is on</b> (around ${esc(t)}). It covers just the last day or so, so it's quick. Open the tracker after a week and that sync simply covers the week.`
+    : "<b>Daily scan is off.</b> Nothing runs automatically until you set it up in Feed → Profile &amp; resumes (below). A manual sync simply covers the time since your last sync.");
+  set("howDailySetup", on
+    ? `Your daily scan is on, around ${esc(t)}. Change the time or turn it off in <b>Feed → Profile &amp; resumes</b> — and ask Muse to stop the daily job if you turn it off.`
+    : 'In <b>Feed → Profile &amp; resumes</b>, choose a morning time, tap <b>Set up daily scan</b>, and send Muse the message it gives you. Tick “Muse has set up my daily scan” only once Muse confirms the daily job exists.');
+  set("feedDailyText", on
+    ? `Daily scan is on, around ${esc(t)}. Once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.`
+    : "Daily scan is off — nothing runs automatically. When set up, once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.");
 }
 function renderMailStatus(){
   const s = state.settings;
@@ -1222,16 +1467,32 @@ function renderActions(){
     return actionCard(g.items[0], extra);
   }).join("");
 }
+function toggleFilters(){
+  const row = document.getElementById("filtersRow"), open = !row.classList.contains("open");
+  row.classList.toggle("open", open);
+  document.getElementById("filtersToggle").setAttribute("aria-expanded", String(open));
+  renderAllApps();
+}
+function clearFilters(){
+  document.getElementById("statusFilter").value = "All statuses";
+  document.getElementById("sourceFilter").value = "All sources";
+  document.getElementById("referralFilter").value = "All referrals";
+  renderAllApps();
+}
 function renderAllApps(){
   const q = norm(document.getElementById("search").value);
   const filter = document.getElementById("statusFilter").value || "All statuses";
   const src = document.getElementById("sourceFilter").value || "All sources", ref = document.getElementById("referralFilter").value || "All referrals", sort = document.getElementById("sortBy").value;
   const list = state.apps.filter(a =>
-    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) && (ref === "All referrals" || (a.referral || "Not set") === ref) &&
-    (!q || [a.company,a.role,a.status,a.location,a.referral,a.source,a.contact].some(v => norm(v).includes(q))));
+    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) && (ref === "All referrals" || normalizeReferral(a.referral) === ref) &&
+    (!q || [a.company,a.role,a.status,a.location,normalizeReferral(a.referral),a.source,a.contact].some(v => norm(v).includes(q))));
   list.sort((x,y) => sort === "company" ? x.company.localeCompare(y.company)
     : !x.dateApplied || !y.dateApplied ? (x.dateApplied ? -1 : y.dateApplied ? 1 : 0)
     : (sort === "old" ? 1 : -1) * x.dateApplied.localeCompare(y.dateApplied));
+  const activeFilters = [filter !== "All statuses", src !== "All sources", ref !== "All referrals"].filter(Boolean).length;
+  const filtersOpen = document.getElementById("filtersRow").classList.contains("open");
+  document.getElementById("filtersToggle").textContent = `Filters${activeFilters ? ` (${activeFilters})` : ""} ${filtersOpen ? "↑" : "↓"}`;
+  document.getElementById("clearFilters").disabled = !activeFilters;
   document.getElementById("allCount").textContent = `Showing ${list.length} of ${state.apps.length}`;
   if(!state.apps.length){
     document.getElementById("all").innerHTML =
@@ -1248,14 +1509,14 @@ function renderAllApps(){
     <thead><tr><th>Company</th><th>Role</th><th>Date applied</th><th>Status</th><th>Source</th><th>Referral</th><th></th></tr></thead>
     <tbody>${list.map(a => `
       <tr>
-        <td data-label="Company"><b>${esc(a.company)}</b>${a.location ? ` · <span class="muted">${esc(a.location)}</span>` : ""}</td>
+        <td data-label="Company"><b>${esc(a.company)}</b>${a.location ? `<span class="locline muted">${esc(a.location)}</span>` : ""}</td>
         <td data-label="Role">${esc(a.role)}</td>
         <td data-label="Date applied">${fmtDate(a.dateApplied)}</td>
-        <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
+        <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select class="compact" onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
         <td data-label="Source">${esc(a.source || "—")}</td>
-        <td data-label="Referral"><select onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}"><option${!a.referral?" selected":""}>Not set</option>${[...REFERRALS,"Direct"].map(x=>`<option${x===a.referral?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
+        <td data-label="Referral"><select class="compact" onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}">${REFERRALS.map(x=>`<option${x===normalizeReferral(a.referral)?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
         <td class="nolabel"><div class="btnrow">
-          ${safeUrl(a.link||a.postingUrl) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link||a.postingUrl))}" target="_blank" rel="noopener">Posting ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${icon("mic")} Notes · ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
+          ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Job link ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${icon("note")} Notes · ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
         </div></td>
       </tr>
       ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a)}</div></td></tr>` : ""}
@@ -1273,7 +1534,7 @@ function renderNotes(){
           <button class="btn small-btn danger" type="button" onclick="deleteNote('${n.id}')">Delete</button>
         </div>
       </div>
-      ${n.body ? `<p style="white-space:pre-wrap">${esc(n.body)}</p>` : `<p class="muted">Blank — add your notes after the round.</p>`}
+      ${noteBodyHtml(n)}
     </article>`).join("")
     : `<div class="empty">No interview notes yet. Notes stay blank until you add them.</div>`;
 }
@@ -1313,10 +1574,35 @@ function feedCard(f){
     </div>
   </article>`;
 }
+async function uploadFeedResume(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const err = checkFile(file, ["pdf","docx"], 10, "Feed résumé");
+  if(err){ toast(err); input.value = ""; return; }
+  const before = state.feedResume;
+  try{ state.feedResume = await fileRecord(file); }
+  catch(e){ toast("That file could not be read."); input.value = ""; return; }
+  if(!save()){ state.feedResume = before; toast("Storage is full here, so that résumé was not saved. Try a smaller file."); input.value = ""; return; }
+  renderAll(); toast("Feed résumé version saved.");
+}
+function deleteFeedResume(){
+  if(!state.feedResume) return;
+  ask(`Delete the Feed résumé version “${state.feedResume.name}”? Your Kit résumés stay.`, "Delete", () => {
+    state.feedResume = null; save(); renderAll(); toast("Feed résumé version deleted.");
+  });
+}
+function previewFeedResume(){
+  const fr = state.feedResume; if(!fr) return;
+  openModal(fr.name, fileExt(fr.name) === "pdf"
+    ? `<iframe class="preview" title="Feed résumé preview" src="${esc(fr.dataUrl)}"></iframe>`
+    : `<p class="muted">DOCX files can't be previewed here. Download it to open it.</p>
+       <p><button class="btn" type="button" onclick="downloadFile(state.feedResume)">Download</button></p>`,
+    "Close", () => closeModal());
+}
 function renderFeed(){
   const st = state.settings, n = state.feed.filter(f => f.section === "Shortlist").length;
   document.getElementById("navFeedCount").textContent = n || "";
-  document.getElementById("scanStatus").textContent = "Daily scan runs automatically · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
+  document.getElementById("scanStatus").textContent = (st.dailyScan ? "Daily scan on" : "Daily scan off — set it up in Feed → Profile & resumes") + " · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
   document.getElementById("scanNotes").textContent = st.lastScanNotes || "Nothing yet. After a scan, Muse lists what it checked and rejected here.";
   document.getElementById("feedTools").hidden = feedTab === "Profile & resumes" || !state.feed.length;
   document.getElementById("feedTabs").innerHTML = FEED_SECTIONS.map(s => {
@@ -1325,31 +1611,57 @@ function renderFeed(){
   }).join("");
   const box = document.getElementById("feedList");
   if(feedTab === "Profile & resumes"){
-    const s = state.settings;
-    const rows = [
-      ["Name", s.name], ["Email address", s.email], ["Country", s.country], ["Experience", s.experience],
-      ["What roles", s.targetRoles], ["Locations", s.locations],
-      ["Pay floor", s.payFloor], ["Notice period", s.notice], ["Hard no's", s.hardNos],
-      ["Imports from", s.emailProvider === "none" ? "None" : providerLabel()],
-      ["Last synced", s.lastSynced || "Not synced yet"]
-    ];
+    const s = state.settings, fr = state.feedResume;
+    const rows = [["Name", s.name], ["Email address", s.email], ["Country", s.country],
+      ["Experience", s.experience], ["What roles", s.targetRoles],
+      ["Imports from", providerLabel()], ["Last synced", s.lastSynced || "Not synced yet"]];
     box.innerHTML = `
       <div class="card">
         <h3>Profile</h3>
         ${rows.some(([,val]) => val)
           ? `<div class="grid" style="margin-top:14px">${rows.map(([k,val]) =>
               `<div><div class="k">${esc(k)}</div>${esc(val || "—")}</div>`).join("")}</div>`
-          : `<p class="muted">No profile yet. Add your name, country, experience and what roles you want in Settings so the feed can score roles for you.</p>`}
+          : `<p class="muted">No profile yet. Add your name, email, country, experience and what roles you want in Settings.</p>`}
         <p style="margin-top:16px"><button class="btn" type="button" onclick="showPage('settings')">Edit in Settings</button></p>
       </div>
       <div class="card">
-        <h3>Résumés</h3>
+        <h3>Feed search settings</h3>
+        <div class="settings-grid">
+          <label class="field full"><span class="k">Locations</span><input type="text" id="feed-locations" value="${esc(s.locations || "")}" placeholder="e.g. cities, or Remote"></label>
+          <label class="field"><span class="k">Pay floor</span><input type="text" id="feed-payFloor" value="${esc(s.payFloor || "")}" placeholder="Your minimum pay"></label>
+          <label class="field"><span class="k">Notice period</span><input type="text" id="feed-notice" value="${esc(s.notice || "")}" placeholder="e.g. 30 days"></label>
+          <label class="field full"><span class="k">Hard no's</span><input type="text" id="feed-hardNos" value="${esc(s.hardNos || "")}" placeholder="e.g. No sales quota roles"></label>
+        </div>
+        <h3 style="margin-top:22px">Daily scan</h3>
+        <div class="settings-grid">
+          <label class="checkline"><input type="checkbox" id="feed-dailyScan" ${s.dailyScan ? "checked" : ""}> Muse has set up my daily scan</label>
+          <label class="field"><span class="k">Around</span><input type="time" id="feed-dailyScanTime" value="${esc(s.dailyScanTime || "08:00")}"></label>
+          <label class="field"><span class="k">Last scan</span><input type="text" id="feed-lastScan" value="${esc(s.lastScan || "")}" placeholder="Not scanned yet"></label>
+        </div>
+        <p class="muted small" id="feedDailyText"></p>
+        <div class="btnrow"><button class="btn primary" type="button" onclick="saveFeedSettings()">Save feed settings</button>
+        <button class="btn ink" type="button" onclick="openDailyScan()">Set up daily scan</button></div>
+      </div>
+      <div class="card">
+        <h3>Feed résumé version</h3>
+        <p class="muted small">The version Muse scores Feed roles against. Stored separately from your Kit résumés. PDF or DOCX, max 10 MB.</p>
+        ${fr ? `<p class="fileline"><b>${esc(fr.name)}</b> · ${esc(fmtSize(fr.size))}${fr.uploadedAt ? " · added " + esc(fmtDate(fr.uploadedAt)) : ""}</p>
+        <div class="btnrow"><button class="btn small-btn" type="button" onclick="previewFeedResume()">Preview</button>
+        <button class="btn small-btn" type="button" onclick="downloadFile(state.feedResume)">Download</button>
+        <button class="btn small-btn danger" type="button" onclick="deleteFeedResume()">Delete</button></div>`
+        : `<p class="muted">No Feed résumé version yet.</p>`}
+        <label class="field" style="margin-top:14px"><span class="k">${fr ? "Replace with" : "Upload"} PDF / DOCX</span>
+          <input type="file" id="feedResumeFile" accept=".pdf,.docx" onchange="uploadFeedResume(this)"></label>
+      </div>
+      <div class="card">
+        <h3>Kit résumés</h3>
         ${state.kitResumes.length
           ? `<ul class="plainlist">${state.kitResumes.map(r =>
-              `<li><b>${esc(r.title)}</b>${r.isDefault ? ' <span class="chip">Default</span>' : ""} <span class="muted small">${(r.content || "").length} characters</span></li>`).join("")}</ul>`
-          : `<p class="muted">No résumé versions yet — add them in Kit.</p>`}
+              `<li><b>${esc(r.title)}</b>${r.isDefault ? ' <span class="chip">Default</span>' : ""} <span class="muted small">${r.file ? esc(r.file.name) : (r.content || "").length + " characters"}</span></li>`).join("")}</ul>`
+          : `<p class="muted">No Kit résumé versions yet — add them in Kit.</p>`}
         <p><button class="btn" type="button" onclick="showPage('kit')">Open Kit</button></p>
       </div>`;
+    renderDailyText();
     return;
   }
   renderFeedList();
@@ -1369,12 +1681,14 @@ function renderFeedList(){
     "Archive": "Archive is empty. Weak fit, closed/expired and hard-gate roles go here, with the reason.",
     "Already applied/excluded": "Nothing excluded yet. Roles you have already applied to are kept here so they never reappear in your Shortlist."
   };
-  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches. The daily scan keeps looking.</p>` : "";
+  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches. ${state.settings.dailyScan ? "The daily scan keeps looking." : "Scan now, or set up a daily scan in Feed → Profile &amp; resumes to keep looking."}</p>` : "";
   box.innerHTML = notice + (list.length ? list.map(feedCard).join("")
     : `<div class="empty">${all.length ? "No roles match that search or filter." : empties[feedTab]}</div>`);
 }
 function renderAll(){
+  normalizeApps();
   tidyFeed();
+  renderDailyText();
   renderBoxes();
   renderMailStatus();
   renderInProcess();
@@ -1388,7 +1702,7 @@ function renderAll(){
 /* ---------------- init ---------------- */
 document.getElementById("nav").innerHTML = PAGES.map(([id,label],i) =>
   `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" onclick="showPage('${id}')">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
-document.getElementById("referralFilter").innerHTML=`<option>All referrals</option><option>Not set</option>`+[...REFERRALS,"Direct"].map(x=>`<option>${esc(x)}</option>`).join("");
+document.getElementById("referralFilter").innerHTML=`<option>All referrals</option>`+REFERRALS.map(x=>`<option>${esc(x)}</option>`).join("");
 document.getElementById("sourceFilter").innerHTML = `<option>All sources</option>` + SOURCES.map(x => `<option>${esc(x)}</option>`).join("");
 document.getElementById("statusFilter").innerHTML =
   `<option>All statuses</option>` + STATUSES.map(s => `<option>${esc(s)}</option>`).join("");

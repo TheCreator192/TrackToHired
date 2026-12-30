@@ -2,8 +2,6 @@
 
 A free job application tracker that runs inside your own Muse. Your tracker, your Gmail or Outlook, your data.
 
-![Sample tracker with made-up jobs](images/sample-tracker.png)
-
 ## Install with Muse
 
 Paste this one line into a new Muse chat:

@@ -2,6 +2,9 @@
 
 ## 1.3.0 — 2026-12-30
 
+- PR review fixes: one shared referral list (Not set / Referral / Direct application / Looking for referral, legacy "Direct" migrated); daily-scan wording conditional on it really being set up (Feed, banner, How to use); table location on its own line, no mid-word breaks, smaller dropdowns, stacks earlier; Job link on Add/Edit and copied from Feed (link only); How to use covers paste-a-link/manual adding and daily scan setup; Kit search no-match text; Filters (n) with Clear filters; Show/Hide pinned right on phone; drawn app icons instead of ⌂/✉.
+- Kit résumés: upload PDF/DOC/DOCX/TXT/MD (max 10 MB) or paste text, with download/copy/preview/edit/delete. Feed → Profile & resumes: feed search settings, daily scan, and a separate Feed résumé version (PDF/DOCX). Interview notes: consent-gated recorder with timer/preview, optional disclosed live transcription, audio upload (max 15 MB, no auto-transcript), transcript and prep brief with copy/edit/delete. Settings matches the real tracker: mail row + Sync now, and Name/Email/Country/Experience/roles + Save.
+
 - Visual match to the real tracker screenshots (recreation, not original source): collapsed All applications / Interview notes cards with counts and Show/Hide, All search/sort/Filters/Showing and table status/referral dropdowns with Posting/Edit/Notes/delete, Take action empty wording, Feed “Already applied / excluded” tab and daily-scan wording/banner, Kit readiness checklist/search/résumé cards, exact How to use cards with Gmail or Outlook wording.
 - Deletes ask in-page (ask/askBox) for applications, actions, notes, Feed roles and Kit items — no browser confirm/alert popups.
 - All v1.2.0 fixes retained: timezone-safe dates, Shortlist auto-cleanup (applied/under 60/over 30 days), forms ask before closing when typed, Sync Gmail/Outlook picker, empty start, one INSTALL.md copy-exactly with never-replace-without-yes.
