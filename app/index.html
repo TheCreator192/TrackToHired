@@ -6,43 +6,53 @@
 <title>TrackToHired</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f5f1; --surface:#fbfcfb; --surface2:#e7ede7;
-  --ink:#0c2422; --text:#16211e; --dim:#52645c; --border:#d3ddd4;
-  --accent:#e8502f; --teal:#0e4f47; --gold:#b97e14; --gold-bg:#f7ecd2;
+  --bg:#f3f6f2; --surface:#fcfcfc; --surface2:#e7ece6;
+  --ink:#0d2423; --text:#16211e; --dim:#515d56; --border:#d5ddd6;
+  --accent:#e85130; --accent-text:#c23a1b; --teal:#11524a; --green:#1d7a46; --gold:#96650f; --gold-bg:#fbf3e1;
   --danger:#b42318; --radius:16px;
 }
 *{box-sizing:border-box}
-html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+html,body{max-width:100%;overflow-x:clip}
+.head,h1,h2,h3,nav button,.btn,.box,.tabs button,.pill,.cardhead b,.roleline b,.tl b,.action-title b,.mail-main b,.chip{font-family:Archivo,system-ui,sans-serif;font-stretch:108%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
 .layout{display:flex;min-height:100vh;align-items:stretch}
 
 /* ---------- desktop left rail (w-52 = 208px) ---------- */
-nav{width:208px;flex:none;padding:26px 16px;background:var(--surface);border-right:1px solid var(--border);
+nav{width:236px;flex:none;padding:26px 16px;background:var(--bg);border-right:1px solid var(--border);
   position:sticky;top:0;height:100vh}
-nav .brand{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);margin:2px 10px 22px}
-nav .brand small{display:block;font-weight:600;font-size:12px;color:var(--dim);margin-top:2px}
-nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 15px;border-radius:12px;
-  font-weight:700;font-size:16px;color:var(--text);margin-bottom:5px}
+nav button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;padding:14px 16px;border-radius:14px;
+  font-weight:650;font-size:16px;color:var(--dim);margin-bottom:5px}
+nav button .n{margin-left:auto;font:600 14px "IBM Plex Mono",ui-monospace,monospace}
 nav button:hover{background:var(--surface2)}
 nav button.active{background:var(--ink);color:#fff}
 main{flex:1;min-width:0;padding:28px;max-width:1140px;margin:0 auto;width:100%}
 section.page{display:none}
 section.page.active{display:block}
-h1{font-size:30px;margin:0;letter-spacing:-.02em;color:var(--ink)}
-h2{font-size:22px;margin:30px 0 14px;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:31px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
+h2{font-size:22px;font-weight:800;margin:32px 0 12px;letter-spacing:-.01em;color:var(--ink)}
+h2 .n{color:var(--teal);font-size:17px;font-weight:700;margin-left:6px}
 h3{font-size:17px;margin:0 0 6px;color:var(--ink)}
 p{margin:8px 0}
 .muted{color:var(--dim)}
 .small{font-size:13px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:11px 18px;font-weight:650;color:var(--ink)}
+.btn svg.i{width:17px;height:17px}
+.btn.line{color:var(--teal);border-color:var(--teal)}
+.link{border:0;background:none;padding:8px 0;color:var(--teal);font-weight:600}
+.link:hover{text-decoration:underline}
+.iconbtn{border:0;background:none;padding:10px;border-radius:10px;color:var(--dim);display:inline-flex}
+.iconbtn:hover{background:var(--surface2);color:var(--danger)}
 .btn:hover{border-color:#b9c8bb}
 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -52,26 +62,63 @@ p{margin:8px 0}
 
 /* ---------- home hub boxes: 3 across at every width ---------- */
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 16px}
-.box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;text-align:left;width:100%;color:var(--text)}
+.box{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px;text-align:left;width:100%;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
 .box:hover{border-color:#b9c8bb}
+.box .tile{width:40px;height:40px;border-radius:11px;background:var(--surface2);display:grid;place-items:center;margin-bottom:12px;color:var(--teal)}
+.box .down{position:absolute;right:18px;top:22px;color:var(--teal)}
 .box.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.box b{font-size:34px;display:block;line-height:1.1}
-.box .boxlabel{font-weight:700}
-.box .sub{display:block;color:var(--dim);font-size:13px;margin-top:4px;font-weight:500}
-.box.dark .sub{color:#b9cdc4}
+.box.dark .tile{background:var(--accent);color:#fff}
+.box.dark .down{color:var(--accent)}
+.box .boxlabel{font-weight:800;font-size:19px;letter-spacing:-.01em}
+.box b{font-size:27px;font-weight:800;line-height:1.25}
+.box .sub{color:var(--dim);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:2px}
+.box.dark .sub{color:#c4d2cb}
 .mailrow{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;
   display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.mailrow .mail-main{font-weight:700;color:var(--ink)}
+.mailrow .mail-main{color:var(--dim);display:flex;align-items:center;gap:14px}
+.mailrow .mail-main b{color:var(--ink)}
+.mailrow .mail-main svg{color:var(--teal)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-bottom:14px}
-.cardhead{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap;background:none;border:0;width:100%;text-align:left;padding:0}
-.cardhead .title{font-size:19px;overflow-wrap:anywhere;color:var(--ink)}
-.cardhead .chev{margin-left:auto;color:var(--dim);flex:none}
-.chip{background:var(--surface2);color:var(--teal);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.inproc{padding:0;overflow:hidden}
+.inproc .detail{border-top:3px solid var(--accent);margin:0;padding:16px 22px 20px}
+.cardhead{display:flex;align-items:center;gap:14px;background:none;border:0;width:100%;text-align:left;padding:17px 22px}
+.cardhead .title{flex:1;min-width:0;font-size:18px;overflow-wrap:anywhere;color:var(--ink)}
+.cardhead .title b{font-weight:700}
+.cardhead .step{display:block;color:var(--dim);font-size:16px;margin-top:3px}
+.chev{color:var(--teal);flex:none;display:inline-flex}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-weight:650;font-size:15px;white-space:nowrap;color:var(--ink);background:var(--surface)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;background:#8a958f}
+.dot.Applied{background:#2f6fb5}.dot.Screening{background:#b98014}.dot.Interviewing{background:#9535ea}
+.dot.Outcome{background:#117670}.dot.Offer{background:#1d8a4a}.dot.Rejected{background:#b42318}
+.chip{background:var(--surface2);color:var(--teal);border-radius:999px;padding:5px 12px;font-weight:650;font-size:14px;white-space:nowrap}
+.chip.strong{background:#e3f3e9;color:var(--green)}
 .chip.medium{background:var(--gold-bg);color:var(--gold)}
 .chip.weak,.chip.grey{background:var(--surface2);color:var(--dim)}
-.chip.score{background:var(--ink);color:#fff;min-width:44px;text-align:center}
-.chip.verified{background:var(--teal);color:#fff}
-.chip.pending{background:var(--gold-bg);color:var(--gold)}
+.score{font-weight:800;font-size:21px;min-width:34px;color:var(--dim)}
+.score.strong{color:var(--green)}.score.medium{color:var(--gold)}
+.vmark{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:inline-grid;place-items:center;font-weight:800;flex:none}
+.vmark.ok{border-color:var(--green);color:var(--green)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--dim)}
+.statussel{display:flex;align-items:center;gap:12px}
+.statussel select{width:auto;font-weight:650;color:var(--ink);background:var(--bg)}
+.tl{list-style:none;margin:6px 0 4px;padding:0}
+.tl li{display:flex;gap:14px;align-items:flex-start;padding:9px 0}
+.tl .mark{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.tl .mark svg{width:17px;height:17px}
+.tl li.next .mark{background:var(--accent)}
+.tl .txt{flex:1;min-width:0;padding-top:4px;color:var(--dim);overflow-wrap:anywhere}
+.tl .txt b{color:var(--ink)}
+.tl .txt em{font-style:normal;font-weight:700;color:var(--accent-text)}
+details>summary{cursor:pointer;font-weight:600;color:var(--dim);padding:8px 0}
+details dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:4px 0 10px}
+details dt{color:var(--dim)}details dd{margin:0;overflow-wrap:anywhere}
+.cardfoot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.cardfoot .push{margin-left:auto}
+.notice{background:var(--gold-bg);border-radius:12px;padding:14px 18px;margin:0 0 14px}
+.feedbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.feedbar input[type=search]{flex:1;min-width:220px;border-radius:999px}
+.scanline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px}
+.btn.round{border-radius:999px}
 .detail{border-top:1px solid var(--border);margin-top:18px;padding-top:20px;display:none}
 .card.open .detail{display:block}
 .section-body{display:none}
@@ -82,7 +129,7 @@ p{margin:8px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 label.field{display:block}
 label.field .k{display:block}
-select,input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],input[type=url],textarea{
+select,input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],input[type=url],input[type=search],textarea{
   width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
 textarea{min-height:96px;resize:vertical}
 .notes{margin:22px 0 6px}
@@ -94,15 +141,6 @@ textarea{min-height:96px;resize:vertical}
 .roundrow select{width:auto}
 .rounditem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
 .rounditem:last-child{border-bottom:0}
-.timeline{margin:10px 0 4px;padding:0;list-style:none;position:relative}
-.timeline:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--border)}
-.timeline li{position:relative;padding:8px 0 8px 34px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.timeline li:before{content:"";position:absolute;left:1px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--border)}
-.timeline li.done:before{background:var(--teal);border-color:var(--teal)}
-.timeline li.next:before{background:var(--accent);border-color:var(--accent)}
-.timeline .rtext{font-weight:600;color:var(--ink)}
-.chip.done-chip{background:var(--teal);color:#fff}
-.chip.next-chip{background:var(--accent);color:#fff}
 .chip.age{background:var(--gold-bg);color:var(--gold)}
 .chip.age.overdue{background:#fef2f2;color:var(--danger)}
 .clubsub{margin:10px 0 0 34px;border-top:1px solid var(--border)}
@@ -127,10 +165,10 @@ td .btnrow{gap:6px;flex-wrap:nowrap}
 /* ---------- feed one-liners / tab pills ---------- */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tabs button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 15px;font-weight:700}
-.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .roleline{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:0;cursor:pointer;flex-wrap:wrap}
 .roleline .who{flex:1;min-width:180px;font-size:17px;color:var(--ink);overflow-wrap:anywhere}
-.roleline .loc{color:var(--dim);font-weight:600}
+.roleline .loc{color:var(--dim)}
 .roleline .chev{color:var(--dim);flex:none}
 
 /* ---------- kit ---------- */
@@ -153,6 +191,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 .formgrid .full{grid-column:1/-1}
 .formerr{display:none;background:#fef2f2;border:1px solid #fecaca;color:var(--danger);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-weight:600}
 .formerr.show{display:block}
+.tablewrap .pill{padding:4px 11px;font-size:14px}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
 .checkline{display:flex;gap:10px;align-items:center;font-weight:600}
 .checkline input{width:20px;height:20px;accent-color:var(--teal)}
@@ -169,18 +208,29 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   .layout{flex-direction:column}
   nav{width:auto;height:auto;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;
     border-right:0;border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-  nav .brand{display:none}
+  nav button{flex-direction:column;gap:3px;position:relative}
+  nav button .n{position:absolute;top:4px;right:10px;font-size:11px;margin:0}
   nav .navitems{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
   nav button{padding:10px 2px;font-size:12.5px;text-align:center;border-radius:10px;margin:0;line-height:1.25}
   main{padding:18px 14px 110px}
   h1{font-size:25px}
   .boxes{gap:8px}
-  .box{padding:12px 10px}
-  .box b{font-size:25px}
-  .box .boxlabel{font-size:13px}
+  .box{padding:12px 10px;border-radius:16px}
+  .box .tile{width:32px;height:32px;margin-bottom:8px}
+  .box .down{right:8px;top:18px}
+  .box b{font-size:23px}
+  .box .boxlabel{font-size:14px;line-height:1.2}
+  .cardhead{padding:14px 16px;gap:10px;flex-wrap:wrap}
+  .cardhead .title{flex-basis:calc(100% - 40px);font-size:17px}
+  .cardhead .pill{order:3}
+  .inproc .detail{padding:14px 16px 16px}
+  .topline{align-items:flex-start;flex-direction:column-reverse;gap:8px}
+  .tl .link{max-width:76px;text-align:right;padding:4px 0}
+  .roleline .loc{order:3;flex-basis:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:4px 14px}.tabs button{white-space:nowrap;flex:none}
   .box .sub{display:none}
   .grid,.grid2,.kitgrid,.howgrid,.formgrid,.settings-grid{grid-template-columns:1fr}
-  .card{padding:16px}
+  .card{padding:16px}.card.inproc{padding:0}
   .toolbar select{width:100%}
   #toast{bottom:92px}
   table,thead,tbody,tr,td{display:block;width:100%}
@@ -200,7 +250,6 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 <body>
 <div class="layout">
   <nav aria-label="Main">
-    <div class="brand">TrackToHired<small>Your job tracker</small></div>
     <div class="navitems" id="nav"></div>
   </nav>
 
@@ -210,8 +259,8 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div class="row">
         <h1>Home</h1>
         <div class="btnrow">
-          <button class="btn" type="button" onclick="showPage('how')">How to use</button>
-          <button class="btn primary" type="button" onclick="openAppForm()">Add a job</button>
+          <button class="btn" type="button" onclick="showPage('how')"><svg class="i"><use href="#i-help"/></svg>How to use</button>
+          <button class="btn primary" type="button" onclick="openAppForm()"><svg class="i"><use href="#i-plus"/></svg>Add a job</button>
         </div>
       </div>
 
@@ -219,26 +268,29 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
       <div class="mailrow">
         <div class="mail-main" id="mailText">Gmail or Outlook · Not synced yet</div>
-        <button class="btn ink" type="button" onclick="openSync()">Sync now</button>
+        <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
       </div>
 
-      <h2 id="sec-inprocess">In process</h2>
+      <h2 id="sec-inprocess">In process<span class="n" id="n-inprocess"></span></h2>
+      <p class="muted" id="tapHint" hidden>Tap a role to see its details.</p>
       <div id="inprocess"></div>
 
       <div class="row" style="margin-top:30px">
-        <h2 id="sec-actions" style="margin:0">Take action</h2>
+        <h2 id="sec-actions" style="margin:0">Take action<span class="n" id="n-actions"></span></h2>
         <button class="btn small-btn" type="button" onclick="openActionForm()">Add action</button>
       </div>
       <div id="actions" style="margin-top:14px"></div>
 
       <div class="row" style="margin-top:30px">
-        <h2 id="sec-all" style="margin:0">All applications</h2>
+        <h2 id="sec-all" style="margin:0">All applications<span class="n" id="n-all"></span></h2>
         <button class="btn small-btn" type="button" id="allToggle" aria-expanded="false" onclick="toggleSection('all')">Show</button>
       </div>
       <div class="section-body" id="allSection" style="margin-top:14px">
         <div class="toolbar">
           <input class="grow" type="text" id="search" placeholder="Search company or role…" aria-label="Search applications" oninput="renderAllApps()">
           <select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
+          <select id="sourceFilter" aria-label="Filter by source" onchange="renderAllApps()"></select>
+          <select id="sortBy" aria-label="Sort applications" onchange="renderAllApps()"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
         </div>
         <p class="muted small" id="allCount"></p>
         <div id="all"></div>
@@ -260,12 +312,18 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
     <section class="page" id="page-feed">
       <div class="row">
         <h1>Roles worth your next move</h1>
-        <div class="btnrow">
-          <button class="btn" type="button" onclick="openFeedForm()">Add a role</button>
-          <button class="btn primary" type="button" onclick="openScan()">Scan now</button>
-        </div>
+        <button class="btn" type="button" onclick="openFeedForm()">Add a role</button>
       </div>
+      <div class="scanline">
+        <button class="btn primary round" type="button" onclick="openScan()">Scan for new roles now</button>
+        <span class="muted" id="scanStatus"></span>
+      </div>
+      <details><summary>What the last scan checked and rejected</summary><p class="muted" id="scanNotes" style="white-space:pre-wrap"></p></details>
       <div class="tabs" id="feedTabs" role="tablist"></div>
+      <div id="feedTools">
+        <p class="muted">Score = profile match: <b style="color:var(--green)">70+ Strong</b> · <b style="color:var(--gold)">60–69 Medium</b> · under 60 Weak (archive). <b style="color:var(--green)">✓</b> verified employer page &amp; fresh · <b style="color:var(--gold)">!</b> proof pending — verify before applying.</p>
+        <div class="feedbar"><input type="search" id="feedSearch" placeholder="Search company, role, city…" aria-label="Search feed" oninput="renderFeedList()"><div class="tabs" id="fitFilters" style="margin:0;padding:0"></div></div>
+      </div>
       <div id="feedList"></div>
     </section>
 
@@ -327,9 +385,9 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
         </div>
         <div class="card">
           <h3>Feed scan</h3>
-          <p>Tap <b>Scan now</b> on Feed and send Muse the message it gives you. Muse looks on employer career pages and public job boards — never by scraping LinkedIn — scores each role against your profile, and fills the Shortlist.</p>
+          <p>Tap <b>Scan for new roles now</b> on Feed and send Muse the message it gives you. Muse looks on employer career pages and public job boards — never by scraping LinkedIn — scores each role against your profile, and fills the Shortlist.</p>
           <p>Scores: <b>70+ Strong fit</b>, <b>60–69 Medium fit</b>, under 60 goes to Archive. ✓ means verified live on the employer page; ! means proof is still pending. Roles you have already applied to never stay in the Shortlist.</p>
-          <p><b>Daily scan:</b> in Settings turn Daily scan on, pick a morning time, tap <b>Set up daily scan</b> and send Muse the message. Muse then runs the email sync + feed scan once a day and reports only changes and new Take action items.</p>
+          <p><b>Daily scan:</b> it is off until you ask. In Settings pick a time, tap <b>Set up daily scan</b> and send Muse the message. Tick the box once Muse confirms. Muse then runs the email sync + feed scan once a day and reports only changes and new Take action items.</p>
         </div>
         <div class="card">
           <h3>Getting started</h3>
@@ -337,7 +395,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
             <li>In <b>Settings</b>, pick Gmail or Outlook, then fill your profile: name, email, country, experience, what roles you want.</li>
             <li>Tap <b>Sync now</b> on Home to import your applications.</li>
             <li>Add your résumés, Workday text and standard answers in <b>Kit</b>; mark one résumé as default.</li>
-            <li>Tap <b>Scan now</b> on Feed for roles that fit.</li>
+            <li>Tap <b>Scan for new roles now</b> on Feed for roles that fit.</li>
           </ul>
         </div>
         <div class="card">
@@ -357,11 +415,12 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
         <h3>Email</h3>
         <div class="mailrow" style="border:0;padding:6px 0 14px">
           <div class="mail-main" id="settingsMailMain">Gmail or Outlook · Not synced yet</div>
-          <button class="btn ink" type="button" onclick="openSync()">Sync now</button>
+          <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
         </div>
         <div class="settings-grid">
           <label class="field"><span class="k">Email to import from</span>
             <select id="set-emailProvider">
+              <option value="">Not chosen yet</option>
               <option value="gmail">Gmail</option>
               <option value="outlook">Outlook</option>
               <option value="none">None — I'll add jobs myself</option>
@@ -374,7 +433,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div class="card">
         <h3>Daily scan</h3>
         <div class="settings-grid">
-          <label class="checkline"><input type="checkbox" id="set-dailyScan"> Daily scan on</label>
+          <label class="checkline"><input type="checkbox" id="set-dailyScan"> Muse has set up my daily scan</label>
           <label class="field"><span class="k">Around</span><input type="time" id="set-dailyScanTime" value="08:00"></label>
           <label class="field"><span class="k">Last scan</span><input type="text" id="set-lastScan" placeholder="Not scanned yet"></label>
         </div>
@@ -397,6 +456,11 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
           <label class="field full"><span class="k">Hard no's</span><input type="text" id="set-hardNos" placeholder="e.g. No sales quota roles"></label>
         </div>
       </div>
+      <div class="card">
+        <h3>Backup</h3>
+        <p class="muted small">Copies everything in this tracker as text. Keep it somewhere private: it includes your applications and notes.</p>
+        <p><button class="btn" type="button" onclick="copyText(JSON.stringify(state), 'Backup copied')">Copy a backup</button></p>
+      </div>
       <div class="btnrow">
         <button class="btn primary" type="button" onclick="saveSettings()">Save settings</button>
         <span class="muted small" id="settingsSaved"></span>
@@ -405,6 +469,14 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   </main>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
+
+<div class="overlay" id="askBox" role="alertdialog" aria-modal="true" aria-labelledby="askText" style="z-index:55">
+  <div class="modal" style="max-width:440px">
+    <p id="askText" style="font-size:17px"></p>
+    <div class="modal-actions"><button class="btn" type="button" id="askNo">Go back</button><button class="btn primary" type="button" id="askYes"></button></div>
+  </div>
+</div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <h2 id="modalTitle"></h2>
@@ -412,7 +484,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
     <form id="modalForm" novalidate>
       <div id="modalBody"></div>
       <div class="modal-actions">
-        <button class="btn" type="button" onclick="closeModal()">Cancel</button>
+        <button class="btn" type="button" onclick="tryClose()">Cancel</button>
         <button class="btn primary" type="submit" id="modalSubmit">Save</button>
       </div>
     </form>
@@ -432,19 +504,20 @@ const STATUSES = ["Saved","Applied","Screening","Interviewing","Outcome awaited"
 const REFERRALS = ["Referral","Direct application","Looking for referral"];
 const SOURCES = ["From email","Curated feed","Pasted link","Added manually"];
 const IN_PROCESS = ["Screening","Interviewing","Outcome awaited","Offer"];
+const IN_PROCESS_ORDER = ["Offer","Interviewing","Outcome awaited","Screening"];
 const ACTION_KINDS = ["Apply","Reply / follow up","Add to calendar","Submit","Decide"];
 const FEED_SECTIONS = ["Shortlist","Pursuing","Archive","Already applied/excluded","Profile & resumes"];
 const PAGES = [["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"],["settings","Settings"]];
 
 const emptyState = () => ({
-  apps: [],        // {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next"}]}
+  apps: [],        // {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
   actions: [],     // {id,kind,title,detail,due,done,createdAt}
-  notes: [],       // interview notes {id,title,date,body}
+  notes: [],       // interview notes {id,appId,title,date,body}
   feed: [],        // {id,company,role,location,score,section,link,why,risks,resumeVersion,postedDate,verified,archiveReason}
   kitResumes: [],  // {id,title,content,isDefault}
   kitWorkday: [],  // {id,title,content} Workday role descriptions
   kitAnswers: [],  // {id,title,group,content}
-  settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"gmail",lastSynced:"",dailyScan:false,dailyScanTime:"08:00",lastScan:""}
+  settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"",lastSynced:"",dailyScan:false,dailyScanTime:"08:00",lastScan:"",lastScanNotes:""}
 });
 let state = load();
 let feedTab = "Shortlist";
@@ -454,6 +527,13 @@ let openFeedId = null;   // expanded feed one-liner
 const clubOpen = new Set(); // expanded "+N similar" Take action groups
 const ANSWER_GROUPS = ["About me","Why this role","Why this company","Why move","Key achievement","Cover note","Other"];
 let modalHandler = null;
+let modalStart = "";
+let fitFilter = "All";
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };
+const dotClass = s => String(s).split(" ")[0];
+const pill = s => `<span class="pill"><span class="dot ${esc(dotClass(s))}"></span>${esc(s)}</span>`;
+function logHistory(a, text){ (a.history = a.history || []).unshift({at: today(), text}); }
 
 function load(){
   try{
@@ -486,9 +566,11 @@ function fmtDate(d){
 }
 function validDate(d){
   if(!d) return true;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
-  const x = new Date(d + "T00:00:00");
-  return !isNaN(x) && x.toISOString().slice(0,10) === d;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  if(!m) return false;
+  // Compare local parts. Never use toISOString() here: it is UTC and rejects real dates east of London.
+  const x = new Date(+m[1], +m[2] - 1, +m[3]);
+  return x.getFullYear() === +m[1] && x.getMonth() === +m[2] - 1 && x.getDate() === +m[3];
 }
 let toastTimer = null;
 function toast(msg){
@@ -550,13 +632,29 @@ function openModal(title, bodyHtml, submitLabel, handler){
   document.getElementById("modalSubmit").textContent = submitLabel || "Save";
   document.getElementById("formErr").classList.remove("show");
   modalHandler = handler;
+  modalStart = formText();
   document.getElementById("overlay").classList.add("open");
   const first = document.querySelector("#modalBody input, #modalBody textarea, #modalBody select");
   if(first) first.focus();
 }
+function formText(){ return JSON.stringify([...new FormData(document.getElementById("modalForm"))]); }
 function closeModal(){
   document.getElementById("overlay").classList.remove("open");
   modalHandler = null;
+}
+function tryClose(){
+  if(modalHandler && formText() !== modalStart) ask("Close without saving? What you typed will be lost.", "Close", closeModal);
+  else closeModal();
+}
+// In-page question. Browser confirm() boxes can be blocked where this is hosted.
+function ask(text, yes, onYes){
+  const box = document.getElementById("askBox");
+  document.getElementById("askText").textContent = text;
+  const y = document.getElementById("askYes");
+  y.textContent = yes;
+  y.onclick = () => { box.classList.remove("open"); onYes(); };
+  document.getElementById("askNo").onclick = () => box.classList.remove("open");
+  box.classList.add("open"); document.getElementById("askNo").focus();
 }
 function formError(msg){
   const e = document.getElementById("formErr");
@@ -571,17 +669,21 @@ document.getElementById("modalForm").addEventListener("submit", ev => {
   modalHandler(data);
 });
 document.getElementById("overlay").addEventListener("click", ev => {
-  if(ev.target.id === "overlay") closeModal();
+  if(ev.target.id === "overlay") tryClose();
 });
-document.addEventListener("keydown", ev => { if(ev.key === "Escape") closeModal(); });
+document.addEventListener("keydown", ev => { if(ev.key !== "Escape") return;
+  const box = document.getElementById("askBox");
+  if(box.classList.contains("open")) box.classList.remove("open");
+  else if(document.getElementById("overlay").classList.contains("open")) tryClose(); });
 
 /* ---------------- sync (asks Muse; page cannot read email) ---------------- */
 function providerLabel(){
   const p = state.settings.emailProvider;
-  return p === "outlook" ? "Outlook" : p === "none" ? "Gmail or Outlook" : "Gmail";
+  return p === "outlook" ? "Outlook" : p === "gmail" ? "Gmail" : "Gmail or Outlook";
 }
-function syncPrompt(){
-  return `Import my job applications from ${providerLabel()}, last 30 days. Read-only, job-application email only. Club one row per company + role, update my TrackToHired tracker, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
+function syncPrompt(provider){
+  const from = provider || providerLabel(), last = state.settings.lastSynced;
+  return `Import my job applications from ${from}, ${last ? "since my last sync (" + last + ")" : "last 30 days"}. Read-only, job-application email only. Club one row per company + role, update my TrackToHired tracker and its Last synced time, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
 }
 function openSync(){
   if(state.settings.emailProvider === "none"){
@@ -591,12 +693,16 @@ function openSync(){
       "Open Settings", () => { closeModal(); showPage("settings"); });
     return;
   }
-  openModal("Sync now — ask Muse to import",
-    `<p>This page can't read your email. <b>Sync now means asking Muse</b> to import your ${esc(providerLabel())} job-application email, <b>read-only</b> — Muse never sends, edits, labels, archives or deletes mail.</p>
-     <p class="muted">Copy this message and send it to Muse in chat:</p>
-     ${field("Message for Muse", `<textarea id="syncMsg" readonly>${esc(syncPrompt())}</textarea>`, true)}
-     <p class="muted small">First import: last 30 days (ask for 60 or 90 if needed). After that, since your last sync${state.settings.lastSynced ? " (" + esc(state.settings.lastSynced) + ")" : ""}. When Muse finishes, note the time in Settings → Last synced.</p>`,
-    "Copy message", () => { copyText(syncPrompt(), "Sync message copied"); closeModal(); });
+  const p = state.settings.emailProvider === "outlook" ? "Outlook" : "Gmail";
+  openModal("Sync now",
+    `<p>Muse reads your job emails and fills this tracker. Send Muse this message:</p>
+     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select onchange="document.getElementById(\'syncMsg\').value = syncPrompt(this.value)"'), true)}
+     ${field("Message for Muse", `<textarea id="syncMsg" readonly rows="6">${esc(syncPrompt(p))}</textarea>`, true)}
+     <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " Applied earlier? Change 30 days to 60 or 90."}</p>`,
+    "Copy message", data => {
+      state.settings.emailProvider = data.provider.toLowerCase(); save(); renderAll();
+      copyText(syncPrompt(data.provider), "Message copied"); closeModal();
+    });
 }
 
 function dailyScanPrompt(){
@@ -640,21 +746,23 @@ function openAppForm(id){
       if(!validDate(data.dateApplied)) return formError("That date applied isn't a real date — please fix it.");
       if(duplicateApp(data.company, data.role, id))
         return formError(`Already tracked: ${data.company} · ${data.role}. One row per company + role — edit that row instead.`);
-      if(a){ Object.assign(a, data); toast("Application updated."); }
-      else{ state.apps.unshift(Object.assign({id: uid(), rounds: []}, data)); toast("Job added to your tracker."); }
+      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); toast("Application updated."); }
+      else{ const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); toast("Job added to your tracker."); }
       save(); closeModal(); renderAll();
     });
 }
 function deleteApp(id){
   const a = byId(state.apps, id); if(!a) return;
-  if(!confirm(`Delete ${a.company} · ${a.role}? This removes it from your tracker.`)) return;
+  ask(`Delete ${a.company} · ${a.role}? This removes it from your tracker.`, "Delete", () => {
   state.apps = state.apps.filter(x => x.id !== id);
   if(openCardId === id) openCardId = null;
   if(openRowId === id) openRowId = null;
   save(); renderAll(); toast("Application deleted.");
+  });
 }
 function setAppField(id, key, value){
   const a = byId(state.apps, id); if(!a) return;
+  if(key === "status" && a.status !== value) logHistory(a, `${a.status} → ${value}`);
   a[key] = value; save(); renderAll();
   if(key === "status") toast(`${a.company} is now ${value}.`);
 }
@@ -663,8 +771,27 @@ function toggleRow(id){ openRowId = openRowId === id ? null : id; renderAllApps(
 
 function notesHtml(a){
   const lines = String(a.notes || "").split("\n").map(s => s.trim()).filter(Boolean);
-  return lines.length ? `<ul>${lines.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`
-                       : `<p class="muted">No notes yet.</p>`;
+  return lines.length ? `<div class="notes"><div class="k">Notes</div><ul>${lines.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : "";
+}
+function nextRound(a){
+  return [...(a.rounds || [])].filter(r => roundState(r) === "next").sort((x,y) => String(x.date || "9999").localeCompare(String(y.date || "9999")))[0];
+}
+// One line under each role: what happens next.
+function nextStep(a){
+  const r = nextRound(a);
+  if(r) return `Next: ${r.text}${r.date ? ", " + fmtShort(r.date) : ""}`;
+  if(a.chase) return a.chaseLabel && a.chaseLabel !== "Next round" ? `${a.chaseLabel}: ${a.chase}` : `Next: ${a.chase}`;
+  return {"Screening":"Screening in progress","Interviewing":"Next round not set yet","Outcome awaited":"Waiting for outcome","Offer":"Offer to decide on"}[a.status] || "";
+}
+function fmtShort(d){ const x = new Date(d + "T00:00:00"); return isNaN(x) ? d : x.toLocaleDateString("en-GB",{day:"numeric",month:"short"}); }
+const appNotes = a => state.notes.filter(n => n.appId === a.id || (!n.appId && norm(n.title) === norm(`${a.company} · ${a.role}`)));
+function openAppNotes(id){
+  const a = byId(state.apps, id); if(!a) return;
+  const list = appNotes(a);
+  if(!list.length) return openNoteForm(null, a);
+  openModal(`Interview notes · ${a.company}`, list.map(n => `<div class="card"><div class="row"><b>${n.date ? fmtDate(n.date) : "No date"}</b>
+    <button class="link" type="button" onclick="openNoteForm('${n.id}')">Edit</button></div><p style="white-space:pre-wrap">${esc(n.body || "Blank")}</p></div>`).join(""),
+    "Add note", () => openNoteForm(null, a));
 }
 function roundState(r){
   if(r.date && validDate(r.date)){
@@ -679,76 +806,60 @@ function roundsHtml(a){
     return (sx - sy) || String(x.date || "9999").localeCompare(String(y.date || "9999"));
   });
   const items = list.map(r => {
-    const st = roundState(r);
-    return `<li class="${st}">
-      <span><span class="chip ${st === "done" ? "done-chip" : "next-chip"}">${st === "done" ? "Done" : "Next"}</span>
-      <span class="rtext">${esc(r.text)}</span>${r.date ? ` <span class="muted small">${fmtDate(r.date)}</span>` : ""}</span>
-      <span class="btnrow">
-        <button class="btn small-btn" type="button" onclick="toggleRoundState('${a.id}','${r.id}')">${st === "done" ? "Mark Next" : "Mark Done"}</button>
-        <button class="btn small-btn danger" type="button" onclick="deleteRound('${a.id}','${r.id}')">Delete</button>
-      </span></li>`;
+    const done = roundState(r) === "done", extra = [r.date && fmtShort(r.date), r.note].filter(Boolean).map(esc).join(" · ");
+    return `<li class="${done ? "done" : "next"}"><span class="mark">${icon(done ? "check" : "arrow")}<span class="sr">${done ? "Done" : ""}</span></span>
+      <span class="txt">${done ? "" : "<em>Next:</em> "}<b>${esc(r.text)}</b>${extra ? " · " + extra : ""}</span>
+      <button class="link" type="button" onclick="openRound('${a.id}','${r.id}')">${done && !r.note ? "Add title / note" : "Edit"}</button></li>`;
   });
-  if(a.status === "Outcome awaited" && list.length && !list.some(r => roundState(r) === "next"))
-    items.push(`<li class="next"><span><span class="chip next-chip">Next</span> <span class="rtext">Outcome awaited</span></span></li>`);
-  return items.length ? `<ol class="timeline">${items.join("")}</ol>` : `<p class="muted">No rounds recorded yet.</p>`;
+  if(!nextRound(a) && (a.chase || a.status === "Outcome awaited")){
+    const label = a.chase && a.chaseLabel && a.chaseLabel !== "Next round" ? a.chaseLabel : "Next";
+    items.push(`<li class="next"><span class="mark">${icon("arrow")}</span><span class="txt"><em>${esc(label)}:</em> <b>${esc(a.chase || "Outcome awaited")}</b></span>
+      <button class="link" type="button" onclick="openAppForm('${a.id}')">Edit</button></li>`);
+  }
+  return items.length ? `<ol class="tl">${items.join("")}</ol>` : "";
 }
-function appDetail(a, ctx){
-  const rounds = roundsHtml(a);
+function openRound(appId, roundId){
+  const a = byId(state.apps, appId); if(!a) return;
+  const r = roundId ? (a.rounds || []).find(x => x.id === roundId) : null, v = r || {state:"next"};
+  openModal(r ? "Edit round" : "Add a round",
+    `<div class="formgrid">
+      ${field("Round or interviewer *", textIn("text", v.text, "e.g. Panel interview"), true)}
+      ${field("Date", dateIn("date", v.date))}
+      ${field("Stage", `<select name="state"><option value="next">Next</option><option value="done"${r && roundState(r) === "done" ? " selected" : ""}>Done</option></select>`)}
+      ${field("Title / note", textIn("note", v.note, "e.g. Hiring manager, asked about team size"), true)}
+    </div><p class="muted small">A round with a past date always shows as done.</p>
+    ${r ? `<button class="link" type="button" style="color:var(--danger)" onclick="closeModal();deleteRound('${a.id}','${r.id}')">Delete this round</button>` : ""}`,
+    r ? "Save changes" : "Add round",
+    data => {
+      if(!data.text) return formError("Name the round or interviewer.");
+      if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
+      if(r) Object.assign(r, data); else (a.rounds = a.rounds || []).push(Object.assign({id: uid()}, data));
+      save(); closeModal(); renderAll(); toast("Round saved.");
+    });
+}
+function appDetail(a){
+  const facts = [["Date applied", a.dateApplied ? fmtDate(a.dateApplied) : ""],["Résumé sent", a.resumeSent],["Source", a.source],["Referral", a.referral]].filter(x => x[1]);
   return `
-  <div class="grid">
-    <div><div class="k">Location</div>${esc(a.location || "—")}</div>
-    <div><div class="k">Date applied</div>${fmtDate(a.dateApplied)}</div>
-    <div><div class="k">Contact</div>${esc(a.contact || "—")}</div>
-    <div><div class="k">Résumé sent</div>${esc(a.resumeSent || "—")}</div>
-    <div><div class="k">${esc(a.chaseLabel || "Chase outcome")}</div>${esc(a.chase || "—")}</div>
-    <div><div class="k">Source</div>${esc(a.source || "Added manually")}</div>
-  </div>
-  <div class="editwrap"><button class="btn" type="button" onclick="openAppForm('${a.id}')">Edit</button></div>
-  <div class="grid2">
-    <label class="field"><span class="k">Status</span>
+  <div class="topline"><span>${esc(a.location || "Location not added")}</span>
+    <label class="statussel"><span class="dot ${esc(dotClass(a.status))}"></span>
       <select onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">
         ${STATUSES.map(s => `<option${s === a.status ? " selected" : ""}>${esc(s)}</option>`).join("")}
-      </select></label>
-    <label class="field"><span class="k">Referral</span>
-      <select onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}">
-        ${REFERRALS.map(s => `<option${s === a.referral ? " selected" : ""}>${esc(s)}</option>`).join("")}
-      </select></label>
-  </div>
-  <div class="notes"><div class="k">Notes</div>${notesHtml(a)}</div>
-  <div>
-    <div class="k">Rounds</div>
-    ${rounds}
-    <div class="roundrow">
-      <input type="text" id="round-${ctx}-${a.id}" placeholder="Add a round — e.g. Panel interview" aria-label="New round">
-      <input type="date" id="rounddate-${ctx}-${a.id}" aria-label="Round date">
-      <select id="roundstate-${ctx}-${a.id}" aria-label="Round state">
-        <option value="next">Next</option><option value="done">Done</option>
-      </select>
-      <button class="btn" type="button" onclick="addRound('${a.id}','${ctx}')">Add round</button>
-    </div>
+      </select></label></div>
+  ${a.contact ? `<p class="muted">Contact: ${esc(a.contact)}</p>` : ""}
+  ${roundsHtml(a)}
+  <button class="link" type="button" onclick="openRound('${a.id}')">+ Add a round</button>
+  ${notesHtml(a)}
+  <details><summary>History</summary>
+    <dl>${facts.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}${(a.history || []).map(h => `<dt>${esc(fmtShort(h.at))}</dt><dd>${esc(h.text)}</dd>`).join("")}</dl>
+  </details>
+  <div class="cardfoot">
+    <button class="btn line" type="button" onclick="openAppNotes('${a.id}')">${icon("mic")}Interview notes · ${appNotes(a).length}</button>
+    <button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
+    <button class="btn push" type="button" onclick="openAppForm('${a.id}')">Edit</button>
   </div>`;
 }
-function addRound(appId, ctx){
-  const input = document.getElementById(`round-${ctx}-${appId}`);
-  const text = input ? input.value.trim() : "";
-  const dateEl = document.getElementById(`rounddate-${ctx}-${appId}`);
-  const stateEl = document.getElementById(`roundstate-${ctx}-${appId}`);
-  const date = dateEl ? dateEl.value : "";
-  const a = byId(state.apps, appId);
-  if(!a || !text){ toast("Type the round first."); return; }
-  if(!validDate(date)){ toast("That round date isn't a real date."); return; }
-  a.rounds = a.rounds || [];
-  const round = {id: uid(), text, date, state: stateEl && stateEl.value === "done" ? "done" : "next"};
-  round.state = roundState(round); // a past-dated round is stored Done
-  a.rounds.push(round);
-  save(); renderAll(); toast("Round added.");
-}
-function toggleRoundState(appId, roundId){
-  const a = byId(state.apps, appId); if(!a) return;
-  const r = (a.rounds || []).find(x => x.id === roundId); if(!r) return;
-  r.state = roundState(r) === "done" ? "next" : "done";
-  save(); renderAll();
-}
+
+
 function deleteRound(appId, roundId){
   const a = byId(state.apps, appId); if(!a) return;
   a.rounds = (a.rounds || []).filter(r => r.id !== roundId);
@@ -782,15 +893,16 @@ function toggleAction(id, done){
 }
 function deleteAction(id){
   const x = byId(state.actions, id); if(!x) return;
-  if(!confirm(`Delete this action? “${x.title}”`)) return;
+  ask(`Delete this action? “${x.title}”`, "Delete", () => {
   state.actions = state.actions.filter(a => a.id !== id);
   save(); renderAll();
+  });
 }
 
 /* ---------------- interview notes ---------------- */
-function openNoteForm(id){
+function openNoteForm(id, app){
   const n = id ? byId(state.notes, id) : null;
-  const v = n || {};
+  const v = n || (app ? {title: `${app.company} · ${app.role}`, date: ""} : {});
   openModal(n ? "Edit interview note" : "Add interview note",
     `<div class="formgrid">
       ${field("Company / role *", textIn("title", v.title, "Company · Role"))}
@@ -802,24 +914,40 @@ function openNoteForm(id){
       if(!data.title) return formError("Add the company / role for this note.");
       if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
       if(n) Object.assign(n, data);
-      else state.notes.unshift(Object.assign({id: uid()}, data));
-      save(); closeModal(); setSection("notes", true); renderAll(); toast("Interview note saved.");
+      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data));
+      save(); closeModal(); if(!app) setSection("notes", true); renderAll(); toast("Interview note saved.");
     });
 }
 function deleteNote(id){
   const n = byId(state.notes, id); if(!n) return;
-  if(!confirm(`Delete the interview note for ${n.title}?`)) return;
+  ask(`Delete the interview note for ${n.title}?`, "Delete", () => {
   state.notes = state.notes.filter(x => x.id !== id);
   save(); renderAll(); toast("Note deleted.");
+  });
 }
 
 /* ---------------- feed ---------------- */
+const daysOld = d => d && validDate(d) ? Math.floor((new Date(today() + "T00:00:00") - new Date(d + "T00:00:00")) / 864e5) : null;
+const hasScore = f => f.score !== "" && f.score != null && !isNaN(Number(f.score));
+// Runs before every render, so the rules hold however a role or application was added.
+function tidyFeed(){
+  let changed = false;
+  const move = (f, section, reason) => { if(f.section !== section){ f.section = section; if(reason && !f.archiveReason) f.archiveReason = reason; changed = true; } };
+  for(const f of state.feed){
+    const app = state.apps.find(a => norm(a.company) === norm(f.company) && norm(a.role) === norm(f.role));
+    if(app && app.status !== "Saved") move(f, "Already applied/excluded");
+    else if(app && f.section === "Shortlist") move(f, "Pursuing");
+    else if(f.section === "Shortlist" && hasScore(f) && Number(f.score) < 60) move(f, "Archive", "Scored under 60");
+    else if(f.section === "Shortlist" && daysOld(f.postedDate) > 30) move(f, "Archive", "Posted more than 30 days ago");
+  }
+  if(changed) save();
+}
 function openScan(){
   const s = state.settings;
   const profile = [s.targetRoles && "roles: " + s.targetRoles, s.locations && "locations: " + s.locations,
     s.payFloor && "pay floor: " + s.payFloor, s.hardNos && "hard no's: " + s.hardNos].filter(Boolean).join("; ");
   const msg = "Scan for new roles for my TrackToHired feed" + (profile ? " (" + profile + ")" : " — use my profile in Settings") +
-    ". Employer career pages and public job boards only, no LinkedIn scraping. Score each role 0–100 against my profile: Shortlist is Strong fit (70+) and Medium fit (60–69) only, ranked by score; archive weak fit, closed/expired and hard-gate roles with reasons. Exclude anything already in my tracker or already applied to. Mark ✓ only when verified live on the employer page, otherwise !.";
+    ". Employer career pages and public job boards only, no LinkedIn scraping. Score each role 0–100 against my profile: Shortlist is Strong fit (70+) and Medium fit (60–69) only, ranked by score; archive weak fit, closed/expired and hard-gate roles with reasons. Exclude anything already in my tracker or already applied to. Mark ✓ only when verified live on the employer page, otherwise !. Then update Last scan and list what you checked and rejected.";
   openModal("Scan now — ask Muse to scan",
     `<p>This page can't browse job boards. <b>Scan now means asking Muse</b> to search employer career pages and public boards (never scraping LinkedIn), score roles against your profile, and fill this feed.</p>
      ${profile ? "" : `<p class="muted">Tip: fill your profile in Settings first — what roles, locations, pay floor — so scores mean something.</p>`}
@@ -831,14 +959,15 @@ function toggleFeed(id){ openFeedId = openFeedId === id ? null : id; renderFeed(
 function scoreLabel(score){
   const s = Number(score);
   if(isNaN(s)) return {text:"Not scored", cls:"grey"};
-  if(s >= 70) return {text:"Strong fit", cls:""};
-  if(s >= 60) return {text:"Medium fit", cls:"medium"};
-  return {text:"Weak fit", cls:"weak"};
+  if(score === "" || score == null) return {text:"Not scored", cls:"grey"};
+  if(s >= 70) return {text:"Strong", cls:"strong"};
+  if(s >= 60) return {text:"Medium", cls:"medium"};
+  return {text:"Weak", cls:"weak"};
 }
 function setFeedTab(tab){ feedTab = tab; renderFeed(); }
 function openFeedForm(id){
   const f = id ? byId(state.feed, id) : null;
-  const v = f || {section: feedTab === "Profile & resumes" ? "Shortlist" : feedTab, verified:"!"};
+  const v = f || {section: "Shortlist", verified:"!"};
   openModal(f ? "Edit feed role" : "Add a role to the feed",
     `<div class="formgrid">
       ${field("Company *", textIn("company", v.company))}
@@ -865,37 +994,42 @@ function openFeedForm(id){
       data.score = data.score === "" ? "" : Number(data.score);
       if(f) Object.assign(f, data);
       else state.feed.unshift(Object.assign({id: uid()}, data));
-      feedTab = data.section;
-      save(); closeModal(); renderAll(); toast("Feed role saved.");
+      save(); closeModal(); renderAll();
+      const saved = f || state.feed[0]; setFeedTab(saved.section);
+      toast(saved.section === data.section ? "Feed role saved." : `Saved in ${saved.section}.`);
     });
 }
 function deleteFeed(id){
   const f = byId(state.feed, id); if(!f) return;
-  if(!confirm(`Delete ${f.company} · ${f.role} from the feed?`)) return;
+  ask(`Delete ${f.company} · ${f.role} from the feed?`, "Delete", () => {
   state.feed = state.feed.filter(x => x.id !== id);
   save(); renderAll(); toast("Feed role deleted.");
+  });
 }
 function moveFeed(id, section){
   const f = byId(state.feed, id); if(!f) return;
+  if(section === "Pursuing" && !duplicateApp(f.company, f.role, null)) return feedToTracker(id, "Saved");
   f.section = section; save(); renderAll();
-  toast(`${f.company} moved to ${section}.`);
+  toast(f.section === section ? `${f.company} moved to ${section}.` : `${f.company} belongs in ${f.section}, so it stays there.`);
 }
-function feedToTracker(id){
+function feedToTracker(id, status){
   const f = byId(state.feed, id); if(!f) return;
-  if(duplicateApp(f.company, f.role, null)){
-    alert(`Already in your tracker: ${f.company} · ${f.role}. One row per company + role, so it wasn't added again.`);
-    return;
+  const app = state.apps.find(a => norm(a.company) === norm(f.company) && norm(a.role) === norm(f.role));
+  if(app){
+    if(status === "Applied" && app.status === "Saved"){ app.dateApplied = app.dateApplied || today(); return setAppField(app.id, "status", "Applied"); }
+    return toast(`${f.company} is already in your tracker.`);
   }
-  state.apps.unshift({
+  const n = {
     id: uid(), company: f.company, role: f.role, location: f.location || "",
-    dateApplied: "", contact: "", resumeSent: f.resumeVersion || "",
+    dateApplied: status === "Applied" ? today() : "", contact: "", resumeSent: "",
     chaseLabel: "Chase outcome", chase: "", source: "Curated feed",
-    status: "Saved", referral: "Direct application",
-    notes: f.why ? "From feed:\n" + f.why : "", rounds: []
-  });
-  f.section = "Pursuing";
+    status, referral: "Direct application", notes: "", rounds: []
+  };
+  logHistory(n, `Added from Feed as ${status}`);
+  state.apps.unshift(n);
+  f.section = status === "Applied" ? "Already applied/excluded" : "Pursuing";
   save(); renderAll();
-  toast(`${f.company} added to your tracker as Saved, and moved to Pursuing.`);
+  toast(`${f.company} added to your tracker as ${status}.`);
 }
 
 /* ---------------- kit ---------------- */
@@ -932,7 +1066,7 @@ function openKitForm(kind, id, presetTitle, presetGroup){
 }
 function deleteKit(kind, id){
   const item = byId(kitList(kind), id); if(!item) return;
-  if(!confirm(`Delete “${item.title}” from your Kit?`)) return;
+  ask(`Delete “${item.title}” from your Kit?`, "Delete", () => {
   if(kind === "resume"){
     state.kitResumes = state.kitResumes.filter(x => x.id !== id);
     if(item.isDefault && state.kitResumes.length) state.kitResumes[0].isDefault = true;
@@ -942,6 +1076,7 @@ function deleteKit(kind, id){
     state.kitAnswers = state.kitAnswers.filter(x => x.id !== id);
   }
   save(); renderAll(); toast("Deleted from Kit.");
+  });
 }
 function setDefaultResume(id){
   state.kitResumes.forEach(r => { r.isDefault = r.id === id; });
@@ -1010,7 +1145,7 @@ function fillSettings(){
   const s = state.settings;
   for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
     document.getElementById("set-" + k).value = s[k] || "";
-  document.getElementById("set-emailProvider").value = s.emailProvider || "gmail";
+  document.getElementById("set-emailProvider").value = s.emailProvider || "";
   document.getElementById("set-dailyScan").checked = !!s.dailyScan;
   if(!document.getElementById("set-dailyScanTime").value) document.getElementById("set-dailyScanTime").value = "08:00";
   renderMailStatus();
@@ -1027,36 +1162,42 @@ function saveSettings(){
 }
 function renderMailStatus(){
   const s = state.settings;
-  const text = `Gmail or Outlook · ${s.lastSynced ? "Last synced " + s.lastSynced : "Not synced yet"}`;
-  document.getElementById("mailText").textContent = text;
-  const main = document.getElementById("settingsMailMain");
-  if(main) main.textContent = text;
+  const html = `${icon("mail")}<span><b>${providerLabel()}</b> · ${s.lastSynced ? "Last synced " + esc(s.lastSynced) : "Not synced yet"}</span>`;
+  document.getElementById("mailText").innerHTML = html;
+  document.getElementById("settingsMailMain").innerHTML = html;
 }
 
 /* ---------------- rendering ---------------- */
 function renderBoxes(){
+  const count = st => state.apps.filter(a => a.status === st).length;
+  const say = list => list.filter(x => x[1]).map(([w,n]) => `${n} ${w}`).join(" · ");
   const inProc = state.apps.filter(a => IN_PROCESS.includes(a.status)).length;
   const pending = state.actions.filter(a => !a.done).length;
   const boxes = [
-    ["In process", inProc, "sec-inprocess", "Screening to Offer", true],
-    ["Take action", pending, "sec-actions", "Needs you", false],
-    ["All applications", state.apps.length, "sec-all", "Every application", false]
+    ["In process", inProc, "sec-inprocess", say(IN_PROCESS.map(x => [x.toLowerCase(), count(x)])) || "Screening to offer", "clock"],
+    ["Take action", pending, "sec-actions", "Apply, reply, submit, decide", "bolt"],
+    ["All applications", state.apps.length, "sec-all", say([["saved",count("Saved")],["applied",count("Applied")],["rejected",count("Rejected")],["in process",inProc]]) || "Every job you apply to", "folder"]
   ];
-  document.getElementById("boxes").innerHTML = boxes.map(([label, n, target, sub, dark]) =>
-    `<button class="box${dark ? " dark" : ""}" type="button" onclick="scrollToSection('${target}')"><b>${n}</b><span class="boxlabel">${esc(label)}</span><span class="sub">${esc(sub)}</span></button>`).join("");
+  document.getElementById("boxes").innerHTML = boxes.map(([label, n, target, sub, ic], i) =>
+    `<button class="box${i ? "" : " dark"}" type="button" onclick="scrollToSection('${target}')"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
+  document.getElementById("n-inprocess").textContent = inProc || "";
+  document.getElementById("n-actions").textContent = pending || "";
+  document.getElementById("n-all").textContent = state.apps.length || "";
+  document.getElementById("tapHint").hidden = !inProc;
 }
 function renderInProcess(){
-  const list = state.apps.filter(a => IN_PROCESS.includes(a.status));
-  document.getElementById("inprocess").innerHTML = list.length ? list.map(a => `
-    <article class="card${openCardId === a.id ? " open" : ""}">
-      <button class="cardhead" type="button" onclick="toggleCard('${a.id}')" aria-expanded="${openCardId === a.id}">
-        <span class="title"><b>${esc(a.company)}</b> · ${esc(a.role)}</span>
-        <span class="chip">${esc(a.status)}</span>
-        <span class="chev">${openCardId === a.id ? "▴" : "▾"}</span>
+  const list = state.apps.filter(a => IN_PROCESS.includes(a.status))
+    .sort((x,y) => IN_PROCESS_ORDER.indexOf(x.status) - IN_PROCESS_ORDER.indexOf(y.status));
+  document.getElementById("inprocess").innerHTML = list.length ? list.map(a => {
+    const open = openCardId === a.id;
+    return `<article class="card inproc${open ? " open" : ""}">
+      <button class="cardhead" type="button" onclick="toggleCard('${a.id}')" aria-expanded="${open}">
+        <span class="title"><b>${esc(a.company)}</b> · ${esc(a.role)}<span class="step">${esc(nextStep(a))}</span></span>
+        ${pill(a.status)}<span class="chev">${icon(open ? "up" : "down")}</span>
       </button>
-      <div class="detail">${appDetail(a, "ip")}</div>
-    </article>`).join("")
-    : `<div class="empty">Nothing in process yet. Jobs at Screening, Interviewing, Outcome awaited or Offer show here. Sync from Gmail or Outlook, or add a job.</div>`;
+      <div class="detail">${open ? appDetail(a) : ""}</div>
+    </article>`; }).join("")
+    : `<div class="empty">Nothing in process yet. Tap <b>Sync now</b> to bring in your job emails, or <b>Add a job</b>.</div>`;
 }
 function actionAge(x){
   const today = new Date(); today.setHours(0,0,0,0);
@@ -1133,12 +1274,16 @@ function renderActions(){
 function renderAllApps(){
   const q = norm(document.getElementById("search").value);
   const filter = document.getElementById("statusFilter").value || "All statuses";
+  const src = document.getElementById("sourceFilter").value || "All sources", sort = document.getElementById("sortBy").value;
   const list = state.apps.filter(a =>
-    (filter === "All statuses" || a.status === filter) &&
+    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) &&
     (!q || norm(a.company).includes(q) || norm(a.role).includes(q)));
+  list.sort((x,y) => sort === "company" ? x.company.localeCompare(y.company)
+    : !x.dateApplied || !y.dateApplied ? (x.dateApplied ? -1 : y.dateApplied ? 1 : 0)
+    : (sort === "old" ? 1 : -1) * x.dateApplied.localeCompare(y.dateApplied));
   document.getElementById("allCount").textContent =
     `Showing ${list.length} of ${state.apps.length} application${state.apps.length === 1 ? "" : "s"}` +
-    (filter !== "All statuses" ? ` · status: ${filter}` : "") + (q ? ` · matching “${document.getElementById("search").value.trim()}”` : "");
+    (filter !== "All statuses" ? ` · status: ${filter}` : "") + (src !== "All sources" ? ` · source: ${src}` : "") + (q ? ` · matching “${document.getElementById("search").value.trim()}”` : "");
   if(!state.apps.length){
     document.getElementById("all").innerHTML =
       `<div class="empty">No applications yet. Sync from Gmail or Outlook, or use <b>Add a job</b>.</div>`;
@@ -1157,16 +1302,14 @@ function renderAllApps(){
         <td data-label="Company"><b>${esc(a.company)}</b></td>
         <td data-label="Role">${esc(a.role)}</td>
         <td data-label="Date applied">${fmtDate(a.dateApplied)}</td>
-        <td data-label="Status"><span class="chip">${esc(a.status)}</span></td>
+        <td data-label="Status">${pill(a.status)}</td>
         <td data-label="Source">${esc(a.source || "—")}</td>
         <td data-label="Referral">${esc(a.referral || "—")}</td>
         <td class="nolabel"><div class="btnrow">
           <button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${openRowId === a.id ? "Close" : "Open"}</button>
-          <button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button>
-          <button class="btn small-btn danger" type="button" onclick="deleteApp('${a.id}')">Delete</button>
         </div></td>
       </tr>
-      ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a, "all")}</div></td></tr>` : ""}
+      ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a)}</div></td></tr>` : ""}
     `).join("")}</tbody>
   </table></div>`;
 }
@@ -1193,12 +1336,12 @@ function feedCard(f){
   return `
   <article class="card${open ? " open" : ""}">
     <button class="roleline" type="button" onclick="toggleFeed('${f.id}')" aria-expanded="${open}">
-      ${f.score !== "" && f.score != null ? `<span class="chip score">${esc(f.score)}</span>` : `<span class="chip score">—</span>`}
+      <span class="score ${label.cls}">${hasScore(f) ? esc(f.score) : "—"}</span>
       <span class="who"><b>${esc(f.company)}</b> · ${esc(f.role)}</span>
-      <span class="loc">${esc(f.location || "Location not stated")}</span>
+      <span class="loc">${esc(f.location || "City not stated")}</span>
       <span class="chip ${label.cls}">${label.text}</span>
-      <span class="chip ${f.verified === "✓" ? "verified" : "pending"}" title="${f.verified === "✓" ? "Verified live on the employer page" : "Verification pending"}">${esc(f.verified || "!")}</span>
-      <span class="chev">${open ? "▴" : "▾"}</span>
+      <span class="vmark${f.verified === "✓" ? " ok" : ""}" title="${f.verified === "✓" ? "Verified live on the employer page" : "Proof pending: verify before applying"}">${esc(f.verified || "!")}</span>
+      <span class="chev">${icon(open ? "wedge" : "vee")}</span>
     </button>
     <div class="detail">
       <p class="muted">${f.postedDate ? "Posted " + fmtDate(f.postedDate) : "Posted date unknown"}${f.resumeVersion ? " · Résumé: " + esc(f.resumeVersion) : ""}</p>
@@ -1212,7 +1355,8 @@ function feedCard(f){
             ${FEED_SECTIONS.slice(0,4).map(x => `<option${x === f.section ? " selected" : ""}>${esc(x)}</option>`).join("")}
           </select></label>
         <div class="btnrow">
-          <button class="btn primary small-btn" type="button" onclick="feedToTracker('${f.id}')">Add to tracker</button>
+          ${f.section === "Already applied/excluded" ? "" : `<button class="btn primary small-btn" type="button" onclick="feedToTracker('${f.id}','Applied')">I applied</button>`}
+          ${f.section === "Shortlist" || f.section === "Archive" ? `<button class="btn small-btn" type="button" onclick="feedToTracker('${f.id}','Saved')">Save for later</button>` : ""}
           <button class="btn small-btn" type="button" onclick="openFeedForm('${f.id}')">Edit</button>
           <button class="btn small-btn danger" type="button" onclick="deleteFeed('${f.id}')">Delete</button>
         </div>
@@ -1221,6 +1365,11 @@ function feedCard(f){
   </article>`;
 }
 function renderFeed(){
+  const st = state.settings, n = state.feed.filter(f => f.section === "Shortlist").length;
+  document.getElementById("navFeedCount").textContent = n || "";
+  document.getElementById("scanStatus").textContent = (st.dailyScan ? `Daily scan set for ${st.dailyScanTime || "08:00"}` : "Daily scan is off") + " · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
+  document.getElementById("scanNotes").textContent = st.lastScanNotes || "Nothing yet. After a scan, Muse lists what it checked and rejected here.";
+  document.getElementById("feedTools").hidden = feedTab === "Profile & resumes" || !state.feed.length;
   document.getElementById("feedTabs").innerHTML = FEED_SECTIONS.map(s => {
     const n = s === "Profile & resumes" ? "" : ` (${state.feed.filter(f => f.section === s).length})`;
     return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" onclick="setFeedTab('${esc(s)}')">${esc(s)}${n}</button>`;
@@ -1229,10 +1378,10 @@ function renderFeed(){
   if(feedTab === "Profile & resumes"){
     const s = state.settings;
     const rows = [
-      ["Name", s.name], ["Email", s.email], ["Country", s.country], ["Experience", s.experience],
+      ["Name", s.name], ["Email address", s.email], ["Country", s.country], ["Experience", s.experience],
       ["What roles", s.targetRoles], ["Locations", s.locations],
       ["Pay floor", s.payFloor], ["Notice period", s.notice], ["Hard no's", s.hardNos],
-      ["Email", s.emailProvider === "none" ? "None" : providerLabel()],
+      ["Imports from", s.emailProvider === "none" ? "None" : providerLabel()],
       ["Last synced", s.lastSynced || "Not synced yet"]
     ];
     box.innerHTML = `
@@ -1254,20 +1403,29 @@ function renderFeed(){
       </div>`;
     return;
   }
-  let list = state.feed.filter(f => f.section === feedTab);
-  // Shortlist discipline: only live Strong/Medium belong; weak scores are shown
-  // with their honest label so nothing is hidden, ranked by score.
-  list = [...list].sort((x,y) => (Number(y.score) || 0) - (Number(x.score) || 0));
+  renderFeedList();
+}
+function renderFeedList(){
+  if(feedTab === "Profile & resumes") return;
+  const box = document.getElementById("feedList"), q = norm(document.getElementById("feedSearch").value), short = feedTab === "Shortlist";
+  const all = state.feed.filter(f => f.section === feedTab);
+  const strong = all.filter(f => hasScore(f) && Number(f.score) >= 70), medium = all.filter(f => hasScore(f) && Number(f.score) >= 60 && Number(f.score) < 70);
+  document.getElementById("fitFilters").innerHTML = short ? [["All","All"],["Strong",`Strong fit 70+ (${strong.length})`],["Medium",`Medium fit 60–69 (${medium.length})`]]
+    .map(([k,t]) => `<button type="button" class="${fitFilter === k ? "active" : ""}" aria-pressed="${fitFilter === k}" onclick="fitFilter='${k}';renderFeedList()">${t}</button>`).join("") : "";
+  let list = !short || fitFilter === "All" ? all : fitFilter === "Strong" ? strong : medium;
+  list = list.filter(f => !q || norm([f.company, f.role, f.location].join(" ")).includes(q)).sort((x,y) => (Number(y.score) || 0) - (Number(x.score) || 0));
   const empties = {
     "Shortlist": "No shortlisted roles yet. Ask Muse to scan for roles that fit your profile, or add one with <b>Add a role</b>. Only Strong fit (70+) and Medium fit (60–69) belong here.",
     "Pursuing": "Nothing here yet. Roles you add to your tracker from the feed land here.",
     "Archive": "Archive is empty. Weak fit, closed/expired and hard-gate roles go here, with the reason.",
     "Already applied/excluded": "Nothing excluded yet. Roles you have already applied to are kept here so they never reappear in your Shortlist."
   };
-  box.innerHTML = list.length ? list.map(feedCard).join("")
-                               : `<div class="empty">${empties[feedTab] || "Nothing here yet."}</div>`;
+  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches.</p>` : "";
+  box.innerHTML = notice + (list.length ? list.map(feedCard).join("")
+    : `<div class="empty">${all.length ? "No roles match that search or filter." : empties[feedTab]}</div>`);
 }
 function renderAll(){
+  tidyFeed();
   renderBoxes();
   renderMailStatus();
   renderInProcess();
@@ -1280,7 +1438,8 @@ function renderAll(){
 
 /* ---------------- init ---------------- */
 document.getElementById("nav").innerHTML = PAGES.map(([id,label],i) =>
-  `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" onclick="showPage('${id}')">${esc(label)}</button>`).join("");
+  `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" onclick="showPage('${id}')">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
+document.getElementById("sourceFilter").innerHTML = `<option>All sources</option>` + SOURCES.map(x => `<option>${esc(x)}</option>`).join("");
 document.getElementById("statusFilter").innerHTML =
   `<option>All statuses</option>` + STATUSES.map(s => `<option>${esc(s)}</option>`).join("");
 renderAll();

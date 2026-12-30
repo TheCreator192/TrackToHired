@@ -10,9 +10,9 @@ No pricing, no admin, no selling/why copy, no sample/private data inside the tra
 No other tabs. In particular, no Today, Take action, Applications, Dashboard, Pricing or Admin tab. Take action and All applications live as sections on Home.
 
 ## Home — exact order, top to bottom
-1. Header: **TrackToHired** + **How to use** button (opens the How to use page) + **Add a job** button (paste link or add manually).
+1. Header: **Home** + **How to use** button (opens the How to use page) + **Add a job** button (paste link or add manually).
 2. Three small clickable count boxes in one row, in this exact order and with these exact labels: **In process** · **Take action** · **All applications**. Each shows its live count and scrolls to / opens that section below. Counts must always match the rows shown.
-3. One-line Gmail or Outlook row, exactly: **Gmail or Outlook · Last synced [date, time]** + **Sync now** button. Nothing else on this row — no description, no 3-line explanation. Before first sync it reads **Gmail or Outlook · Not synced yet** + **Sync now**.
+3. One-line Gmail or Outlook row, naming the connected provider: **Gmail · Last synced [date, time]** (or Outlook) + **Sync now** button. Nothing else on this row — no description, no 3-line explanation. Before first sync it reads **Gmail or Outlook · Not synced yet** + **Sync now**.
 4. **In process** section.
 5. **Take action** section.
 6. **All applications** section, collapsed by default, expandable.
@@ -23,7 +23,8 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 ### In process
 - Only applications with status Screening, Interviewing, Outcome awaited or Offer. Nothing else.
 - One line per application, expandable on tap, one open at a time: **Company · Role · [status chip]**.
-- Expanded: location, date applied, contact, résumé sent, next step, bullet notes, Edit button at the extreme right, status dropdown, referral label.
+- Open card: location, status dropdown, contact, rounds timeline (green tick = done, orange arrow = Next, each with a title/note), notes, History (date applied, résumé sent, source, referral and status changes), Interview notes with count, delete, Edit.
+- Each closed row also shows one next-step line, such as "Next: Panel interview, 5 Jan" or "Waiting for outcome".
 - Visible round timeline: done rounds (name + date + editable one-line note), next round (date/time/format) if upcoming, and **Outcome awaited** after the final round. No join links. Prep notes blank for me to write.
 
 ### Take action
@@ -43,7 +44,8 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## Feed — personalised Opportunity Radar, in place
 - Sub-sections in this order: **Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes**.
-- No top paragraph. Shortlist is expandable one-liners ranked by score: **score · Company · Role · Strong fit/Medium fit badge · location · ✓/! chip**. Tap to expand full detail, tap again to collapse.
+- Top: **Scan for new roles now**, whether the daily scan is on, last scan time, and what the last scan checked and rejected. Then tabs, a one-line score key, search, and All / Strong / Medium filters.
+- Shortlist is expandable one-liners ranked by score: **score · Company · Role · Strong fit/Medium fit badge · location · ✓/! chip**. Tap to expand full detail, tap again to collapse.
 - Score from fit alone: **70+ = Strong fit, 60–69 = Medium fit, under 60 = Archive**. Label and score must agree at a glance. Main list only live Strong/Medium roles, however many or few — no numeric cap, no weak/no-fit padding.
 - Employer-page verification is a separate chip only: **✓** = verified live on employer page + fresh, **!** = proof pending, verify before applying. Never bake verification into the fit label or score.
 - **Exclude already applied**: cross-check the tracker, including applications imported from email, on every load and every scan. Anything at Applied or beyond, in process, or closed leaves the Shortlist automatically and can never reappear. Mark applied → leaves Feed, lands in tracker, permanently excluded. Move to Pursuing also lands in the tracker.
@@ -53,7 +55,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 - Experience as years bands only: 0–2, 3–5, 5–10, 10–15, 15+. JD-estimated labelled as estimated.
 - Each expanded role: why it fits (2 bullets), risks/gates, recommended résumé version, direct apply link, posted/checked dates.
 - Sources: employer career pages + public ATS boards only. No LinkedIn scraping; LinkedIn roles I paste in are fine.
-- **Scan now** button + daily scan at a time I choose.
+- The daily scan stays off until I ask for it. Never say it is running when it is not.
 
 ## Kit
 - Résumé versions: multiple, one marked default, add/edit/delete.
@@ -94,7 +96,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## Visual
 - Super clean, simple, intuitive — a school-going kid should navigate it. Nothing to dig for. One consistent label per thing; label and score/status agree at a glance.
-- Archivo headings/body, IBM Plex Mono kickers; ink #0c2422, dim #52645c, background #f2f5f1, surface #fbfcfb, border #d3ddd4, accent #e8502f, teal #0e4f47, gold #b97e14; flat cards radius 16, buttons radius 12.
+- Archivo headings, system font body, IBM Plex Mono kickers; ink #0d2423, dim #515d56, bg #f3f6f2, surface #fcfcfc, border #d5ddd6, accent #e85130, teal #11524a, gold #96650f; status dots: Screening #b98014, Interviewing #9535ea, Outcome awaited #117670; flat cards radius 16, buttons radius 12.
 - Mobile-first. No overlap, clipping, wrapped/clipped words or horizontal scroll at phone width. Every entry-point box clickable, hand cursor/highlight on clickables.
 
 ## Build order and self-check — your job, not mine

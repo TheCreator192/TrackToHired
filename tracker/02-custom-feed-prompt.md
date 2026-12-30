@@ -6,8 +6,8 @@ First ask for / read: my résumé, target titles, locations I'm eligible for (in
 
 ## Exact layout
 - Sub-sections in this order: **Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes**.
-- No top paragraph. Shortlist rows are expandable one-liners ranked by score: **score · Company · Role · Strong fit/Medium fit badge · location · ✓/! chip**. Tap to expand, tap again to collapse.
-- **Scan now** button + daily scan at a time I choose. Show last scan time.
+- Shortlist rows are expandable one-liners ranked by score: **score · Company · Role · Strong fit/Medium fit badge · location · ✓/! chip**. Tap to expand, tap again to collapse.
+- **Scan for new roles now** button, last scan time, and what the last scan checked and rejected. Daily scan only if I ask for it.
 
 ## Rules
 - **Quality over quantity**: Shortlist only **Strong fit / Medium fit** live roles, however many or few. No numeric cap, no weak/no-fit padding.

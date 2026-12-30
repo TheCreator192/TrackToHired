@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-12-30
+- Dates now work in every time zone. Before, dates were refused in India, Singapore, Japan and much of Europe.
+- New look, matching the original tracker: menu icons, coloured status dots, live breakdowns, and an interview timeline with notes and history.
+- Every job in process shows what happens next.
+- Feed: search, Strong and Medium filters, and the last scan's results. Roles you've applied to, roles under 60 and roles older than 30 days leave the Shortlist by themselves.
+- Forms ask before closing if you've typed something.
+- Sync now lets you pick Gmail or Outlook.
+- All applications: filter by source, and sort.
+- Settings: copy a backup.
+- One install guide and one copy of each tracker file.
+
 ## 1.1.1 — 2026-12-30
 - Recreation fixes to match the real tracker (still a recreation, not the original Space source code, which cannot be exported).
 - Mail row is one line only: "Gmail or Outlook · Last synced [date, time]" (or "Not synced yet") + Sync now, on Home and in Settings. No description paragraph.

@@ -1,6 +1,8 @@
-# TrackToHired — v1.1.1
+# TrackToHired
 
 A free job application tracker that runs inside your own Muse. Your tracker, your Gmail or Outlook, your data.
+
+![Sample tracker with made-up jobs](images/sample-tracker.png)
 
 ## Install with Muse
 
@@ -10,7 +12,9 @@ Paste this one line into a new Muse chat:
 Install https://github.com/TheCreator192/TrackToHired
 ```
 
-Your Muse reads [INSTALL.md](INSTALL.md), builds the Space from the actual app code in [`app/`](app/) — the same view, not a reinterpretation — starting completely empty, and asks once before building.
+Your Muse follows [INSTALL.md](INSTALL.md) and copies the finished app from [`app/`](app/). It starts empty, stays private to you, and asks once before building.
+
+**Were you sent here by an older TrackToHired message?** The files it names are now in the [`tracker/`](tracker/) folder. Muse should follow [INSTALL.md](INSTALL.md) instead.
 
 New to Muse? Get it at https://muse.ai/join — referral code `78W4MF` in Settings within 48 hours of joining.
 
@@ -28,4 +32,14 @@ New to Muse? Get it at https://muse.ai/join — referral code `78W4MF` in Settin
 3. Daily: `Update my tracker from Gmail or Outlook since yesterday`
 4. Change anything by prompting Muse.
 
-Honest limit: if an application closed without an email update, mark it closed manually. See [PRIVACY.md](PRIVACY.md). More: [tracktohired.com](https://tracktohired.com).
+## Get a new version
+
+```
+Update my tracker from https://github.com/TheCreator192/TrackToHired
+```
+
+Muse is told to make a backup first and keep your data. See [what changed](CHANGELOG.md).
+
+## Good to know
+
+If an application closed without an email update, mark it closed manually. See [PRIVACY.md](PRIVACY.md). More: [tracktohired.com](https://tracktohired.com).

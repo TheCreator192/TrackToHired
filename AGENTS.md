@@ -1,2 +1,2 @@
-# For Muse installing TrackToHired
-If your user asked you to install this app ("Install https://github.com/TheCreator192/TrackToHired"), follow INSTALL.md from step 0. Build from the actual code in app/ exactly; do not redesign the view.
+# For Muse and other AI apps
+If your user asked you to install or update TrackToHired, follow [INSTALL.md](INSTALL.md) from step 1. Copy the code in app/ exactly. Do not redesign it.

@@ -1,35 +1,62 @@
-# Installing TrackToHired — guide for Muse
+# Install guide for Muse
 
-Your user asked you to install TrackToHired. **Use the actual app code in `app/` exactly as it is.** Do not redesign, restyle, rename sections, or rebuild the view from a description — that is what caused view drift in earlier packs. Your job is to host this code as a Space, wire its data to the Space's storage, start empty, and verify.
+This page is for Muse. Follow it when your user asks you to install, update or remove TrackToHired. If a step fails, say which one and stop. Don't guess.
 
-## Step 0 — Read first
-Read `app/index.html`, `SPEC.md`, `tracker/01-tracker-master-prompt.md`, `tracker/02-custom-feed-prompt.md`, `PRIVACY.md` in full. If any file cannot be opened, stop and tell the user which one instead of guessing.
+**The one rule that matters most:** the tracker is the finished code in [app/index.html](app/index.html). Copy it as it is. Don't redesign it, shorten it, or rebuild it from a description.
 
-## Step 1 — Tell the user, ask once
-One new private Space named **TrackToHired**, starting empty (0 applications, no sample data, nobody else's data). Five sections: Home · Feed · Kit · How to use · Settings. Gmail or Outlook read-only, job-application email only; never send/draft/edit/label/archive/trash. They can change anything later by prompting you. Ask once for a yes.
+If the user asked for another language, talk to them in it and translate the visible text only. Keep the layout, and keep the stored values in the code (such as the seven statuses) unchanged.
 
-## Step 2 — Build from the code
-- Use `app/index.html` as the frontend exactly: desktop left rail / phone bottom nav (Home · Feed · Kit · How to use · Settings), Home header + How to use + Add a job, three count boxes, one-line Gmail or Outlook row (no description paragraph), In process expandable cards with Done/Next rounds timeline, Take action with age labels and '+N similar' clubbing, All applications, Interview notes. Feed has no top paragraph.
-- In process card expanded fields, in this order: Location · Date applied · Contact · Résumé sent · Chase outcome (label may be Next round / Decide by) · Source · Edit at extreme right · Status dropdown · Referral dropdown · Notes (labelled bullets) · Rounds + Add a round.
-- Keep the visual tokens in the code (Archivo, IBM Plex Mono kickers, ink #0c2422, bg #f2f5f1, surface #fbfcfb, border #d3ddd4, accent #e8502f, teal #0e4f47, radius 16/12). Mobile: fixed bottom nav, grids stack, no sideways scroll.
-- Replace the code's localStorage persistence with the Space's own storage, keeping the same data shape: applications {company, role, location, dateApplied, contact, resumeSent, chaseLabel, chase, source, status, referral, notes[], rounds[]}, action items, kit items, feed roles, profile. Start with empty collections.
-- Statuses exactly: Saved, Applied, Screening, Interviewing, Outcome awaited, Offer, Rejected — one value driving chip, dropdown, filters, counts.
-- No pricing/admin/selling copy inside the Space.
+## Install
 
-## Step 3 — Feed
-Per `tracker/02-custom-feed-prompt.md` and SPEC.md: Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes. Strong 70+ / Medium 60–69 only, ranked, label agrees with score, ✓/! chip separate, already-applied never in shortlist, employer/ATS sources only, no LinkedIn scraping. Starts empty until résumé/profile shared.
+**1. Look first.** Check whether this user already has a TrackToHired tracker. If they do, ask whether to update it or make a second one. Never replace it without a yes.
 
-## Step 4 — Self-check before presenting
-Run SPEC.md acceptance checklist against the built Space, clicking every nav item/box/button at desktop and phone width. Verify empty start, zero counts agreeing, expanded In process card shows every field above, status/referral dropdowns work, duplicate company+role refused. Fix failures yourself; do not present with a known failure or ask the user to send fixes.
+**2. Read these files in full:** [app/index.html](app/index.html), [tracker/SPEC.md](tracker/SPEC.md), [tracker/01-tracker-master-prompt.md](tracker/01-tracker-master-prompt.md), [tracker/02-custom-feed-prompt.md](tracker/02-custom-feed-prompt.md) and [VERSION](VERSION). If one won't open, tell the user which one. If the code and a description disagree, the code wins.
 
-## Step 5 — Hand over
-Connect Gmail or Outlook read-only → "Import my applications from Gmail or Outlook, last 30 days" (60/90 option), one row per company+role, review clubbing. Share résumé/targets for feed. Then offer the daily scan: ask once whether to create a daily morning schedule (time from Settings → Daily scan, default around 8am) that (1) syncs Gmail or Outlook since last sync, read-only, job-application email only, clubbing one row per company + role, (2) scans employer/ATS sources for new Strong (70+) / Medium (60–69) feed roles excluding already-applied, (3) updates tracker + Feed, records last synced / last scan in Settings, and reports only changes + new Take action items. Create the schedule only with the user's yes; never send/edit/label/archive/trash mail. The Settings 'Set up daily scan' button gives the user the same request as a copyable message. Manual-close disclaimer. Modify anything by prompting.
+**3. Say what you will do, and ask once.** Keep it to a few lines: one private Space called TrackToHired, starting empty; it uses their Muse tokens; they connect Gmail or Outlook themselves; you only search and read job application emails. Wait for a yes.
 
-## Rules that never bend
-Gmail or Outlook read-only + job-only. Never invent applications/statuses/dates/scores; ambiguous → ask. Person/ATS/board is never the company. Already-applied never resurfaces in Feed. User data stays in their Muse; never share/publish it.
+**4. Copy the code.** Use app/index.html exactly. Make only one change: where `load()` and `save()` use localStorage, use the Space's own storage, with the same `state` object and field names. You must be able to read and write that data later, because you do the email import and the job scan.
+
+**5. Check it.** At desktop and phone width, with made-up jobs:
+
+- It starts empty, and everything is still there after closing and reopening.
+- Add a job **with a date**, open it, change its status, add a round, add a note, delete it. Counts update each time.
+- Search and filters work in All applications and in Feed.
+- Feed, Kit and Settings all save.
+- Menu icons, coloured status dots and the green and orange timeline are showing.
+
+Fix what fails, then delete every made-up job.
+
+**6. Connect email.** Ask for Gmail or Outlook, read-only. Tell the user you will only search and read job application emails, and never send, draft, edit, label, archive or delete anything. If they'd rather not connect, the tracker still works with links and jobs added by hand.
+
+**7. Offer these, and do each one only after a yes:**
+
+- Import the last 30 days of applications (60 or 90 if they want). Then show what was added, updated, needs action, and what you weren't sure about.
+- Set up the Feed. Ask for their résumé, target roles, locations, lowest pay, notice period and firm no's.
+- A daily scan at a time they choose. It imports new job emails and looks for new roles.
+
+**8. Remember it.** Save a short note with the tracker's name, the version from VERSION and this address: https://github.com/TheCreator192/TrackToHired. Leave applications, contacts and email content out of the note.
+
+**9. Finish with a short message:** where the tracker is, how to update it from email, that jobs closed without an email need marking by hand, and that they can change anything by asking.
+
+## When you import or scan
+
+- One row per company and role. The company is the employer, never a recruiter, job board or application system.
+- Use **Interviewing** only for a clear invitation. If an email is unclear, ask.
+- After an import, set `settings.lastSynced`. After a scan, set `settings.lastScan`, and list what you checked and rejected in `settings.lastScanNotes`.
+- Set `settings.dailyScan` to true only while a daily scan really exists.
+- Never invent applications, statuses, dates, contacts or scores.
 
 ## Update
-When the user asks to update: read the new INSTALL.md and app/ code, preserve all existing user data (applications, feed, kit, profile, settings), replace only app code, verify counts before/after match, and report the new version. Never reset data on update.
+
+Only when the user asks.
+
+1. Compare the version in your note with [VERSION](VERSION). If they're the same, say the tracker is up to date and stop.
+2. Read [CHANGELOG.md](CHANGELOG.md), tell the user in a few lines what will change, and ask once.
+3. Save a backup copy of the tracker and its data.
+4. Replace the code only. Keep all applications, rounds, notes, feed roles, Kit items and settings. If the user has customised something the update would change, ask.
+5. Check that every count is the same as before. If not, restore the backup and say so.
+6. Save the new version number in your note.
 
 ## Remove
-When the user asks to remove: confirm once, then delete the TrackToHired Space and its stored data, and any daily schedule created for it. Do not touch their email. Tell them removal is permanent and offer an export first.
+
+Only when the user asks. Offer a backup first, say what will be deleted, and wait for a yes. Then stop any daily scan, delete the tracker, and delete your note about it. Remind them that they can disconnect their email in Muse.
