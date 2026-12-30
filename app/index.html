@@ -370,10 +370,10 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
         <p><b>Feed</b> is your Opportunity Radar: Strong and Medium fit roles ranked by score, with pursuing, archive and the already-applied registry. Marking a role applied there adds it to your tracker.</p>
         <p><b>Kit</b> holds your résumé versions and standard answers, ready to paste.</p>
         <p><b>Settings</b> holds your name, email, country, experience and target roles, plus Gmail or Outlook sync. Feed search settings, the daily scan and your Feed résumé version live in <b>Feed → Profile &amp; resumes</b>.</p>
-        <p><b>Gmail or Outlook</b> keeps Home current: the first sync covers the last 30 days (you can expand it to 60 or 90 days; that takes longer), every email about one company + role is clubbed into a single row, people and ATS senders (Greenhouse, Workday, foundit) are never treated as companies, and an application closed without an email must be marked closed manually. <span id="howDailyRefresh">After that, sync again whenever you like — or set up a daily scan in Feed → Profile &amp; resumes.</span></p>
+        <p><b>Gmail or Outlook</b> keeps Home current: the first sync covers the last <b>60 days (recommended)</b> — or pick 30 days for a quicker start, or 90 days to catch older applications, every email about one company + role is clubbed into a single row, people and ATS senders (Greenhouse, Workday, foundit) are never treated as companies, and an application closed without an email must be marked closed manually. <span id="howDailyRefresh">After that, sync again whenever you like — or set up a daily scan in Feed → Profile &amp; resumes.</span></p>
       </div><div class="howcard">
         <h2 style="margin-top:0">Sync Gmail or Outlook again</h2>
-        <p><b>First sync covers the last 30 days</b> by default. You can expand it to 60 or 90 days — it takes longer, and older applications are more likely to be stale or already closed.</p>
+        <p><b>First sync: pick 30, 60 or 90 days — 60 is recommended.</b> It gives enough context to club interview rounds and name roles correctly. 30 days is quicker; 90 days catches older applications, which are more likely to be stale or already closed.</p>
         <p><b>One row per company + role.</b> Confirmations, referrals, replies, invites and rejections about the same application are clubbed into that single row — never repeated rows.</p>
         <p><b>People and ATS senders are never companies.</b> A recruiter's name becomes the contact; Greenhouse, Workday, foundit and similar senders are read through to the real employer.</p>
         <p><b>Closed without an email?</b> If an application closed but no email said so, sync can't know — mark it closed (Rejected) manually.</p>
@@ -860,23 +860,29 @@ function providerLabel(){
   const p = state.settings.emailProvider;
   return p === "outlook" ? "Outlook" : p === "gmail" ? "Gmail" : "Gmail or Outlook";
 }
-function syncPrompt(provider){
+function syncPrompt(provider, days){
   const from = provider || providerLabel(), last = state.settings.lastSynced;
-  return `Import my job applications from ${from}, ${last ? "since my last sync (" + last + ")" : "last 30 days"}. Read-only, job-application email only. Club one row per company + role, update my TrackToHired tracker and its Last synced time, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
+  const period = last ? "since my last sync (" + last + ")" : "last " + (days || 60) + " days";
+  return `Import my job applications from ${from}, ${period}. Read-only, job-application email only. Club one row per company + role; before calling any role unknown, cross-check my tracker, my Feed (including already applied/excluded), your memory/notes of my search, and earlier emails in the window. Update my TrackToHired tracker and its Last synced time, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
+}
+function refreshSyncMsg(){
+  const prov = document.querySelector('[name="provider"]'), per = document.querySelector('[name="period"]');
+  document.getElementById("syncMsg").value = syncPrompt(prov && prov.value, per && per.value.replace(/[^0-9]/g, ""));
 }
 function openSync(){
   const p = state.settings.emailProvider === "outlook" ? "Outlook" : "Gmail";
   openModal("Sync now",
     `<p>Muse reads your job emails and fills this tracker. Send Muse this message:</p>
-     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select onchange="document.getElementById(\'syncMsg\').value = syncPrompt(this.value)"'), true)}
+     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select onchange="refreshSyncMsg()"'))}
+     ${state.settings.lastSynced ? "" : field("How far back?", selectIn("period", ["30 days","60 days (recommended)","90 days"], "60 days (recommended)").replace("<select", '<select onchange="refreshSyncMsg()"'))}
      ${field("Message for Muse", `<textarea id="syncMsg" readonly rows="6">${esc(syncPrompt(p))}</textarea>`, true)}
-     <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " Applied earlier? Change 30 days to 60 or 90."}</p>`,
+     <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " 60 days is recommended — enough context to club rounds and name roles. 30 is quicker; 90 catches older applications."}</p>`,
     "Copy message", data => {
       const snap = snapshotState();
       state.settings.emailProvider = data.provider.toLowerCase();
       if(!commitState(snap)) return notSaved(true); // keep the form (and message) open
       renderAll();
-      copyText(syncPrompt(data.provider), "Message copied"); closeModal();
+      copyText(syncPrompt(data.provider, (data.period || "").replace(/[^0-9]/g, "")), "Message copied"); closeModal();
     });
 }
 

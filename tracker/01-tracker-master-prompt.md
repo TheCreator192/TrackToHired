@@ -74,7 +74,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## How to use — its own page
 - Reached from the left pane / bottom nav and from the How to use button on Home. Never a Home overlay or inline expansion.
-- Contents, in order: section map (what Home/Feed/Kit/Settings do), Gmail or Outlook sync rules, first-sync options (30 days, expandable to 60 or 90 days — say so in full, no dangling "below"), three ways to get applications in (Gmail or Outlook sync / paste a job link into Add a job / add manually with no link), how to set up the daily scan in Feed → Profile & resumes (worded for whether it is on or off), manual-close note, **Open Home** button with a real icon, not a text glyph.
+- Contents, in order: section map (what Home/Feed/Kit/Settings do), Gmail or Outlook sync rules, first-sync options (30 / 60 recommended / 90 days — say so in full, no dangling "below"), three ways to get applications in (Gmail or Outlook sync / paste a job link into Add a job / add manually with no link), how to set up the daily scan in Feed → Profile & resumes (worded for whether it is on or off), manual-close note, **Open Home** button with a real icon, not a text glyph.
 
 ## Settings
 - The mail row (Gmail or Outlook · last synced) + **Sync now**, Profile — **Name, Email, Country, Experience, What roles are you looking for?** — with a **Save** button, and **Copy a backup** stating that uploaded files and recording audio are not included in the copy.
@@ -95,7 +95,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## Gmail or Outlook import — read-only, job email only
 - Gmail or Outlook read-only: search/read only. Never send, draft, edit, label, archive or trash. Only job-application email — do not check or surface non-job email unless I explicitly ask.
-- First import: last 30 days by default; offer 60/90 expand. Then sync since last sync, via Sync now and any daily update I approve.
+- First import: offer 30 / 60 (recommended, enough context to club rounds and name roles) / 90 days prominently; 60 if no pick. Before calling any role unknown, cross-check tracker, Feed including already applied/excluded, memory/notes, and earlier emails in the window. Then sync since last sync, via Sync now and any daily update I approve.
 - **Clubbing**: one row per company+role. Multiple emails (confirmation, interview invites, reschedules, rejection) update the same row and advance stage by latest signal. Unknown-role emails club into the known role at the same company. Same company, different role = separate rows.
 - Company = hiring employer, never a person/recruiter name, never an ATS/job board (LinkedIn, Greenhouse, Workday, Naukri, Indeed...). Read the email body for employer/role.
 - Interviewing only on an explicit invite/schedule. Rejection/closed wording marks Rejected. "Application did not go through" = Take action (Apply again), not Applied.
@@ -111,6 +111,6 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 ## Build order and self-check — your job, not mine
 1. Build the tracker (Home, Kit, How to use, Settings) and the Feed shell.
 2. Ask me only for what only I can give: Gmail or Outlook connection, and for the Feed my résumé, target roles, locations, pay floor and hard no's.
-3. Import my applications from Gmail or Outlook (last 30 days) and build my personalised Feed.
+3. Import my applications from Gmail or Outlook (last 60 days recommended; 30/90 if I pick) and build my personalised Feed.
 4. **Before presenting anything**: run the acceptance checklist in SPEC.md item by item against the actual built space — click every box, button and nav item, expand rows, test filters/search/counts, test at phone width. Fix every failure yourself and re-check until every item passes. Do not present a version with a known failure, and do not ask me to find defects.
 5. Present the finished tracker with a short summary of what was imported and what is in my Feed, and tell me I can modify anything by prompting you.
