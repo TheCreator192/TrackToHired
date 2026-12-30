@@ -2,6 +2,7 @@
 
 ## 1.3.0 — 2026-12-30
 
+- Compact scale matching the real tracker (14.5px base, hub boxes ~140px tall, smaller cards/nav/buttons) — boxes no longer look oversized next to the original. Click wiring hardened: each Home/Feed/Kit section renders independently so one bad row cannot kill the page, inline handlers no longer reference closure-local state directly (`setFitFilter`, `downloadFeedResume`), and INSTALL.md now requires Space installs to register handlers before first render and click-test with jobs present.
 - Table buttons are no longer cut off on laptops, and long dropdown text fits.
 - If a save goes over the network and fails late, a "Not saved yet" bar stays until it is saved, and an open page never overwrites newer data.
 - Installing is quieter: Muse just installs, gives you the link and asks which email to connect.
