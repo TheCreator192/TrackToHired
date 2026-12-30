@@ -11,7 +11,7 @@ If the user asked for another language, talk to them in it and translate the vis
 **1. Look first, quietly.** Check whether this user already has a TrackToHired tracker.
 
 - **If they don't, say nothing about it** and go straight to step 2.
-- **If they do,** ask one short question: update it, or make a second one? Never replace it without a yes. If they already told you which, don't ask.
+- **If they do,** say only: "You already have a TrackToHired tracker. Overwrite it, make a new one, or skip and use the existing one?" Show those three as tappable replies if you can. Wait for their pick. Never overwrite without that yes; overwriting means back up first, then replace. Skip means stop here and open the existing tracker — no install, no setup questions. If they already told you which, don't ask.
 
 **2. Read these files in full:** [app/index.html](app/index.html), [tracker/SPEC.md](tracker/SPEC.md), [tracker/01-tracker-master-prompt.md](tracker/01-tracker-master-prompt.md), [tracker/02-custom-feed-prompt.md](tracker/02-custom-feed-prompt.md) and [VERSION](VERSION). If one won't open, tell the user which one. If the code and a description disagree, the code wins.
 
@@ -41,27 +41,23 @@ Fix what fails, then delete every made-up job. **Keep the results to yourself.**
 
 **6. Remember it, quietly.** Save a short note with the tracker's name, the version from VERSION and this address: https://github.com/TheCreator192/TrackToHired. Leave applications, contacts and email content out of the note.
 
-**7. Give the link and ask one question.** Send only this, with nothing before or after it:
+**7. Ask two short things, nothing else.** No feature list, no explanation. Send only:
 
-> Your tracker is ready: [link]
->
-> Which email do you use for job applications, Gmail or Outlook? I'll only read job emails. How far back should I import — 30, 60 (recommended, enough context to club rounds and name roles) or 90 days?
+> Installed. Which email do you use for job applications, Gmail or Outlook? I'll only read job emails. Import the last 30, 60 (recommended) or 90 days?
 
-If you can show tappable replies, show exactly two: **Connect Gmail** and **Connect Outlook**.
+Tappable replies if you can: **Gmail · 60 days**, **Outlook · 60 days**, **Choose days**. If they pick Choose days, ask "30, 60 or 90?" only.
 
-**8. Connect the one they pick.** Their answer is the yes for connecting that account and for this first import. Connect it read-only: never send, draft, edit, label, archive or delete anything. Then import the period they pick (60 days if they don't pick) and reply with only this, using the real numbers:
+**8. Import, then ask for the Feed profile.** Connect the account they picked, read-only (never send, draft, edit, label, archive or delete), import the period picked (60 if no pick), then send only:
 
-> Added [number] jobs from your last [30/60/90] days. [number] are in process and [number] things need you, under Take action.
+> Added [number] jobs, [number] in process, [number] need you under Take action. For your Feed, share your résumé and tell me: target roles, locations, lowest pay, notice period, and any firm no's. Or say "skip" to set it up later.
 
-Don't list companies, email counts, ignored emails or your reasoning in chat. Put every open question in **Take action** instead, one item each, such as an unfinished application or a role the email never named. If a job site's summary emails don't name the jobs, add one item for all of them, such as "19 Naukri applications aren't named in your email. Open Naukri and add the ones that matter." Never add a row for a job you can't name.
+Don't list companies, email counts, ignored emails or reasoning. Open questions go in **Take action**, one item each; never add a row for a job you can't name. If they won't connect email, say they can add jobs by hand or by pasting links, then ask the Feed question above.
 
-If they'd rather not connect, say they can add jobs by hand or by pasting links.
+**9. Set up once, then open the tracker.** From their résumé/profile, save the Feed profile, run the first scan, and set up the daily scan (email + new roles, morning) unless they say no. Then send only:
 
-Don't offer the Feed, a daily scan or a longer import here. When they ask for one:
+> All set: [link]
 
-- **Feed:** ask for their résumé, target roles, locations, lowest pay, notice period and firm no's.
-- **Daily scan:** set it up at the time they choose. It imports new job emails and looks for new roles.
-- **Longer import:** up to 90 days; 60 is the recommended first import.
+Nothing after that. No summary, no tips, no feature tour — let them explore. Answer only what they ask next. If they skipped email or Feed, still end with that one line.
 
 ## When you import or scan
 

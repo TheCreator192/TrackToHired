@@ -1,5 +1,7 @@
 # 01 — Tracker master prompt (copy-paste into Muse, attach SPEC.md)
 
+First check quietly whether I already have a TrackToHired tracker. If I do, say only: "You already have a TrackToHired tracker. Overwrite it, make a new one, or skip and use the existing one?" and wait. Skip = open the existing one and stop. Never overwrite without my yes (back up first). If I don't have one, don't mention it — install directly, no long explanations or feature lists.
+
 Build my TrackToHired exactly as specified below and in SPEC.md. This is a plain, simple, Gmail or Outlook-connected intelligent job-application tracker for a job seeker tracking their own applications. Build it complete in one build. Do not ask me to review a draft, check a checklist, or send fixes. Before presenting it, run the acceptance checklist yourself, fix every failure yourself, and repeat until every item passes. Only then present the finished tracker and tell me I can modify anything by prompting you.
 
 No pricing, no admin, no selling/why copy, no sample/private data inside the tracker. Start empty with a clear first action. Never invent my experience, metrics, titles, dates or skills.
@@ -110,7 +112,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## Build order and self-check — your job, not mine
 1. Build the tracker (Home, Kit, How to use, Settings) and the Feed shell.
-2. Ask me only for what only I can give: Gmail or Outlook connection, and for the Feed my résumé, target roles, locations, pay floor and hard no's.
-3. Import my applications from Gmail or Outlook (last 60 days recommended; 30/90 if I pick) and build my personalised Feed.
+2. Ask me only, in one short message: Gmail or Outlook, and import the last 30, 60 (recommended) or 90 days, read-only, job emails only.
+3. Import that period, then ask for my résumé, target roles, locations, pay floor, notice period and hard no's for the Feed (or "skip"). Set everything up once: import, Feed profile, first scan, daily scan unless I say no.
 4. **Before presenting anything**: run the acceptance checklist in SPEC.md item by item against the actual built space — click every box, button and nav item, expand rows, test filters/search/counts, test at phone width. Fix every failure yourself and re-check until every item passes. Do not present a version with a known failure, and do not ask me to find defects.
-5. Present the finished tracker with a short summary of what was imported and what is in my Feed, and tell me I can modify anything by prompting you.
+5. Open the finished tracker and send only "All set: [link]". No summary, tips or feature tour after that — let me explore. Answer only what I ask next.
