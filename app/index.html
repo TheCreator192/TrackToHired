@@ -15,6 +15,7 @@
   --danger:#b42318; --radius:16px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{max-width:100%;overflow-x:clip}
 .head,h1,h2,h3,nav button,.btn,.box,.tabs button,.pill,.cardhead b,.roleline b,.tl b,.action-title b,.mail-main b,.chip{font-family:Archivo,system-ui,sans-serif;font-stretch:108%}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -46,7 +47,7 @@ p{margin:8px 0}
 .small{font-size:13px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:11px 18px;font-weight:650;color:var(--ink)}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:11px 18px;font-weight:650;color:var(--ink)}
 .btn svg.i{width:17px;height:17px}
 .btn.line{color:var(--teal);border-color:var(--teal)}
 .link{border:0;background:none;padding:8px 0;color:var(--teal);font-weight:600}
@@ -161,6 +162,7 @@ th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spac
 tr:last-child td{border-bottom:0}
 tr.detailrow td{background:var(--bg)}
 td .btnrow{gap:6px;flex-wrap:wrap}
+td.actions{white-space:nowrap}td.actions .btnrow{flex-wrap:nowrap}td.actions .small-btn{padding:7px 10px}td.actions .iconbtn{padding:7px}
 .actionitem{display:flex;gap:12px;align-items:flex-start}
 .actionitem .grow{flex:1;min-width:0}
 .actionitem.done .action-title{text-decoration:line-through;color:var(--dim)}
@@ -217,6 +219,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   td::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;
     font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
   td.nolabel::before{content:none}
+  td.actions{white-space:normal}td.actions .btnrow{flex-wrap:wrap}
 }
 /* ---------- phone: fixed bottom nav, 5 tabs, no horizontal scroll ---------- */
 @media(max-width:760px){
@@ -336,7 +339,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
       <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" oninput="renderKit()">
 
       <div class="row" style="margin-top:26px">
-        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. Upload a PDF, DOC, DOCX, TXT or MD file (max 10 MB), paste the text, or both — and note which version you sent with each job. Storage only; no tailoring.</p></div>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. Upload a PDF, DOC, DOCX, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), paste the text, or both — and note which version you sent with each job. Files are stored separately from your tracker data; if storage is full you will be told and nothing will pretend to save. Storage only; no tailoring.</p></div>
         <button class="btn primary small-btn" type="button" onclick="openKitForm('resume')">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
@@ -407,6 +410,11 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
           <span class="muted small" id="settingsSaved"></span>
         </div>
       </div>
+      <div class="card">
+        <h3>Backup</h3>
+        <p class="muted">Copy a backup of your tracker data — applications, actions, notes and transcripts, feed, Kit text and settings, plus the names and sizes of your files and recordings. <b>Uploaded files and recording audio are not included</b> in the copied backup; download those separately from Kit, Feed or the interview note if you want copies.</p>
+        <div class="btnrow"><button class="btn" type="button" onclick="copyBackup()">Copy a backup</button></div>
+      </div>
     </section>
   </main>
 </div>
@@ -437,10 +445,18 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:14px;margi
 <script>
 "use strict";
 /* TrackToHired — single-file recreation. Starts EMPTY: no personal or sample data.
-   Persistence: localStorage key "tth_v11" for the standalone file.
-   NOTE FOR THE INSTALLER: when Muse hosts this as a Space, wire this same
-   state object to Space storage instead of localStorage (load on start, save
-   on every change) so the tracker survives across devices. Keep the shape. */
+   Persistence (standalone file): tracker state in localStorage key "tth_v11";
+   uploaded files and recording audio in IndexedDB (see FileStore below).
+   state NEVER holds file/audio contents — only a small reference
+   {ref,name,type,size,uploadedAt} per file. One shared ~5 MB browser store
+   cannot hold the promised 10 MB / 15 MB files; that is why they are separate.
+   NOTE FOR THE INSTALLER (Muse Space): wire load()/save() to the Space's own
+   storage AND replace FileStore.put/get/remove with the Space's own file
+   storage (a separate files table/store in the Space, chunked upload if one
+   request cannot carry 10–15 MB) so files survive across devices. Keep the
+   state shape and the ref-only rule. If the Space storage cannot really hold
+   a 10 MB résumé / 15 MB recording, lower RESUME_MAX_MB / AUDIO_MAX_MB (and
+   every label) to the real limit instead of promising more. See INSTALL.md. */
 const STORE_KEY = "tth_v11";
 const STATUSES = ["Saved","Applied","Screening","Interviewing","Outcome awaited","Offer","Rejected"];
 const REFERRALS = ["Not set","Referral","Direct application","Looking for referral"];
@@ -454,12 +470,12 @@ const PAGES = [["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"
 const emptyState = () => ({
   apps: [],        // {id,company,role,location,link,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
   actions: [],     // {id,kind,title,detail,due,done,createdAt}
-  notes: [],       // interview notes {id,appId,title,date,body,transcript,prepBrief,audio:{name,type,size,dataUrl,duration}|null}
+  notes: [],       // interview notes {id,appId,title,date,body,transcript,prepBrief,audio:{ref,name,type,size,duration}|null} — audio bytes live in FileStore, never in state
   feed: [],        // {id,company,role,location,score,section,link,why,risks,resumeVersion,postedDate,verified,archiveReason}
-  kitResumes: [],  // {id,title,content,isDefault,file:{name,type,size,dataUrl,uploadedAt}|null}
+  kitResumes: [],  // {id,title,content,isDefault,file:{ref,name,type,size,uploadedAt}|null} — file bytes live in FileStore, never in state
   kitWorkday: [],  // {id,title,content} Workday role descriptions
   kitAnswers: [],  // {id,title,group,content}
-  feedResume: null, // Feed Profile résumé version, stored separately from Kit: {name,type,size,dataUrl,uploadedAt} | null
+  feedResume: null, // Feed Profile résumé version, stored separately from Kit: {ref,name,type,size,uploadedAt} | null — bytes in FileStore
   settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"",lastSynced:"",dailyScan:false,dailyScanTime:"08:00",lastScan:"",lastScanNotes:""}
 });
 let state = load();
@@ -480,7 +496,13 @@ function logHistory(a, text){ (a.history = a.history || []).unshift({at: today()
 
 function normalizeReferral(v){ return v === "Direct" ? "Direct application" : REFERRALS.includes(v) ? v : "Not set"; }
 // One referral list and one job-link field everywhere, however the data arrived.
+let saveWarned = false;
+function warnNotSaved(){
+  if(saveWarned) return; saveWarned = true;
+  toast("Not saved — storage is full or blocked here, so that change was undone. Free up space, then try again.");
+}
 function normalizeApps(){
+  const snap = JSON.stringify(state);
   let changed = false;
   for(const a of state.apps){
     const r = normalizeReferral(a.referral);
@@ -488,7 +510,7 @@ function normalizeApps(){
     if(!a.link && a.postingUrl){ a.link = a.postingUrl; changed = true; }
     if("postingUrl" in a){ delete a.postingUrl; changed = true; }
   }
-  if(changed) save();
+  if(changed && !save()){ state = JSON.parse(snap); warnNotSaved(); return false; }
   return changed;
 }
 function load(){
@@ -512,7 +534,21 @@ function load(){
 }
 function save(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
-  catch(e){ return false; /* storage full/blocked: caller decides; app keeps working in-memory */ }
+  catch(e){ return false; /* storage full/blocked: EVERY caller must check this, undo, and say it was not saved */ }
+}
+/* Checked-save helpers. Pattern for every mutation:
+   const snap = snapshotState(); ...mutate...;
+   if(!commitState(snap)){ notSaved(true/false); return; }  // form stays open / UI re-rendered from restored state
+   Never toast "saved" before commitState returns true. */
+const snapshotState = () => JSON.stringify(state);
+function commitState(snap){
+  if(save()) return true;
+  state = JSON.parse(snap); // undo the change: what is on screen must match what is stored
+  return false;
+}
+function notSaved(inForm, extra){
+  const msg = "Not saved — storage is full or blocked here, so nothing was changed. Free up space (for example remove a large file or recording), then try again." + (extra ? " " + extra : "");
+  if(inForm) formError(msg); else toast(msg);
 }
 const uid = () => "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -536,13 +572,112 @@ const readAs = (file, how) => new Promise((resolve, reject) => {
   r.onload = () => resolve(r.result); r.onerror = () => reject(new Error("read failed"));
   how === "text" ? r.readAsText(file) : r.readAsDataURL(file);
 });
-async function fileRecord(file){
-  return {name: file.name, type: file.type || "", size: file.size, dataUrl: await readAs(file, "data"), uploadedAt: today()};
+/* ---- file/audio storage, separate from state ----
+   Standalone page: IndexedDB. Its quota is browser/device dependent — usually
+   far larger than localStorage, but never guaranteed; a put can still fail,
+   and every caller must then say so and keep/offer the file, never drop it.
+   INSTALLER: replace these three functions with the Space's file storage. */
+const RESUME_MAX_MB = 10, AUDIO_MAX_MB = 15;
+const RECORD_BITRATE = 32000; // 32 kbps speech: ~4 KB/s, so 15 MB is about an hour, not 17 minutes
+const RECORD_MAX_SECONDS = Math.floor(AUDIO_MAX_MB * MB * 8 / RECORD_BITRATE * 0.92);
+function idbOpen(){
+  return new Promise((resolve, reject) => {
+    if(!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+    const r = indexedDB.open("tth_files_v1", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files");
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
 }
-function downloadFile(file){
-  if(!file || !String(file.dataUrl || "").startsWith("data:")) return toast("No file stored to download.");
+async function idbTx(mode, run){
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("files", mode);
+    const req = run(tx.objectStore("files"));
+    tx.oncomplete = () => resolve(req ? req.result : undefined);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("storage aborted"));
+  });
+}
+const FileStore = {
+  put: (ref, blob) => idbTx("readwrite", s => s.put(blob, ref)),
+  get: ref => idbTx("readonly", s => s.get(ref)),
+  remove: ref => idbTx("readwrite", s => s.delete(ref))
+};
+const fileCache = new Map();   // ref -> object URL (bytes stay in FileStore)
+const filePending = new Set(), fileMissing = new Set();
+function fileUrl(rec){
+  if(!rec) return "";
+  if(rec.url) return rec.url;                       // unsaved draft recording/upload
+  if(String(rec.dataUrl || "").startsWith("data:")) return rec.dataUrl; // legacy, pre-separation
+  return rec.ref ? (fileCache.get(rec.ref) || "") : "";
+}
+async function resolveFile(rec){
+  const have = fileUrl(rec);
+  if(have || !rec || !rec.ref) return have;
+  try{
+    const blob = await FileStore.get(rec.ref);
+    if(blob){ const url = URL.createObjectURL(blob); fileCache.set(rec.ref, url); fileMissing.delete(rec.ref); return url; }
+    fileMissing.add(rec.ref);
+  }catch(e){ fileMissing.add(rec.ref); }
+  return "";
+}
+function allFileRecords(){
+  const recs = [];
+  for(const r of state.kitResumes) if(r.file) recs.push(r.file);
+  if(state.feedResume) recs.push(state.feedResume);
+  for(const n of state.notes) if(n.audio) recs.push(n.audio);
+  return recs;
+}
+function hydrateFiles(){
+  const todo = allFileRecords().filter(r => r.ref && !fileCache.has(r.ref) && !filePending.has(r.ref) && !fileMissing.has(r.ref));
+  if(!todo.length) return;
+  todo.forEach(r => filePending.add(r.ref));
+  Promise.all(todo.map(r => resolveFile(r))).then(urls => {
+    todo.forEach(r => filePending.delete(r.ref));
+    if(urls.some(Boolean)) renderAll(); // now previews/players have real URLs
+  });
+}
+/* Older versions kept dataUrls inside state (the ~5 MB trap). Move those bytes
+   into FileStore and keep only the ref; if anything fails, keep the legacy
+   copy exactly as it was — migration must never lose a file. */
+async function migrateLegacyFiles(){
+  const legacy = allFileRecords().filter(r => String(r.dataUrl || "").startsWith("data:"));
+  if(!legacy.length) return;
+  const snap = snapshotState(), putRefs = [];
+  try{
+    for(const rec of legacy){
+      const comma = rec.dataUrl.indexOf(",");
+      const bin = atob(rec.dataUrl.slice(comma + 1));
+      const bytes = new Uint8Array(bin.length);
+      for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], {type: rec.type || "application/octet-stream"});
+      rec.ref = rec.ref || uid();
+      await FileStore.put(rec.ref, blob); putRefs.push(rec.ref);
+      fileCache.set(rec.ref, URL.createObjectURL(blob));
+      delete rec.dataUrl;
+    }
+    if(!commitState(snap)) throw new Error("state save failed");
+    renderAll();
+  }catch(e){
+    state = JSON.parse(snap);
+    for(const ref of putRefs){ try{ await FileStore.remove(ref); }catch(_){} fileCache.delete(ref); }
+  }
+}
+async function storeBlob(blob, name, type, extra){
+  const ref = uid();
+  await FileStore.put(ref, blob); // throws if storage is full/blocked: caller keeps the file and says so
+  fileCache.set(ref, URL.createObjectURL(blob));
+  return Object.assign({ref, name, type: type || blob.type || "", size: blob.size, uploadedAt: today()}, extra || {});
+}
+async function removeStoredFile(rec){
+  if(rec && rec.ref){ try{ await FileStore.remove(rec.ref); }catch(e){} fileCache.delete(rec.ref); }
+}
+async function downloadFile(rec){
+  const url = rec ? await resolveFile(rec) : "";
+  if(!url) return toast("That file could not be found in storage, so there is nothing to download.");
   const a = document.createElement("a");
-  a.href = file.dataUrl; a.download = file.name || "download";
+  a.href = url; a.download = rec.name || "download";
   document.body.appendChild(a); a.click(); a.remove();
 }
 function fmtDate(d){
@@ -629,7 +764,10 @@ function closeModal(){
   document.getElementById("overlay").classList.remove("open");
   modalHandler = null;
 }
+function isRecording(){ return !!(mediaRecorder && mediaRecorder.state !== "inactive"); }
 function tryClose(){
+  if(isRecording())
+    return ask("You're still recording. Close now and throw away this recording?", "Close and discard", closeModal);
   if(modalHandler && (formText() !== modalStart || noteAudioChanged()))
     ask("Close without saving? What you typed or recorded will be lost.", "Close", closeModal);
   else closeModal();
@@ -682,7 +820,10 @@ function openSync(){
      ${field("Message for Muse", `<textarea id="syncMsg" readonly rows="6">${esc(syncPrompt(p))}</textarea>`, true)}
      <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " Applied earlier? Change 30 days to 60 or 90."}</p>`,
     "Copy message", data => {
-      state.settings.emailProvider = data.provider.toLowerCase(); save(); renderAll();
+      const snap = snapshotState();
+      state.settings.emailProvider = data.provider.toLowerCase();
+      if(!commitState(snap)) return notSaved(true); // keep the form (and message) open
+      renderAll();
       copyText(syncPrompt(data.provider), "Message copied"); closeModal();
     });
 }
@@ -730,25 +871,32 @@ function openAppForm(id){
       data.referral = normalizeReferral(data.referral);
       if(duplicateApp(data.company, data.role, id))
         return formError(`Already tracked: ${data.company} · ${data.role}. One row per company + role — edit that row instead.`);
-      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); delete a.postingUrl; toast("Application updated."); }
+      const snap = snapshotState(), wasEdit = !!a;
+      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); delete a.postingUrl; }
       else{ if(data.link && data.source === "Added manually") data.source = "Pasted link";
-        const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); toast("Job added to your tracker."); }
-      save(); closeModal(); renderAll();
+        const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); }
+      if(!commitState(snap)) return notSaved(true); // undo, keep form open, never say added/updated
+      closeModal(); renderAll(); toast(wasEdit ? "Application updated." : "Job added to your tracker.");
     });
 }
 function deleteApp(id){
   const a = byId(state.apps, id); if(!a) return;
   ask(`Delete ${a.company} · ${a.role}? This removes it from your tracker.`, "Delete", () => {
+  const snap = snapshotState();
   state.apps = state.apps.filter(x => x.id !== id);
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
   if(openCardId === id) openCardId = null;
   if(openRowId === id) openRowId = null;
-  save(); renderAll(); toast("Application deleted.");
+  renderAll(); toast("Application deleted.");
   });
 }
 function setAppField(id, key, value){
   const a = byId(state.apps, id); if(!a) return;
+  const snap = snapshotState();
   if(key === "status" && a.status !== value) logHistory(a, `${a.status} → ${value}`);
-  a[key] = key === "referral" ? normalizeReferral(value) : value; save(); renderAll();
+  a[key] = key === "referral" ? normalizeReferral(value) : value;
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; } // dropdown reverts to the stored value
+  renderAll();
   if(key === "status") toast(`${a.company} is now ${value}.`);
 }
 function toggleCard(id){ openCardId = openCardId === id ? null : id; renderInProcess(); }
@@ -813,13 +961,15 @@ function openRound(appId, roundId){
       ${field("Stage", `<select name="state"><option value="next">Next</option><option value="done"${r && roundState(r) === "done" ? " selected" : ""}>Done</option></select>`)}
       ${field("Title / note", textIn("note", v.note, "e.g. Hiring manager, asked about team size"), true)}
     </div><p class="muted small">A round with a past date always shows as done.</p>
-    ${r ? `<button class="link" type="button" style="color:var(--danger)" onclick="closeModal();deleteRound('${a.id}','${r.id}')">Delete this round</button>` : ""}`,
+    ${r ? `<button class="link" type="button" style="color:var(--danger)" onclick="deleteRound('${a.id}','${r.id}')">Delete this round</button>` : ""}`,
     r ? "Save changes" : "Add round",
     data => {
       if(!data.text) return formError("Name the round or interviewer.");
       if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
+      const snap = snapshotState();
       if(r) Object.assign(r, data); else (a.rounds = a.rounds || []).push(Object.assign({id: uid()}, data));
-      save(); closeModal(); renderAll(); toast("Round saved.");
+      if(!commitState(snap)) return notSaved(true);
+      closeModal(); renderAll(); toast("Round saved.");
     });
 }
 function appDetail(a){
@@ -848,8 +998,10 @@ function appDetail(a){
 
 function deleteRound(appId, roundId){
   const a = byId(state.apps, appId); if(!a) return;
+  const snap = snapshotState();
   a.rounds = (a.rounds || []).filter(r => r.id !== roundId);
-  save(); renderAll();
+  if(!commitState(snap)) return notSaved(true); // round form stays open
+  closeModal(); renderAll(); toast("Round deleted.");
 }
 
 /* ---------------- take action ---------------- */
@@ -867,37 +1019,45 @@ function openActionForm(id){
     data => {
       if(!data.title) return formError("Say what needs doing.");
       if(!validDate(data.due)) return formError("That due date isn't a real date — please fix it.");
+      const snap = snapshotState();
       if(x) Object.assign(x, data);
       else state.actions.unshift(Object.assign({id: uid(), done: false, createdAt: new Date().toISOString()}, data));
-      save(); closeModal(); renderAll(); toast("Action saved.");
+      if(!commitState(snap)) return notSaved(true);
+      closeModal(); renderAll(); toast("Action saved.");
     });
 }
 function toggleAction(id, done){
   const x = byId(state.actions, id); if(!x) return;
-  x.done = done; save(); renderAll();
+  const snap = snapshotState();
+  x.done = done;
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll();
   toast(done ? "Done — nice." : "Back on your list.");
 }
 function deleteAction(id){
   const x = byId(state.actions, id); if(!x) return;
   ask(`Delete this action? “${x.title}”`, "Delete", () => {
+  const snap = snapshotState();
   state.actions = state.actions.filter(a => a.id !== id);
-  save(); renderAll();
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll(); toast("Action deleted.");
   });
 }
 
 /* ---------------- interview notes ---------------- */
 let noteAudioDraft = null, noteAudioInitial = "", noteSession = 0;
-let mediaRecorder = null, mediaStream = null, recordedChunks = [], recordStartedAt = 0, recordTimer = null, recognition = null;
-const noteAudioKey = a => a ? `${a.name}|${a.size}` : "";
+let mediaRecorder = null, mediaStream = null, recordedChunks = [], recordedBytes = 0, recordStartedAt = 0, recordTimer = null, recognition = null, recordAutoStop = "";
+const noteAudioKey = a => a ? `${a.ref || a.draftId || ""}|${a.name}|${a.size}` : "";
 function noteAudioChanged(){ return noteAudioKey(noteAudioDraft) !== noteAudioInitial; }
 function noteBodyHtml(n){
   const part = (label, text, fieldName) => text ? `<div class="k" style="margin-top:14px">${label}</div>
     <p style="white-space:pre-wrap">${esc(text)}</p>
     <button class="btn small-btn" type="button" onclick="copyNoteField('${n.id}','${fieldName}','${label}')">Copy ${label.toLowerCase()}</button>` : "";
   return `${n.body ? `<p style="white-space:pre-wrap">${esc(n.body)}</p>` : ""}
-    ${n.audio && String(n.audio.dataUrl || "").startsWith("data:")
+    ${n.audio
       ? `<p class="fileline"><b>${esc(n.audio.name)}</b> · ${esc(fmtSize(n.audio.size))}${n.audio.duration ? " · " + esc(fmtClock(n.audio.duration)) : ""}</p>
-         <audio controls src="${esc(n.audio.dataUrl)}"></audio>
+         ${fileUrl(n.audio) ? `<audio controls src="${esc(fileUrl(n.audio))}"></audio>`
+           : `<p class="muted small">${n.audio.ref && fileMissing.has(n.audio.ref) ? "This recording could not be found in storage." : "Loading recording…"}</p>`}
          <p><button class="btn small-btn" type="button" onclick="downloadNoteAudio('${n.id}')">Download audio</button></p>` : ""}
     ${part("Transcript", n.transcript, "transcript")}
     ${part("Prep brief", n.prepBrief, "prepBrief")}
@@ -916,29 +1076,39 @@ function toggleNoteRecorder(){
   for(const id of ["noteRecordBtn","noteAudioFile","noteLiveTranscribe"]){
     const el = document.getElementById(id); if(el) el.disabled = !on || (id === "noteLiveTranscribe" && !window.SpeechRecognition && !window.webkitSpeechRecognition);
   }
-  noteStatus(on ? "Ready. Record, or upload audio (max 15 MB)." : "Tick the consent box to record or upload audio.");
+  if(!on && isRecording()){
+    stopRecording(); // consent withdrawn mid-recording: stop now, keep what was recorded
+    noteStatus("Consent unticked, so recording stopped. What was recorded is kept below — preview, download or remove it. Tick consent again to record more.");
+    return;
+  }
+  noteStatus(on ? `Ready. Record (about ${Math.floor(RECORD_MAX_SECONDS / 60)} minutes max at low speech quality), or upload audio (max ${AUDIO_MAX_MB} MB).`
+                : "Tick the consent box to record or upload audio.");
 }
 function setNoteAudioDraft(audio, msg){
   noteAudioDraft = audio;
   const prev = document.getElementById("noteAudioPreview"), line = document.getElementById("noteAudioLine");
-  if(prev){ if(audio){ prev.src = audio.dataUrl; prev.hidden = false; } else { prev.removeAttribute("src"); prev.hidden = true; } }
+  const url = audio ? fileUrl(audio) : "";
+  if(prev){ if(url){ prev.src = url; prev.hidden = false; } else { prev.removeAttribute("src"); prev.hidden = true; } }
+  if(audio && !url) resolveFile(audio).then(u => { if(u && noteAudioDraft === audio) setNoteAudioDraft(audio); });
   if(line) line.textContent = audio ? `${audio.name} · ${fmtSize(audio.size)}${audio.duration ? " · " + fmtClock(audio.duration) : ""}` : "No recording yet.";
   const rm = document.getElementById("noteRemoveAudio"); if(rm) rm.hidden = !audio;
+  const dl = document.getElementById("noteDownloadAudio"); if(dl) dl.hidden = !audio;
   if(msg) noteStatus(msg);
 }
+function downloadDraftAudio(){ if(noteAudioDraft) downloadFile(noteAudioDraft); }
 function removeNoteAudio(){ setNoteAudioDraft(null, "Recording removed. Save to keep that change."); }
 async function handleNoteAudioUpload(input){
   const file = input.files && input.files[0];
   if(!file) return;
   if(!document.getElementById("noteConsent").checked){ formError("Confirm everyone consented before uploading a recording."); input.value = ""; return; }
-  const err = checkFile(file, ["mp3","wav","m4a","ogg","webm","aac","flac"], 15, "Audio file");
+  const err = checkFile(file, ["mp3","wav","m4a","ogg","webm","aac","flac"], AUDIO_MAX_MB, "Audio file");
   if(err || (file.type && !file.type.startsWith("audio/"))){
     formError(err || "That is not an audio file."); input.value = ""; return;
   }
-  try{
-    const rec = await fileRecord(file);
-    setNoteAudioDraft(rec, "Audio uploaded. It is not transcribed automatically — type or paste a transcript below if you have one.");
-  }catch(e){ formError("That audio file could not be read."); }
+  // Held as a draft until the note is saved; only then do its bytes go to FileStore.
+  setNoteAudioDraft({draftId: uid(), blob: file, url: URL.createObjectURL(file),
+    name: file.name, type: file.type || "", size: file.size},
+    "Audio ready. It is not transcribed automatically — type or paste a transcript below if you have one. Save the note to keep it.");
   input.value = "";
 }
 function startLiveTranscription(){
@@ -963,32 +1133,45 @@ async function startRecording(){
   try{ mediaStream = await navigator.mediaDevices.getUserMedia({audio: true}); }
   catch(e){ return formError("Microphone access was not allowed, so nothing was recorded."); }
   if(session !== noteSession){ mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; return; }
-  const mime = ["audio/webm","audio/mp4","audio/ogg"].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
-  recordedChunks = []; recordStartedAt = Date.now();
-  mediaRecorder = new MediaRecorder(mediaStream, mime ? {mimeType: mime} : undefined);
-  mediaRecorder.ondataavailable = ev => { if(ev.data && ev.data.size) recordedChunks.push(ev.data); };
-  mediaRecorder.onstop = async () => {
-    const secs = Math.max(1, Math.round((Date.now() - recordStartedAt) / 1000));
-    const type = mediaRecorder.mimeType || mime || "audio/webm";
-    const blob = new Blob(recordedChunks, {type});
-    stopNoteTracks();
-    if(session !== noteSession) return;
-    if(blob.size > 15 * MB) return formError(`That recording is ${fmtSize(blob.size)} — over the 15 MB limit, so it was not kept.`);
-    const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
-    const file = new File([blob], `interview-note-${today()}.${ext}`, {type});
-    try{
-      const rec = await fileRecord(file); rec.duration = secs;
-      if(session === noteSession) setNoteAudioDraft(rec, "Recording ready — preview it below, then save.");
-    }catch(e){ formError("That recording could not be read."); }
+  const mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+  recordedChunks = []; recordedBytes = 0; recordAutoStop = ""; recordStartedAt = Date.now();
+  const options = {audioBitsPerSecond: RECORD_BITRATE}; // low speech bitrate: an hour fits the limit
+  if(mime) options.mimeType = mime;
+  try{ mediaRecorder = new MediaRecorder(mediaStream, options); }
+  catch(e){ mediaRecorder = new MediaRecorder(mediaStream); } // browser refused options: byte/time guards below still apply
+  mediaRecorder.ondataavailable = ev => {
+    if(ev.data && ev.data.size){ recordedChunks.push(ev.data); recordedBytes += ev.data.size; }
+    if(isRecording() && recordedBytes >= AUDIO_MAX_MB * MB * 0.98){
+      recordAutoStop = "size"; stopRecording();
+    }
   };
-  mediaRecorder.start();
+  mediaRecorder.onstop = () => {
+    const secs = Math.max(1, Math.round((Date.now() - recordStartedAt) / 1000));
+    const type = (mediaRecorder && mediaRecorder.mimeType) || mime || "audio/webm";
+    const blob = new Blob(recordedChunks, {type});
+    const auto = recordAutoStop; recordAutoStop = "";
+    stopNoteTracks();
+    if(session !== noteSession) return; // form was closed after an explicit discard confirm
+    const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+    // Kept whatever its size: preview/download/save from here, never silently dropped.
+    setNoteAudioDraft({draftId: uid(), blob, url: URL.createObjectURL(blob),
+      name: `interview-note-${today()}.${ext}`, type, size: blob.size, duration: secs},
+      auto ? `Stopped at the ${AUDIO_MAX_MB} MB / ${Math.floor(RECORD_MAX_SECONDS / 60)}-minute limit — the recording is kept below. Preview, download or save it.`
+           : "Recording ready — preview it below, then save. Download it now if you want a copy outside the tracker.");
+  };
+  mediaRecorder.start(1000); // 1s chunks so the size guard can stop in time
   if(document.getElementById("noteLiveTranscribe").checked) startLiveTranscription();
   document.getElementById("noteRecordBtn").hidden = true;
   document.getElementById("noteStopBtn").hidden = false;
-  const tick = () => { const el = document.getElementById("noteTimer");
-    if(el) el.textContent = fmtClock((Date.now() - recordStartedAt) / 1000); };
+  const tick = () => {
+    const elapsed = (Date.now() - recordStartedAt) / 1000;
+    const left = Math.max(0, RECORD_MAX_SECONDS - elapsed);
+    const el = document.getElementById("noteTimer");
+    if(el) el.textContent = `${fmtClock(elapsed)} · ${fmtClock(left)} left`;
+    if(isRecording() && left <= 0){ recordAutoStop = "time"; stopRecording(); }
+  };
   tick(); recordTimer = setInterval(tick, 500);
-  noteStatus("Recording…");
+  noteStatus(`Recording at low speech quality — about ${Math.floor(RECORD_MAX_SECONDS / 60)} minutes fits. It stops by itself at the limit and keeps the audio.`);
 }
 function stopNoteTracks(){
   clearInterval(recordTimer); recordTimer = null;
@@ -998,9 +1181,9 @@ function stopNoteTracks(){
   if(rec) rec.hidden = false; if(stop) stop.hidden = true;
 }
 function stopRecording(){
+  noteStatus("Finishing recording…"); // before stop(): onstop may run at once and set the final status
   if(mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
   else stopNoteTracks();
-  noteStatus("Finishing recording…");
 }
 function stopNoteRecorder(discard){
   if(discard) noteSession++;
@@ -1040,35 +1223,58 @@ function openNoteForm(id, app){
         <button class="btn small-btn" type="button" id="noteRecordBtn" disabled onclick="startRecording()">● Record</button>
         <button class="btn small-btn primary" type="button" id="noteStopBtn" hidden onclick="stopRecording()">■ Stop</button>
         <span class="timer" id="noteTimer">00:00</span>
+        <button class="btn small-btn" type="button" id="noteDownloadAudio" ${v.audio ? "" : "hidden"} onclick="downloadDraftAudio()">Download recording</button>
         <button class="btn small-btn danger" type="button" id="noteRemoveAudio" ${v.audio ? "" : "hidden"} onclick="removeNoteAudio()">Remove recording</button>
       </div>
       <p class="muted small" id="noteRecStatus">Tick the consent box to record or upload audio.</p>
-      <label class="field"><span class="k">Or upload audio (max 15 MB · not transcribed automatically)</span>
+      <p class="muted small">Recordings are stored separately from your tracker data, in your own Muse account when installed as a Space. If saving ever fails, this form stays open and you can download the recording instead of losing it.</p>
+      <label class="field"><span class="k">Or upload audio (max ${AUDIO_MAX_MB} MB · not transcribed automatically)</span>
         <input type="file" id="noteAudioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" disabled onchange="handleNoteAudioUpload(this)"></label>
       <p class="fileline" id="noteAudioLine">${v.audio ? `${esc(v.audio.name)} · ${esc(fmtSize(v.audio.size))}` : "No recording yet."}</p>
-      <audio id="noteAudioPreview" controls ${v.audio ? `src="${esc(v.audio.dataUrl)}"` : "hidden"}></audio>
+      <audio id="noteAudioPreview" controls ${v.audio && fileUrl(v.audio) ? `src="${esc(fileUrl(v.audio))}"` : "hidden"}></audio>
     </div>`,
     n ? "Save changes" : "Add note",
-    data => {
-      if(mediaRecorder && mediaRecorder.state !== "inactive") return formError("Stop the recording first, then save.");
+    async data => {
+      if(isRecording()) return formError("Stop the recording first, then save.");
       if(!data.title) return formError("Add the company / role for this note.");
       if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
-      const before = JSON.stringify(state.notes);
-      if(n) Object.assign(n, data, {audio: noteAudioDraft});
-      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data, {audio: noteAudioDraft}));
-      if(!save()){
-        state.notes = JSON.parse(before);
-        return formError("Storage is full here, so that note was not saved. Try a shorter recording.");
+      const oldAudio = n ? n.audio : null;
+      let audioRec = null, newRec = null;
+      if(noteAudioDraft && noteAudioDraft.blob){
+        try{
+          newRec = await storeBlob(noteAudioDraft.blob, noteAudioDraft.name, noteAudioDraft.type,
+            noteAudioDraft.duration ? {duration: noteAudioDraft.duration} : {});
+          audioRec = newRec;
+        }catch(e){
+          return formError("Not saved — the recording could not be stored (storage full or blocked). It is still here: use Download recording below so you don't lose it, free up space, then save again.");
+        }
+      }else if(noteAudioDraft){
+        audioRec = {ref: noteAudioDraft.ref, name: noteAudioDraft.name, type: noteAudioDraft.type || "",
+          size: noteAudioDraft.size, uploadedAt: noteAudioDraft.uploadedAt || today()};
+        if(noteAudioDraft.duration) audioRec.duration = noteAudioDraft.duration;
+        if(noteAudioDraft.dataUrl) audioRec.dataUrl = noteAudioDraft.dataUrl; // legacy not yet migrated: keep as-is
       }
-      noteAudioInitial = noteAudioKey(noteAudioDraft);
+      const snap = snapshotState();
+      const live = n ? byId(state.notes, n.id) : null;
+      if(live) Object.assign(live, data, {audio: audioRec});
+      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data, {audio: audioRec}));
+      if(!commitState(snap)){
+        if(newRec) await removeStoredFile(newRec); // state does not point at it; draft blob is still in the form
+        return notSaved(true, noteAudioDraft ? "Your recording is still here — use Download recording below so you don't lose it." : "");
+      }
+      if(oldAudio && (!audioRec || oldAudio.ref !== audioRec.ref)) await removeStoredFile(oldAudio);
+      noteAudioInitial = noteAudioKey(audioRec);
       closeModal(); if(!app) setSection("notes", true); renderAll(); toast("Interview note saved.");
     });
 }
 function deleteNote(id){
   const n = byId(state.notes, id); if(!n) return;
-  ask(`Delete the interview note for ${n.title}? Its recording, transcript and prep brief go too.`, "Delete", () => {
+  ask(`Delete the interview note for ${n.title}? Its recording, transcript and prep brief go too.`, "Delete", async () => {
+  const snap = snapshotState(), audio = n.audio;
   state.notes = state.notes.filter(x => x.id !== id);
-  save(); renderAll(); toast("Note deleted.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  await removeStoredFile(audio); // bytes go only after the state change is safely stored
+  renderAll(); toast("Note deleted.");
   });
 }
 
@@ -1077,6 +1283,7 @@ const daysOld = d => d && validDate(d) ? Math.floor((new Date(today() + "T00:00:
 const hasScore = f => f.score !== "" && f.score != null && !isNaN(Number(f.score));
 // Runs before every render, so the rules hold however a role or application was added.
 function tidyFeed(){
+  const snap = snapshotState();
   let changed = false;
   const move = (f, section, reason) => { if(f.section !== section){ f.section = section; if(reason && !f.archiveReason) f.archiveReason = reason; changed = true; } };
   for(const f of state.feed){
@@ -1086,7 +1293,7 @@ function tidyFeed(){
     else if(f.section === "Shortlist" && hasScore(f) && Number(f.score) < 60) move(f, "Archive", "Scored under 60");
     else if(f.section === "Shortlist" && daysOld(f.postedDate) > 30) move(f, "Archive", "Posted more than 30 days ago");
   }
-  if(changed) save();
+  if(changed && !save()){ state = JSON.parse(snap); warnNotSaved(); }
 }
 function openScan(){
   const s = state.settings;
@@ -1138,34 +1345,48 @@ function openFeedForm(id){
       if(!validDate(data.postedDate)) return formError("That posted date isn't a real date — please fix it.");
       if(data.link && !safeUrl(data.link)) return formError("Apply link must start with http:// or https://");
       data.score = data.score === "" ? "" : Number(data.score);
+      const snap = snapshotState();
       if(f) Object.assign(f, data);
       else state.feed.unshift(Object.assign({id: uid()}, data));
-      save(); closeModal(); renderAll();
-      const saved = f || state.feed[0]; setFeedTab(saved.section);
+      if(!commitState(snap)) return notSaved(true);
+      closeModal(); renderAll();
+      const saved = byId(state.feed, f ? f.id : state.feed[0].id) || state.feed[0]; setFeedTab(saved.section);
       toast(saved.section === data.section ? "Feed role saved." : `Saved in ${saved.section}.`);
     });
 }
 function deleteFeed(id){
   const f = byId(state.feed, id); if(!f) return;
   ask(`Delete ${f.company} · ${f.role} from the feed?`, "Delete", () => {
+  const snap = snapshotState();
   state.feed = state.feed.filter(x => x.id !== id);
-  save(); renderAll(); toast("Feed role deleted.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll(); toast("Feed role deleted.");
   });
 }
 function moveFeed(id, section){
   const f = byId(state.feed, id); if(!f) return;
   if(section === "Pursuing" && !duplicateApp(f.company, f.role, null)) return feedToTracker(id, "Saved");
-  f.section = section; save(); renderAll();
-  toast(f.section === section ? `${f.company} moved to ${section}.` : `${f.company} belongs in ${f.section}, so it stays there.`);
+  const snap = snapshotState();
+  f.section = section;
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll();
+  const now = byId(state.feed, id);
+  toast(now && now.section === section ? `${f.company} moved to ${section}.` : `${f.company} belongs in ${now ? now.section : section}, so it stays there.`);
 }
 function feedToTracker(id, status){
   const f = byId(state.feed, id); if(!f) return;
   const app = state.apps.find(a => norm(a.company) === norm(f.company) && norm(a.role) === norm(f.role));
   if(app){
+    const snap = snapshotState();
     if(!app.link && safeUrl(f.link)) app.link = safeUrl(f.link); // fill a missing job link only; touch nothing else
-    if(status === "Applied" && app.status === "Saved"){ app.dateApplied = app.dateApplied || today(); return setAppField(app.id, "status", "Applied"); }
-    save(); renderAll();
-    return toast(`${f.company} is already in your tracker.`);
+    const appliedNow = status === "Applied" && app.status === "Saved";
+    if(appliedNow){
+      app.dateApplied = app.dateApplied || today();
+      logHistory(app, `Saved → Applied`); app.status = "Applied";
+    }
+    if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+    renderAll();
+    return toast(appliedNow ? `${f.company} is now Applied.` : `${f.company} is already in your tracker.`);
   }
   const n = {
     id: uid(), company: f.company, role: f.role, location: f.location || "",
@@ -1174,9 +1395,11 @@ function feedToTracker(id, status){
     status, referral: "Direct application", notes: "", rounds: [] // link copied; why/risks stay in Feed
   };
   logHistory(n, `Added from Feed as ${status}`);
+  const snap = snapshotState();
   state.apps.unshift(n);
   f.section = status === "Applied" ? "Already applied/excluded" : "Pursuing";
-  save(); renderAll();
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll();
   toast(`${f.company} added to your tracker as ${status}.`);
 }
 
@@ -1194,7 +1417,7 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       ${kind === "answer" ? field("Group", selectIn("group", ANSWER_GROUPS, v.group || "About me"), true) : ""}
       ${field(kind === "resume" ? "Résumé text" : kind === "workday" ? "Text to paste into Workday" : "Answer",
         areaIn("content", v.content, "Paste the text here so you can copy it in one tap."), true)}
-      ${kind === "resume" ? `${field("Upload file (PDF, DOC, DOCX, TXT or MD · max 10 MB)",
+      ${kind === "resume" ? `${field(`Upload file (PDF, DOC, DOCX, TXT or MD · max ${RESUME_MAX_MB} MB)`,
           `<input type="file" name="resumeFile" accept=".pdf,.doc,.docx,.txt,.md">
            <span class="muted small">${v.file ? `Current file: ${esc(v.file.name)} · ${esc(fmtSize(v.file.size))}. Choosing a new file replaces it.` : "Or paste the text above, or do both."} A TXT/MD upload also fills the résumé text.</span>`, true)}
         ${v.file ? `<label class="checkline full"><input type="checkbox" name="removeFile"> Remove the uploaded file (keep the text)</label>` : ""}
@@ -1207,36 +1430,41 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       const upload = kind === "resume" ? data.resumeFile : null;
       const removeFile = data.removeFile === "on";
       delete data.isDefault; delete data.resumeFile; delete data.removeFile;
-      let file = item && item.file ? item.file : null;
+      const oldFile = item && item.file ? item.file : null;
+      let file = oldFile, newRec = null;
       if(upload && upload.size){
-        const err = checkFile(upload, ["pdf","doc","docx","txt","md"], 10, "Résumé file");
+        const err = checkFile(upload, ["pdf","doc","docx","txt","md"], RESUME_MAX_MB, "Résumé file");
         if(err) return formError(err);
         try{
-          file = await fileRecord(upload);
           if(["txt","md"].includes(fileExt(upload.name))) data.content = await readAs(upload, "text");
-        }catch(e){ return formError("That file could not be read."); }
+          newRec = await storeBlob(upload, upload.name, upload.type);
+          file = newRec;
+        }catch(e){
+          return formError("Not saved — that file could not be stored (storage full or blocked). This form stays open; free up space or choose a smaller file, then save again.");
+        }
       }else if(removeFile) file = null;
-      const before = JSON.stringify(list);
-      if(item) Object.assign(item, data, kind === "resume" ? {isDefault, file} : {});
-      else list.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault, file} : {}));
+      const snap = snapshotState();
+      const liveList = kitList(kind), liveItem = item ? byId(liveList, item.id) : null;
+      if(liveItem) Object.assign(liveItem, data, kind === "resume" ? {isDefault, file} : {});
+      else liveList.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault, file} : {}));
       if(kind === "resume"){
-        const savedId = item ? item.id : list[0].id;
+        const savedId = liveItem ? liveItem.id : liveList[0].id;
         if(isDefault) state.kitResumes.forEach(r => { r.isDefault = r.id === savedId; });
         else if(!state.kitResumes.some(r => r.isDefault) && state.kitResumes.length)
           state.kitResumes[0].isDefault = true;
       }
-      if(!save()){
-        const restored = JSON.parse(before);
-        if(kind === "resume") state.kitResumes = restored;
-        else if(kind === "workday") state.kitWorkday = restored; else state.kitAnswers = restored;
-        return formError("Storage is full here, so that was not saved. Try a smaller file.");
+      if(!commitState(snap)){
+        if(newRec) await removeStoredFile(newRec);
+        return notSaved(true);
       }
+      if(oldFile && (!file || oldFile.ref !== file.ref)) await removeStoredFile(oldFile);
       closeModal(); renderAll(); toast("Kit updated.");
     });
 }
 function deleteKit(kind, id){
   const item = byId(kitList(kind), id); if(!item) return;
-  ask(`Delete “${item.title}” from your Kit?`, "Delete", () => {
+  ask(`Delete “${item.title}” from your Kit?`, "Delete", async () => {
+  const snap = snapshotState(), file = item.file;
   if(kind === "resume"){
     state.kitResumes = state.kitResumes.filter(x => x.id !== id);
     if(item.isDefault && state.kitResumes.length) state.kitResumes[0].isDefault = true;
@@ -1245,12 +1473,16 @@ function deleteKit(kind, id){
   }else{
     state.kitAnswers = state.kitAnswers.filter(x => x.id !== id);
   }
-  save(); renderAll(); toast("Deleted from Kit.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  await removeStoredFile(file);
+  renderAll(); toast("Deleted from Kit.");
   });
 }
 function setDefaultResume(id){
+  const snap = snapshotState();
   state.kitResumes.forEach(r => { r.isDefault = r.id === id; });
-  save(); renderAll(); toast("Default résumé set.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll(); toast("Default résumé set.");
 }
 function kitCard(kind, item){
   const content = item.content || "";
@@ -1271,11 +1503,12 @@ function kitCard(kind, item){
   </article>`;
 }
 function downloadKitFile(kind, id){ const i = byId(kitList(kind), id); if(i) downloadFile(i.file); }
-function previewKit(kind, id){
+async function previewKit(kind, id){
   const i = byId(kitList(kind), id); if(!i) return;
+  const url = i.file ? await resolveFile(i.file) : "";
   let body;
-  if(i.file && fileExt(i.file.name) === "pdf")
-    body = `<iframe class="preview" title="Résumé preview" src="${esc(i.file.dataUrl)}"></iframe>`;
+  if(i.file && fileExt(i.file.name) === "pdf" && url)
+    body = `<iframe class="preview" title="Résumé preview" src="${esc(url)}"></iframe>`;
   else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
   else if(i.file) body = `<p class="muted">${esc(fileExt(i.file.name).toUpperCase())} files can't be previewed here. Download it to open it.</p>
     <p><button class="btn" type="button" onclick="downloadKitFile('${kind}','${i.id}')">Download ${esc(i.file.name)}</button></p>`;
@@ -1324,20 +1557,39 @@ function fillSettings(){
   renderMailStatus();
 }
 function saveSettings(){
+  const snap = snapshotState();
   for(const k of PROFILE_FIELDS) state.settings[k] = document.getElementById("set-" + k).value.trim();
-  save(); renderAll();
+  if(!commitState(snap)){
+    document.getElementById("settingsSaved").textContent = "Not saved — storage is full or blocked. Your typing is still here; free up space, then Save again.";
+    notSaved(false); return; // inputs keep the typed values; stored profile is unchanged
+  }
+  renderAll();
   document.getElementById("settingsSaved").textContent = "Saved ✓";
   toast("Profile saved.");
 }
+function copyBackup(){
+  // state holds only file references, so this backup cannot include file/audio
+  // contents — say so in the backup itself as well as on screen.
+  const backup = {
+    tracktohiredBackup: 1,
+    exportedAt: new Date().toISOString(),
+    includesUploadedFilesAndAudio: false,
+    note: "Tracker data only (applications, actions, notes/transcripts, feed, Kit text, settings, and file/recording names and sizes). Uploaded files and recording audio are NOT included; download those separately.",
+    state: JSON.parse(JSON.stringify(state))
+  };
+  copyText(JSON.stringify(backup, null, 2), "Backup copied (files and audio not included)");
+}
 // Feed search settings live in Feed -> Profile & resumes, not Settings.
 function saveFeedSettings(){
+  const snap = snapshotState();
   const s = state.settings, val = id => document.getElementById(id).value.trim();
   s.locations = val("feed-locations"); s.payFloor = val("feed-payFloor");
   s.notice = val("feed-notice"); s.hardNos = val("feed-hardNos");
   s.dailyScan = document.getElementById("feed-dailyScan").checked;
   s.dailyScanTime = val("feed-dailyScanTime") || "08:00";
   s.lastScan = val("feed-lastScan");
-  save(); renderAll(); toast("Feed settings saved.");
+  if(!commitState(snap)){ notSaved(false); return; } // keep typed values on screen to retry
+  renderAll(); toast("Feed settings saved.");
 }
 function openFeedProfile(){ showPage("feed"); setFeedTab("Profile & resumes"); }
 function renderDailyText(){
@@ -1515,7 +1767,7 @@ function renderAllApps(){
         <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select class="compact" onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
         <td data-label="Source">${esc(a.source || "—")}</td>
         <td data-label="Referral"><select class="compact" onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}">${REFERRALS.map(x=>`<option${x===normalizeReferral(a.referral)?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
-        <td class="nolabel"><div class="btnrow">
+        <td class="nolabel actions"><div class="btnrow">
           ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Job link ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${icon("note")} Notes · ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
         </div></td>
       </tr>
@@ -1577,24 +1829,36 @@ function feedCard(f){
 async function uploadFeedResume(input){
   const file = input.files && input.files[0];
   if(!file) return;
-  const err = checkFile(file, ["pdf","docx"], 10, "Feed résumé");
+  const err = checkFile(file, ["pdf","docx"], RESUME_MAX_MB, "Feed résumé");
   if(err){ toast(err); input.value = ""; return; }
-  const before = state.feedResume;
-  try{ state.feedResume = await fileRecord(file); }
-  catch(e){ toast("That file could not be read."); input.value = ""; return; }
-  if(!save()){ state.feedResume = before; toast("Storage is full here, so that résumé was not saved. Try a smaller file."); input.value = ""; return; }
+  const old = state.feedResume;
+  let rec;
+  try{ rec = await storeBlob(file, file.name, file.type); }
+  catch(e){ toast("Not saved — that résumé could not be stored (storage full or blocked). Your previous version is unchanged."); input.value = ""; return; }
+  const snap = snapshotState();
+  state.feedResume = rec;
+  if(!commitState(snap)){
+    await removeStoredFile(rec);
+    notSaved(false); renderAll(); input.value = ""; return;
+  }
+  if(old) await removeStoredFile(old);
   renderAll(); toast("Feed résumé version saved.");
 }
 function deleteFeedResume(){
   if(!state.feedResume) return;
-  ask(`Delete the Feed résumé version “${state.feedResume.name}”? Your Kit résumés stay.`, "Delete", () => {
-    state.feedResume = null; save(); renderAll(); toast("Feed résumé version deleted.");
+  ask(`Delete the Feed résumé version “${state.feedResume.name}”? Your Kit résumés stay.`, "Delete", async () => {
+    const snap = snapshotState(), old = state.feedResume;
+    state.feedResume = null;
+    if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+    await removeStoredFile(old);
+    renderAll(); toast("Feed résumé version deleted.");
   });
 }
-function previewFeedResume(){
+async function previewFeedResume(){
   const fr = state.feedResume; if(!fr) return;
-  openModal(fr.name, fileExt(fr.name) === "pdf"
-    ? `<iframe class="preview" title="Feed résumé preview" src="${esc(fr.dataUrl)}"></iframe>`
+  const url = await resolveFile(fr);
+  openModal(fr.name, fileExt(fr.name) === "pdf" && url
+    ? `<iframe class="preview" title="Feed résumé preview" src="${esc(url)}"></iframe>`
     : `<p class="muted">DOCX files can't be previewed here. Download it to open it.</p>
        <p><button class="btn" type="button" onclick="downloadFile(state.feedResume)">Download</button></p>`,
     "Close", () => closeModal());
@@ -1644,7 +1908,7 @@ function renderFeed(){
       </div>
       <div class="card">
         <h3>Feed résumé version</h3>
-        <p class="muted small">The version Muse scores Feed roles against. Stored separately from your Kit résumés. PDF or DOCX, max 10 MB.</p>
+        <p class="muted small">The version Muse scores Feed roles against. Stored separately from your Kit résumés, and separately from your tracker data. PDF or DOCX, max ${RESUME_MAX_MB} MB.</p>
         ${fr ? `<p class="fileline"><b>${esc(fr.name)}</b> · ${esc(fmtSize(fr.size))}${fr.uploadedAt ? " · added " + esc(fmtDate(fr.uploadedAt)) : ""}</p>
         <div class="btnrow"><button class="btn small-btn" type="button" onclick="previewFeedResume()">Preview</button>
         <button class="btn small-btn" type="button" onclick="downloadFile(state.feedResume)">Download</button>
@@ -1686,6 +1950,7 @@ function renderFeedList(){
     : `<div class="empty">${all.length ? "No roles match that search or filter." : empties[feedTab]}</div>`);
 }
 function renderAll(){
+  hydrateFiles();
   normalizeApps();
   tidyFeed();
   renderDailyText();
@@ -1706,7 +1971,11 @@ document.getElementById("referralFilter").innerHTML=`<option>All referrals</opti
 document.getElementById("sourceFilter").innerHTML = `<option>All sources</option>` + SOURCES.map(x => `<option>${esc(x)}</option>`).join("");
 document.getElementById("statusFilter").innerHTML =
   `<option>All statuses</option>` + STATUSES.map(s => `<option>${esc(s)}</option>`).join("");
+document.querySelectorAll("[data-max-mb]").forEach(el => {
+  el.textContent = (el.dataset.maxMb === "audio" ? AUDIO_MAX_MB : RESUME_MAX_MB) + " MB";
+});
 renderAll();
+migrateLegacyFiles().then(() => hydrateFiles());
 </script>
 </body>
 </html>

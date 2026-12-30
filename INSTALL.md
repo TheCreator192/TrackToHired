@@ -14,7 +14,12 @@ If the user asked for another language, talk to them in it and translate the vis
 
 **3. Say what you will do, and ask once.** Keep it to a few lines: one private Space called TrackToHired, starting empty; it uses their Muse tokens; they connect Gmail or Outlook themselves; you only search and read job application emails. Wait for a yes.
 
-**4. Copy the code.** Use app/index.html exactly. Make only one change: where `load()` and `save()` use localStorage, use the Space's own storage, with the same `state` object and field names. You must be able to read and write that data later, because you do the email import and the job scan.
+**4. Copy the code.** Use app/index.html exactly. Make only these wiring changes:
+
+- **Tracker data:** where `load()` and `save()` use localStorage, use the Space's own storage, with the same `state` object and field names. You must be able to read and write that data later, because you do the email import and the job scan. `save()` must report failure honestly (return false / throw) when the Space storage refuses — the page checks every save, undoes the change and tells the user it was not saved. Never swallow a storage error and pretend it saved.
+- **Files and audio go somewhere else.** Uploaded résumés (Kit and Feed, max 10 MB each) and interview recordings/audio uploads (max 15 MB) must NOT be stored inside `state` (no base64/data URLs in the state object — one shared store of a few MB cannot hold them, and a state-size cap will reject saves). In the standalone page they live in IndexedDB via `FileStore.put/get/remove`; in the Space, replace those three functions with the Space's own file storage — a separate files table/store in the user's own Muse Space, keyed by the `ref` the page gives you, chunking the upload if one request cannot carry 10–15 MB. `state` keeps only the small reference `{ref, name, type, size, uploadedAt}`. Deleting a résumé/note must delete its stored bytes too, after the state change has saved.
+- **Real limits only.** If the Space storage you wire up cannot really hold a 10 MB résumé or a 15 MB recording (test it — step 5), lower `RESUME_MAX_MB` / `AUDIO_MAX_MB` in the code and every label that shows them to the real limit, and tell the user the real limit. Never leave a 10/15 MB promise the storage cannot keep.
+- **Microphone:** recording uses the browser microphone (`getUserMedia` + `MediaRecorder`, consent-gated, 32 kbps). Check it in the built Space (step 5). If the Space's web view blocks the microphone on phone or desktop, say so plainly to the user and keep audio upload working — do not claim recording works where you have not seen it work.
 
 **5. Check it.** At desktop and phone width, with made-up jobs:
 
@@ -22,6 +27,8 @@ If the user asked for another language, talk to them in it and translate the vis
 - Add a job **with a date**, open it, change its status, add a round, add a note, delete it. Counts update each time.
 - Search and filters work in All applications and in Feed.
 - Feed, Kit and Settings all save.
+- **Upload a 5 MB file** (a résumé in Kit), reload / close and reopen the Space, and confirm the file is still there and downloads. Also confirm the saved `state` contains only a file reference, not the file contents. If 5 MB does not survive, your file storage wiring is wrong or its limit is lower than promised — fix it or lower the stated limits (step 4) before presenting.
+- Record a few seconds in an interview note (consent box ticked), stop, save, reload, and confirm the recording plays. Try it at phone width and desktop width. If the microphone is blocked in the Space, note exactly where and tell the user; audio upload must still work.
 - Menu icons, coloured status dots and the green and orange timeline are showing.
 
 Fix what fails, then delete every made-up job.

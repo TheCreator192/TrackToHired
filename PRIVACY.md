@@ -1,5 +1,8 @@
 # Privacy notes
 - Your tracker, résumé, notes and imported applications stay in your own Muse environment. This pack collects nothing.
+- Uploaded résumés and interview recordings/audio are stored in your own Muse account (in your TrackToHired Space's own storage, separately from the tracker data), not sent to the pack's author or any third party by this pack. In the standalone page they are stored in your browser (IndexedDB) on that device only.
+- Live transcription is optional and off unless you tick it: it uses your browser's speech service, which may send the audio to that service (for example your browser vendor's servers) to turn it into text. Recording without live transcription, and uploaded audio, are not transcribed automatically.
+- Settings → Copy a backup copies tracker data only; uploaded files and recording audio are not included in that copy.
 - Gmail or Outlook: connect read-only (search/read). Muse should never send, draft, edit, label, archive or delete mail for this tracker. Confirm the boundary in chat before first import.
 - Never paste passwords, API keys or card details into chat or prompts.
 - Don't publish screenshots with private applications, contacts, phone/email, interview notes or recordings. Use sample data for sharing.

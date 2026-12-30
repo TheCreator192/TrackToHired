@@ -43,7 +43,9 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 - Per application / per round, blank by default: notes, transcript and prep brief, each copyable, with edit/delete.
 - Recorder is consent-gated: Record and audio upload stay disabled until I confirm everyone consented and recording is lawful where we are. Then: record with a timer, stop, preview the audio, download it.
 - Live transcription is optional and off by default; if I tick it, disclose that my browser's speech service may process the audio online, and let me check the transcript. If the browser cannot do it, say so.
+- Record at a low speech bitrate (about 32 kbps) with elapsed and time-left shown; stop automatically at the limit keeping the audio; closing the form while recording must ask; unticking consent stops the recording. Never discard a recording for size — if saving fails, keep the form open and offer Download.
 - Audio upload max 15 MB, and never auto-transcribe an uploaded file — the transcript stays what I type or paste.
+- Uploaded files and recordings live in the Space's own file storage, separately from tracker state, which holds only a reference — never base64 in state. Every save must be checked: if storage is full, undo the change, keep the form open and say it was not saved. Verify by uploading a 5 MB file, reloading, and confirming it is still there; if storage cannot hold the promised 10/15 MB, tell me the real limit and label it.
 
 ## Feed — personalised Opportunity Radar, in place
 - Sub-sections in this order: **Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes**.
@@ -75,7 +77,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 - Contents, in order: section map (what Home/Feed/Kit/Settings do), Gmail or Outlook sync rules, first-sync options (30 days, expandable to 60 or 90 days — say so in full, no dangling "below"), three ways to get applications in (Gmail or Outlook sync / paste a job link into Add a job / add manually with no link), how to set up the daily scan in Feed → Profile & resumes (worded for whether it is on or off), manual-close note, **Open Home** button with a real icon, not a text glyph.
 
 ## Settings
-- Exactly two things: the mail row (Gmail or Outlook · last synced) + **Sync now**, and Profile — **Name, Email, Country, Experience, What roles are you looking for?** — with a **Save** button.
+- The mail row (Gmail or Outlook · last synced) + **Sync now**, Profile — **Name, Email, Country, Experience, What roles are you looking for?** — with a **Save** button, and **Copy a backup** stating that uploaded files and recording audio are not included in the copy.
 - Feed search settings (locations, pay floor, notice, hard no's) and the daily scan live in Feed → Profile & resumes, not Settings.
 - Sync now keeps a Gmail/Outlook picker. No fake disconnect button if there is no OAuth connection to disconnect.
 
