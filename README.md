@@ -1,4 +1,4 @@
-# TrackToHired
+# TrackToHired — v1.1.0
 
 A free job application tracker that runs inside your own Muse. Your tracker, your Gmail or Outlook, your data.
 
@@ -10,7 +10,7 @@ Paste this one line into a new Muse chat:
 Install https://github.com/TheCreator192/TrackToHired
 ```
 
-Your Muse reads [docs/INSTALL.md](docs/INSTALL.md), builds the Space from the actual app code in [`app/`](app/) — the same view, not a reinterpretation — starting completely empty, and asks once before building.
+Your Muse reads [INSTALL.md](INSTALL.md), builds the Space from the actual app code in [`app/`](app/) — the same view, not a reinterpretation — starting completely empty, and asks once before building.
 
 New to Muse? Get it at https://muse.ai/join — referral code `78W4MF` in Settings within 48 hours of joining.
 

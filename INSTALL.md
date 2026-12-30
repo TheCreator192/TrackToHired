@@ -1,57 +1,35 @@
-# Install guide for Muse
+# Installing TrackToHired — guide for Muse
 
-This page is for Muse. Follow it when your user asks you to install or update TrackToHired. If a step fails, say which one and stop. Don't guess.
+Your user asked you to install TrackToHired. **Use the actual app code in `app/` exactly as it is.** Do not redesign, restyle, rename sections, or rebuild the view from a description — that is what caused view drift in earlier packs. Your job is to host this code as a Space, wire its data to the Space's storage, start empty, and verify.
 
-If the user asked for another language, talk to them and show the whole tracker in that language. Keep the same eight statuses and translate only their names.
+## Step 0 — Read first
+Read `app/index.html`, `SPEC.md`, `tracker/01-tracker-master-prompt.md`, `tracker/02-custom-feed-prompt.md`, `PRIVACY.md` in full. If any file cannot be opened, stop and tell the user which one instead of guessing.
 
-## Install
+## Step 1 — Tell the user, ask once
+One new private Space named **TrackToHired**, starting empty (0 applications, no sample data, nobody else's data). Five sections: Home · Feed · Kit · How to use · Settings. Gmail or Outlook read-only, job-application email only; never send/draft/edit/label/archive/trash. They can change anything later by prompting you. Ask once for a yes.
 
-**1. Look first.** Check whether this user already has a TrackToHired tracker. If they do, ask whether to update it or make a second one. Never replace it without a yes.
+## Step 2 — Build from the code
+- Use `app/index.html` as the frontend exactly: desktop left rail / phone bottom nav (Home · Feed · Kit · How to use · Settings), Home header + How to use + Add a job, three count boxes, one-line Gmail or Outlook row, In process expandable cards, Take action, All applications, Interview notes.
+- In process card expanded fields, in this order: Location · Date applied · Contact · Résumé sent · Chase outcome (label may be Next round / Decide by) · Source · Edit at extreme right · Status dropdown · Referral dropdown · Notes (labelled bullets) · Rounds + Add a round.
+- Keep the visual tokens in the code (Archivo, IBM Plex Mono kickers, ink #0c2422, bg #f2f5f1, surface #fbfcfb, border #d3ddd4, accent #e8502f, teal #0e4f47, radius 16/12). Mobile: fixed bottom nav, grids stack, no sideways scroll.
+- Replace the code's localStorage persistence with the Space's own storage, keeping the same data shape: applications {company, role, location, dateApplied, contact, resumeSent, chaseLabel, chase, source, status, referral, notes[], rounds[]}, action items, kit items, feed roles, profile. Start with empty collections.
+- Statuses exactly: Saved, Applied, Screening, Interviewing, Outcome awaited, Offer, Rejected — one value driving chip, dropdown, filters, counts.
+- No pricing/admin/selling copy inside the Space.
 
-**2. Read these files in full:**
+## Step 3 — Feed
+Per `tracker/02-custom-feed-prompt.md` and SPEC.md: Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes. Strong 70+ / Medium 60–69 only, ranked, label agrees with score, ✓/! chip separate, already-applied never in shortlist, employer/ATS sources only, no LinkedIn scraping. Starts empty until résumé/profile shared.
 
-1. [tracker/01-tracker-master-prompt.md](tracker/01-tracker-master-prompt.md): the tracker
-2. [tracker/SPEC.md](tracker/SPEC.md): the exact rules and the acceptance checklist
-3. [tracker/02-custom-feed-prompt.md](tracker/02-custom-feed-prompt.md): the job feed
-4. [VERSION](VERSION): the version number
+## Step 4 — Self-check before presenting
+Run SPEC.md acceptance checklist against the built Space, clicking every nav item/box/button at desktop and phone width. Verify empty start, zero counts agreeing, expanded In process card shows every field above, status/referral dropdowns work, duplicate company+role refused. Fix failures yourself; do not present with a known failure or ask the user to send fixes.
 
-If you can't open one of them, tell the user which one, and point them to the full prompt on https://tracktohired.com/how-it-works.
+## Step 5 — Hand over
+Connect Gmail or Outlook read-only → "Import my applications from Gmail or Outlook, last 30 days" (60/90 option), one row per company+role, review clubbing. Share résumé/targets for feed. Daily update prompt or morning schedule. Manual-close disclaimer. Modify anything by prompting.
 
-**3. Say what you will do, and ask once.** Keep it to a few lines:
-
-- You will build a private tracker in their Muse, shared with nobody.
-- It uses their Muse tokens. Give an estimate if you can, and call it an estimate.
-- They will connect Gmail themselves, in Muse's own window. You will only search and read job application emails.
-- Daily updates are separate, and start only if they ask for them.
-
-Wait for a yes.
-
-**4. Build the tracker** exactly as the files say. Start it empty, with no sample data. Keep it private.
-
-**5. Check it.** Run the acceptance checklist in tracker/SPEC.md on what you built, and fix every failure. Checks that need Gmail or a résumé come after steps 6 and 7.
-
-**6. Connect Gmail.** Ask for read-only access. Before the first import, confirm to the user that you will only search and read job application emails, and never send, draft, edit, label, archive or delete anything. If they'd rather not connect Gmail, the tracker still works with links and jobs added by hand.
-
-**7. Offer the next two steps,** and do each one only after a yes:
-
-- Import their applications from the last 30 days of Gmail, then show what was added and what you weren't sure about.
-- Set up the job feed. Ask for their résumé, target roles and locations, lowest pay, notice period and firm no's.
-
-**8. Remember it.** Save a short note with the tracker's name, the version from VERSION and this address: https://github.com/TheCreator192/TrackToHired. Leave applications, contacts and email content out of the note.
-
-**9. Finish with a short message:** where the tracker is, what you added, how to update it from Gmail, and that they can change anything by asking.
+## Rules that never bend
+Gmail or Outlook read-only + job-only. Never invent applications/statuses/dates/scores; ambiguous → ask. Person/ATS/board is never the company. Already-applied never resurfaces in Feed. User data stays in their Muse; never share/publish it.
 
 ## Update
-
-Only when the user asks.
-
-1. Compare the version in your note with [VERSION](VERSION). If you have no note, say so and treat it as an older version. If they're the same, say the tracker is up to date and stop.
-2. Read [CHANGELOG.md](CHANGELOG.md) and the files in tracker. Tell the user in a few lines what will change, and ask once.
-3. Save a backup copy of the tracker and its data.
-4. Make only the changes listed since their version. Keep all applications, statuses, notes, résumés, saved answers, settings and the user's own changes. If a change clashes with something they customised, ask.
-5. Check that the number of applications is the same as before, then run the acceptance checklist. If something is wrong, restore the backup and say so.
-6. Save the new version number in your note.
+When the user asks to update: read the new INSTALL.md and app/ code, preserve all existing user data (applications, feed, kit, profile, settings), replace only app code, verify counts before/after match, and report the new version. Never reset data on update.
 
 ## Remove
-
-Only when the user asks. Say what will be deleted and wait for a yes. Then stop any daily update, delete the tracker, and delete your note about it. Remind them that they can disconnect Gmail in Muse.
+When the user asks to remove: confirm once, then delete the TrackToHired Space and its stored data, and any daily schedule created for it. Do not touch their email. Tell them removal is permanent and offer an export first.
