@@ -1,4 +1,4 @@
-# TrackToHired — v1.1.0
+# TrackToHired — v1.1.1
 
 A free job application tracker that runs inside your own Muse. Your tracker, your Gmail or Outlook, your data.
 

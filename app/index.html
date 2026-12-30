@@ -62,7 +62,6 @@ p{margin:8px 0}
 .mailrow{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;
   display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .mailrow .mail-main{font-weight:700;color:var(--ink)}
-.mailrow .mail-sub{color:var(--dim);font-size:14px;margin-top:2px;max-width:640px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-bottom:14px}
 .cardhead{display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap;background:none;border:0;width:100%;text-align:left;padding:0}
 .cardhead .title{font-size:19px;overflow-wrap:anywhere;color:var(--ink)}
@@ -83,16 +82,32 @@ p{margin:8px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 label.field{display:block}
 label.field .k{display:block}
-select,input[type=text],input[type=email],input[type=date],input[type=number],input[type=url],textarea{
+select,input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],input[type=url],textarea{
   width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
 textarea{min-height:96px;resize:vertical}
 .notes{margin:22px 0 6px}
 .notes ul,.plainlist{margin:8px 0;padding-left:22px;line-height:1.7}
 .editwrap{text-align:right;margin-top:18px}
 .roundrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.roundrow input{flex:1;min-width:160px;width:auto}
+.roundrow input[type=text]{flex:1;min-width:160px;width:auto}
+.roundrow input[type=date]{width:auto}
+.roundrow select{width:auto}
 .rounditem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
 .rounditem:last-child{border-bottom:0}
+.timeline{margin:10px 0 4px;padding:0;list-style:none;position:relative}
+.timeline:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--border)}
+.timeline li{position:relative;padding:8px 0 8px 34px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.timeline li:before{content:"";position:absolute;left:1px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--border)}
+.timeline li.done:before{background:var(--teal);border-color:var(--teal)}
+.timeline li.next:before{background:var(--accent);border-color:var(--accent)}
+.timeline .rtext{font-weight:600;color:var(--ink)}
+.chip.done-chip{background:var(--teal);color:#fff}
+.chip.next-chip{background:var(--accent);color:#fff}
+.chip.age{background:var(--gold-bg);color:var(--gold)}
+.chip.age.overdue{background:#fef2f2;color:var(--danger)}
+.clubsub{margin:10px 0 0 34px;border-top:1px solid var(--border)}
+.clubsub .actionitem{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
+.clubsub .actionitem:last-child{border-bottom:0}
 .empty{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:22px;color:var(--dim)}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .toolbar .grow{flex:1;min-width:180px}
@@ -203,10 +218,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div class="boxes" id="boxes"></div>
 
       <div class="mailrow">
-        <div>
-          <div class="mail-main" id="mailText">Gmail or Outlook · Not synced yet</div>
-          <div class="mail-sub">Sync now asks Muse to import your job-application email (read-only). This page can't read your email itself — Muse does the import and fills the tracker.</div>
-        </div>
+        <div class="mail-main" id="mailText">Gmail or Outlook · Not synced yet</div>
         <button class="btn ink" type="button" onclick="openSync()">Sync now</button>
       </div>
 
@@ -253,7 +265,6 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
           <button class="btn primary" type="button" onclick="openScan()">Scan now</button>
         </div>
       </div>
-      <p class="muted">Shortlist shows Strong fit (70+) and Medium fit (60–69) only, ranked by score. Tap a role to see why it fits.</p>
       <div class="tabs" id="feedTabs" role="tablist"></div>
       <div id="feedList"></div>
     </section>
@@ -318,6 +329,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
           <h3>Feed scan</h3>
           <p>Tap <b>Scan now</b> on Feed and send Muse the message it gives you. Muse looks on employer career pages and public job boards — never by scraping LinkedIn — scores each role against your profile, and fills the Shortlist.</p>
           <p>Scores: <b>70+ Strong fit</b>, <b>60–69 Medium fit</b>, under 60 goes to Archive. ✓ means verified live on the employer page; ! means proof is still pending. Roles you have already applied to never stay in the Shortlist.</p>
+          <p><b>Daily scan:</b> in Settings turn Daily scan on, pick a morning time, tap <b>Set up daily scan</b> and send Muse the message. Muse then runs the email sync + feed scan once a day and reports only changes and new Take action items.</p>
         </div>
         <div class="card">
           <h3>Getting started</h3>
@@ -344,10 +356,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div class="card" style="margin-top:18px">
         <h3>Email</h3>
         <div class="mailrow" style="border:0;padding:6px 0 14px">
-          <div>
-            <div class="mail-main" id="settingsMailMain">Gmail or Outlook · Not synced yet</div>
-            <div class="mail-sub">Muse imports job-application email read-only when you ask. This page never reads your mailbox itself.</div>
-          </div>
+          <div class="mail-main" id="settingsMailMain">Gmail or Outlook · Not synced yet</div>
           <button class="btn ink" type="button" onclick="openSync()">Sync now</button>
         </div>
         <div class="settings-grid">
@@ -360,7 +369,17 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
           </label>
           <label class="field"><span class="k">Last synced</span><input type="text" id="set-lastSynced" placeholder="Not synced yet"></label>
         </div>
-        <p class="muted small" id="settingsMailStatus"></p>
+      </div>
+
+      <div class="card">
+        <h3>Daily scan</h3>
+        <div class="settings-grid">
+          <label class="checkline"><input type="checkbox" id="set-dailyScan"> Daily scan on</label>
+          <label class="field"><span class="k">Around</span><input type="time" id="set-dailyScanTime" value="08:00"></label>
+          <label class="field"><span class="k">Last scan</span><input type="text" id="set-lastScan" placeholder="Not scanned yet"></label>
+        </div>
+        <p class="muted small">Once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.</p>
+        <p><button class="btn ink" type="button" onclick="openDailyScan()">Set up daily scan</button></p>
       </div>
 
       <div class="card">
@@ -418,20 +437,21 @@ const FEED_SECTIONS = ["Shortlist","Pursuing","Archive","Already applied/exclude
 const PAGES = [["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"],["settings","Settings"]];
 
 const emptyState = () => ({
-  apps: [],        // {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text}]}
-  actions: [],     // {id,kind,title,detail,due,done}
+  apps: [],        // {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next"}]}
+  actions: [],     // {id,kind,title,detail,due,done,createdAt}
   notes: [],       // interview notes {id,title,date,body}
   feed: [],        // {id,company,role,location,score,section,link,why,risks,resumeVersion,postedDate,verified,archiveReason}
   kitResumes: [],  // {id,title,content,isDefault}
   kitWorkday: [],  // {id,title,content} Workday role descriptions
   kitAnswers: [],  // {id,title,group,content}
-  settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"gmail",lastSynced:""}
+  settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"gmail",lastSynced:"",dailyScan:false,dailyScanTime:"08:00",lastScan:""}
 });
 let state = load();
 let feedTab = "Shortlist";
 let openCardId = null;   // expanded In process card
 let openRowId = null;    // expanded All-applications row
 let openFeedId = null;   // expanded feed one-liner
+const clubOpen = new Set(); // expanded "+N similar" Take action groups
 const ANSWER_GROUPS = ["About me","Why this role","Why this company","Why move","Key achievement","Cover note","Other"];
 let modalHandler = null;
 
@@ -579,6 +599,18 @@ function openSync(){
     "Copy message", () => { copyText(syncPrompt(), "Sync message copied"); closeModal(); });
 }
 
+function dailyScanPrompt(){
+  const t = state.settings.dailyScanTime || "08:00";
+  return `Set up a daily TrackToHired scan for me, every morning around ${t}. Each day: (1) import my job applications from ${providerLabel()} since the last sync, read-only, job-application email only, clubbing one row per company + role; (2) scan employer career pages and public job boards (no LinkedIn scraping) for new Strong fit (70+) and Medium fit (60–69) roles for my profile, excluding anything already applied to; (3) update my tracker and Feed, note the last synced / last scan times in Settings, and report only what changed plus new Take action items. Never send, edit, label, archive or delete mail.`;
+}
+function openDailyScan(){
+  openModal("Daily scan — ask Muse to schedule it",
+    `<p>This page can't run on a schedule. <b>Daily scan means asking Muse</b> to create a daily morning job that syncs ${esc(providerLabel())} (read-only) and scans the Feed, then reports only changes.</p>
+     <p class="muted">Save your Daily scan time in Settings first, then copy this message and send it to Muse in chat:</p>
+     ${field("Message for Muse", `<textarea readonly>${esc(dailyScanPrompt())}</textarea>`, true)}`,
+    "Copy message", () => { copyText(dailyScanPrompt(), "Daily scan message copied"); closeModal(); });
+}
+
 /* ---------------- applications ---------------- */
 function duplicateApp(company, role, exceptId){
   return state.apps.some(a => a.id !== exceptId && norm(a.company) === norm(company) && norm(a.role) === norm(role));
@@ -634,10 +666,34 @@ function notesHtml(a){
   return lines.length ? `<ul>${lines.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`
                        : `<p class="muted">No notes yet.</p>`;
 }
+function roundState(r){
+  if(r.date && validDate(r.date)){
+    const today = new Date(); today.setHours(0,0,0,0);
+    if(new Date(r.date + "T00:00:00") < today) return "done"; // past rounds are Done, never upcoming
+  }
+  return r.state === "done" ? "done" : "next";
+}
+function roundsHtml(a){
+  const list = [...(a.rounds || [])].sort((x,y) => {
+    const sx = roundState(x) === "done" ? 0 : 1, sy = roundState(y) === "done" ? 0 : 1;
+    return (sx - sy) || String(x.date || "9999").localeCompare(String(y.date || "9999"));
+  });
+  const items = list.map(r => {
+    const st = roundState(r);
+    return `<li class="${st}">
+      <span><span class="chip ${st === "done" ? "done-chip" : "next-chip"}">${st === "done" ? "Done" : "Next"}</span>
+      <span class="rtext">${esc(r.text)}</span>${r.date ? ` <span class="muted small">${fmtDate(r.date)}</span>` : ""}</span>
+      <span class="btnrow">
+        <button class="btn small-btn" type="button" onclick="toggleRoundState('${a.id}','${r.id}')">${st === "done" ? "Mark Next" : "Mark Done"}</button>
+        <button class="btn small-btn danger" type="button" onclick="deleteRound('${a.id}','${r.id}')">Delete</button>
+      </span></li>`;
+  });
+  if(a.status === "Outcome awaited" && list.length && !list.some(r => roundState(r) === "next"))
+    items.push(`<li class="next"><span><span class="chip next-chip">Next</span> <span class="rtext">Outcome awaited</span></span></li>`);
+  return items.length ? `<ol class="timeline">${items.join("")}</ol>` : `<p class="muted">No rounds recorded yet.</p>`;
+}
 function appDetail(a, ctx){
-  const rounds = (a.rounds || []).map(r =>
-    `<div class="rounditem"><span>${esc(r.text)}</span>
-       <button class="btn small-btn danger" type="button" onclick="deleteRound('${a.id}','${r.id}')">Delete</button></div>`).join("");
+  const rounds = roundsHtml(a);
   return `
   <div class="grid">
     <div><div class="k">Location</div>${esc(a.location || "—")}</div>
@@ -661,9 +717,13 @@ function appDetail(a, ctx){
   <div class="notes"><div class="k">Notes</div>${notesHtml(a)}</div>
   <div>
     <div class="k">Rounds</div>
-    ${rounds || `<p class="muted">No rounds recorded yet.</p>`}
+    ${rounds}
     <div class="roundrow">
-      <input type="text" id="round-${ctx}-${a.id}" placeholder="Add a round — e.g. Panel interview, Thu 3 pm" aria-label="New round">
+      <input type="text" id="round-${ctx}-${a.id}" placeholder="Add a round — e.g. Panel interview" aria-label="New round">
+      <input type="date" id="rounddate-${ctx}-${a.id}" aria-label="Round date">
+      <select id="roundstate-${ctx}-${a.id}" aria-label="Round state">
+        <option value="next">Next</option><option value="done">Done</option>
+      </select>
       <button class="btn" type="button" onclick="addRound('${a.id}','${ctx}')">Add round</button>
     </div>
   </div>`;
@@ -671,11 +731,23 @@ function appDetail(a, ctx){
 function addRound(appId, ctx){
   const input = document.getElementById(`round-${ctx}-${appId}`);
   const text = input ? input.value.trim() : "";
+  const dateEl = document.getElementById(`rounddate-${ctx}-${appId}`);
+  const stateEl = document.getElementById(`roundstate-${ctx}-${appId}`);
+  const date = dateEl ? dateEl.value : "";
   const a = byId(state.apps, appId);
   if(!a || !text){ toast("Type the round first."); return; }
+  if(!validDate(date)){ toast("That round date isn't a real date."); return; }
   a.rounds = a.rounds || [];
-  a.rounds.push({id: uid(), text});
+  const round = {id: uid(), text, date, state: stateEl && stateEl.value === "done" ? "done" : "next"};
+  round.state = roundState(round); // a past-dated round is stored Done
+  a.rounds.push(round);
   save(); renderAll(); toast("Round added.");
+}
+function toggleRoundState(appId, roundId){
+  const a = byId(state.apps, appId); if(!a) return;
+  const r = (a.rounds || []).find(x => x.id === roundId); if(!r) return;
+  r.state = roundState(r) === "done" ? "next" : "done";
+  save(); renderAll();
 }
 function deleteRound(appId, roundId){
   const a = byId(state.apps, appId); if(!a) return;
@@ -699,7 +771,7 @@ function openActionForm(id){
       if(!data.title) return formError("Say what needs doing.");
       if(!validDate(data.due)) return formError("That due date isn't a real date — please fix it.");
       if(x) Object.assign(x, data);
-      else state.actions.unshift(Object.assign({id: uid(), done: false}, data));
+      else state.actions.unshift(Object.assign({id: uid(), done: false, createdAt: new Date().toISOString()}, data));
       save(); closeModal(); renderAll(); toast("Action saved.");
     });
 }
@@ -936,31 +1008,29 @@ function renderKit(){
 /* ---------------- settings ---------------- */
 function fillSettings(){
   const s = state.settings;
-  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced"])
+  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
     document.getElementById("set-" + k).value = s[k] || "";
   document.getElementById("set-emailProvider").value = s.emailProvider || "gmail";
+  document.getElementById("set-dailyScan").checked = !!s.dailyScan;
+  if(!document.getElementById("set-dailyScanTime").value) document.getElementById("set-dailyScanTime").value = "08:00";
   renderMailStatus();
 }
 function saveSettings(){
   const s = state.settings;
-  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced"])
+  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
     s[k] = document.getElementById("set-" + k).value.trim();
   s.emailProvider = document.getElementById("set-emailProvider").value;
+  s.dailyScan = document.getElementById("set-dailyScan").checked;
   save(); renderAll();
   document.getElementById("settingsSaved").textContent = "Saved ✓";
   toast("Settings saved.");
 }
 function renderMailStatus(){
   const s = state.settings;
-  const label = s.emailProvider === "none" ? "Gmail or Outlook" : providerLabel();
-  document.getElementById("mailText").textContent =
-    `${label} · ${s.lastSynced ? "Last synced " + s.lastSynced : "Not synced yet"}`;
+  const text = `Gmail or Outlook · ${s.lastSynced ? "Last synced " + s.lastSynced : "Not synced yet"}`;
+  document.getElementById("mailText").textContent = text;
   const main = document.getElementById("settingsMailMain");
-  if(main) main.textContent = document.getElementById("mailText").textContent;
-  const el = document.getElementById("settingsMailStatus");
-  if(el) el.textContent = s.emailProvider === "none"
-    ? "Email import is off. You can still add jobs manually or paste links to Muse."
-    : `${providerLabel()} · ${s.lastSynced ? "Last synced " + s.lastSynced : "Not synced yet"} — Sync now asks Muse to import, read-only.`;
+  if(main) main.textContent = text;
 }
 
 /* ---------------- rendering ---------------- */
@@ -988,25 +1058,77 @@ function renderInProcess(){
     </article>`).join("")
     : `<div class="empty">Nothing in process yet. Jobs at Screening, Interviewing, Outcome awaited or Offer show here. Sync from Gmail or Outlook, or add a job.</div>`;
 }
-function renderActions(){
-  const order = k => { const i = ACTION_KINDS.indexOf(k); return i === -1 ? 99 : i; };
-  const list = [...state.actions].sort((x,y) =>
-    (x.done - y.done) || (order(x.kind) - order(y.kind)) || String(x.due || "9999").localeCompare(String(y.due || "9999")));
-  document.getElementById("actions").innerHTML = list.length ? list.map(x => `
+function actionAge(x){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const days = d => Math.round((today - d) / 86400000);
+  if(x.due && validDate(x.due)){
+    const dd = days(new Date(x.due + "T00:00:00"));
+    if(dd > 0) return {text: `Overdue ${dd}d`, cls: "age overdue"};
+    if(dd === 0) return {text: "Due today", cls: "age"};
+    return {text: `Due in ${-dd}d`, cls: "age"};
+  }
+  const created = x.createdAt ? new Date(x.createdAt) : null;
+  if(created && !isNaN(created)){
+    created.setHours(0,0,0,0);
+    const dd = days(created);
+    if(dd <= 0) return {text: "Today", cls: "age"};
+    if(dd === 1) return {text: "1d old", cls: "age"};
+    if(dd < 14) return {text: `${dd}d old`, cls: "age"};
+    return {text: `${Math.round(dd/7)}w old`, cls: "age"};
+  }
+  return {text: "No date", cls: "age"};
+}
+function actionCard(x, extra){
+  const age = actionAge(x);
+  return `
     <div class="card actionitem${x.done ? " done" : ""}">
       <input class="check" type="checkbox" ${x.done ? "checked" : ""} aria-label="Mark done: ${esc(x.title)}"
              onchange="toggleAction('${x.id}', this.checked)">
       <div class="grow">
-        <div class="action-title"><span class="chip${x.done ? " grey" : ""}">${esc(x.kind)}</span> <b>${esc(x.title)}</b></div>
+        <div class="action-title"><span class="chip${x.done ? " grey" : ""}">${esc(x.kind)}</span> <b>${esc(x.title)}</b>
+          <span class="chip ${age.cls}">${esc(age.text)}</span></div>
         ${x.detail ? `<p class="muted">${esc(x.detail)}</p>` : ""}
         ${x.due ? `<p class="muted small">Due ${fmtDate(x.due)}</p>` : ""}
+        ${extra || ""}
       </div>
       <div class="btnrow">
         <button class="btn small-btn" type="button" onclick="openActionForm('${x.id}')">Edit</button>
         <button class="btn small-btn danger" type="button" onclick="deleteAction('${x.id}')">Delete</button>
       </div>
-    </div>`).join("")
-    : `<div class="empty">Nothing needs your action. Add one with <b>Add action</b> — apply, reply, submit, decide.</div>`;
+    </div>`;
+}
+function toggleClub(encodedKey){
+  const key = decodeURIComponent(encodedKey);
+  if(clubOpen.has(key)) clubOpen.delete(key); else clubOpen.add(key);
+  renderActions();
+}
+function renderActions(){
+  const order = k => { const i = ACTION_KINDS.indexOf(k); return i === -1 ? 99 : i; };
+  const list = [...state.actions].sort((x,y) =>
+    (x.done - y.done) || (order(x.kind) - order(y.kind)) ||
+    String(x.due || "9999").localeCompare(String(y.due || "9999")) ||
+    String(x.createdAt || "").localeCompare(String(y.createdAt || "")));
+  if(!list.length){
+    document.getElementById("actions").innerHTML =
+      `<div class="empty">Nothing needs your action. Add one with <b>Add action</b> — apply, reply, submit, decide.</div>`;
+    return;
+  }
+  // Club similar items: same kind + same title (case/space-insensitive), same done state.
+  const groups = [];
+  const byKey = new Map();
+  for(const x of list){
+    const key = `${x.done ? "done" : "open"}|${norm(x.kind)}|${norm(x.title)}`;
+    if(byKey.has(key)) byKey.get(key).items.push(x);
+    else { const g = {key, items: [x]}; byKey.set(key, g); groups.push(g); }
+  }
+  document.getElementById("actions").innerHTML = groups.map(g => {
+    if(g.items.length === 1) return actionCard(g.items[0]);
+    const open = clubOpen.has(g.key);
+    const extra = `<p><button class="btn small-btn" type="button" aria-expanded="${open}"
+        onclick="toggleClub('${encodeURIComponent(g.key)}')">${open ? "Hide" : `+${g.items.length - 1} similar`}</button></p>
+      ${open ? `<div class="clubsub">${g.items.slice(1).map(x => actionCard(x)).join("")}</div>` : ""}`;
+    return actionCard(g.items[0], extra);
+  }).join("");
 }
 function renderAllApps(){
   const q = norm(document.getElementById("search").value);
