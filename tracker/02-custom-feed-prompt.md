@@ -2,7 +2,7 @@
 
 Build the Feed section of my tracker: a personalised Opportunity Radar matched to my profile, everything in one place. Build it complete in one build. Before presenting, self-check the Feed items in the SPEC.md acceptance checklist, fix every failure yourself, and repeat until they pass. Do not ask me to review a draft or send fixes.
 
-First ask for / read: my résumé, target titles, locations I'm eligible for (incl. visa needs), pay floor, notice period, and hard no's. Save this as my profile; never invent experience, metrics, titles or skills, and never claim things my résumé doesn't support.
+Keep it short — no long explanations. First ask for / read: my résumé, target titles, locations I'm eligible for (incl. visa needs), pay floor, notice period, and hard no's. Save this as my profile; never invent experience, metrics, titles or skills, and never claim things my résumé doesn't support.
 
 ## Exact layout
 - Sub-sections in this order: **Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes**.
@@ -20,3 +20,5 @@ First ask for / read: my résumé, target titles, locations I'm eligible for (in
 - Experience as years bands only (0–2, 3–5, 5–10, 10–15, 15+); JD-estimated labelled.
 - Each expanded role: why it fits (2 bullets), risks/gates, recommended résumé version, direct apply link, posted/checked dates, referral angle if I share contacts.
 - Sources: employer career pages + public ATS boards only. No LinkedIn scraping; LinkedIn roles I paste in are fine.
+
+When done, open the tracker and send only "All set: [link]". Nothing after that; let me explore.

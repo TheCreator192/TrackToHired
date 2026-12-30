@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — 2026-12-30
+
+- Compact scale matching the real tracker (14.5px base, hub boxes ~140px tall, smaller cards/nav/buttons) — boxes no longer look oversized next to the original. Click wiring hardened: each Home/Feed/Kit section renders independently so one bad row cannot kill the page, inline handlers no longer reference closure-local state directly (`setFitFilter`, `downloadFeedResume`), and INSTALL.md now requires Space installs to register handlers before first render and click-test with jobs present.
+- Table buttons are no longer cut off on laptops, and long dropdown text fits.
+- If a save goes over the network and fails late, a "Not saved yet" bar stays until it is saved, and an open page never overwrites newer data.
+- Installing is quieter: Muse just installs, gives you the link and asks which email to connect.
+- File upload and recording can each be switched off where a Space doesn't support them.
+- Round-2 review fixes (data loss first): every save is now checked — if storage is full or blocked, the change is undone, the form stays open and the app says "Not saved" instead of pretending (add/edit/status/referral/rounds/actions/settings/feed/Kit/notes). Uploaded files and recording audio are stored separately from tracker `state` (IndexedDB in the standalone page; the Space's own file storage when installed — see INSTALL.md step 4), with only a reference in `state`, so the 10 MB résumé / 15 MB audio limits are no longer squeezed into one ~5 MB browser store; legacy in-state files are migrated, and if a file cannot be stored you are told and keep the file. Recording is 32 kbps speech (about an hour fits 15 MB), shows time left, stops by itself at the limit keeping the audio, and offers Download if saving fails; closing the form while recording asks first, and unticking consent stops the recording. Record/Stop/Remove no longer show together (`[hidden]` fix). Settings has "Copy a backup" again, stating files/audio are not included. README sample picture restored. Desktop table actions (Job link/Edit/Notes/delete) sit on one line.
+
+- PR review fixes: one shared referral list (Not set / Referral / Direct application / Looking for referral, legacy "Direct" migrated); daily-scan wording conditional on it really being set up (Feed, banner, How to use); table location on its own line, no mid-word breaks, smaller dropdowns, stacks earlier; Job link on Add/Edit and copied from Feed (link only); How to use covers paste-a-link/manual adding and daily scan setup; Kit search no-match text; Filters (n) with Clear filters; Show/Hide pinned right on phone; drawn app icons instead of ⌂/✉.
+- Kit résumés: upload PDF/DOC/DOCX/TXT/MD (max 10 MB) or paste text, with download/copy/preview/edit/delete. Feed → Profile & resumes: feed search settings, daily scan, and a separate Feed résumé version (PDF/DOCX). Interview notes: consent-gated recorder with timer/preview, optional disclosed live transcription, audio upload (max 15 MB, no auto-transcript), transcript and prep brief with copy/edit/delete. Settings matches the real tracker: mail row + Sync now, and Name/Email/Country/Experience/roles + Save.
+
+- Visual match to the real tracker screenshots (recreation, not original source): collapsed All applications / Interview notes cards with counts and Show/Hide, All search/sort/Filters/Showing and table status/referral dropdowns with Posting/Edit/Notes/delete, Take action empty wording, Feed “Already applied / excluded” tab and daily-scan wording/banner, Kit readiness checklist/search/résumé cards, exact How to use cards with Gmail or Outlook wording.
+- Deletes ask in-page (ask/askBox) for applications, actions, notes, Feed roles and Kit items — no browser confirm/alert popups.
+- All v1.2.0 fixes retained: timezone-safe dates, Shortlist auto-cleanup (applied/under 60/over 30 days), forms ask before closing when typed, Sync Gmail/Outlook picker, empty start, one INSTALL.md copy-exactly with never-replace-without-yes.
+
 ## 1.2.0 — 2026-12-30
 - Dates now work in every time zone. Before, dates were refused in India, Singapore, Japan and much of Europe.
 - New look, matching the original tracker: menu icons, coloured status dots, live breakdowns, and an interview timeline with notes and history.

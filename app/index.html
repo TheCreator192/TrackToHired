@@ -12,227 +12,209 @@
   --bg:#f3f6f2; --surface:#fcfcfc; --surface2:#e7ece6;
   --ink:#0d2423; --text:#16211e; --dim:#515d56; --border:#d5ddd6;
   --accent:#e85130; --accent-text:#c23a1b; --teal:#11524a; --green:#1d7a46; --gold:#96650f; --gold-bg:#fbf3e1;
-  --danger:#b42318; --radius:16px;
+  --danger:#b42318; --radius:14px;
+  /* compact size tokens: layout/nav/content/base/hub */
+  --layout:1120px; --nav:184px; --content:900px; --base:13px; --hub:118px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.files-off .needs-files,.rec-off .needs-rec{display:none!important}
+#saveBar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px);background:#fbf3e1;color:var(--ink);border:1px solid #e3cf9d;border-radius:10px;padding:9px 12px;font-size:13px;box-shadow:0 6px 24px rgba(13,36,35,.14)}
 html,body{max-width:100%;overflow-x:clip}
 .head,h1,h2,h3,nav button,.btn,.box,.tabs button,.pill,.cardhead b,.roleline b,.tl b,.action-title b,.mail-main b,.chip{font-family:Archivo,system-ui,sans-serif;font-stretch:108%}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+body{margin:0;font-size:var(--base);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
-.layout{display:flex;min-height:100vh;align-items:stretch}
+.layout{display:flex;min-height:100vh;align-items:stretch;max-width:var(--layout);margin:0 auto}
 
-/* ---------- desktop left rail (w-52 = 208px) ---------- */
-nav{width:236px;flex:none;padding:26px 16px;background:var(--bg);border-right:1px solid var(--border);
+/* ---------- desktop left rail (184px) ---------- */
+nav{width:var(--nav);flex:none;padding:17px 10px;background:var(--bg);border-right:1px solid var(--border);
   position:sticky;top:0;height:100vh}
-nav button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;padding:14px 16px;border-radius:14px;
-  font-weight:650;font-size:16px;color:var(--dim);margin-bottom:5px}
-nav button .n{margin-left:auto;font:600 14px "IBM Plex Mono",ui-monospace,monospace}
+nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;
+  font-weight:650;font-size:13px;color:var(--dim);margin-bottom:4px}
+nav button .n{margin-left:auto;font:600 13px "IBM Plex Mono",ui-monospace,monospace}
 nav button:hover{background:var(--surface2)}
 nav button.active{background:var(--ink);color:#fff}
-main{flex:1;min-width:0;padding:28px;max-width:1140px;margin:0 auto;width:100%}
+main{flex:1;min-width:0;padding:17px 20px;max-width:var(--content);margin:0 auto;width:100%}
 section.page{display:none}
 section.page.active{display:block}
-h1{font-size:31px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
-h2{font-size:22px;font-weight:800;margin:32px 0 12px;letter-spacing:-.01em;color:var(--ink)}
-h2 .n{color:var(--teal);font-size:17px;font-weight:700;margin-left:6px}
-h3{font-size:17px;margin:0 0 6px;color:var(--ink)}
-p{margin:8px 0}
+h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
+h2{font-size:16px;font-weight:800;margin:22px 0 9px;letter-spacing:-.01em;color:var(--ink)}
+h2 .n{color:var(--teal);font-size:15px;font-weight:700;margin-left:6px}
+h3{font-size:13.5px;margin:0 0 5px;color:var(--ink)}
+p{margin:7px 0}
 .muted{color:var(--dim)}
-.small{font-size:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:11px 18px;font-weight:650;color:var(--ink)}
-.btn svg.i{width:17px;height:17px}
+.small{font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:6px 11px;font-weight:650;color:var(--ink)}
+.btn svg.i{width:15px;height:15px}
 .btn.line{color:var(--teal);border-color:var(--teal)}
-.link{border:0;background:none;padding:8px 0;color:var(--teal);font-weight:600}
+.link{border:0;background:none;padding:7px 0;color:var(--teal);font-weight:600}
 .link:hover{text-decoration:underline}
-.iconbtn{border:0;background:none;padding:10px;border-radius:10px;color:var(--dim);display:inline-flex}
+.iconbtn{border:0;background:none;padding:8px;border-radius:9px;color:var(--dim);display:inline-flex}
 .iconbtn:hover{background:var(--surface2);color:var(--danger)}
 .btn:hover{border-color:#b9c8bb}
 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
 .btn.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.danger{color:var(--danger)}
-.btn.small-btn{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.small-btn{padding:6px 10px;font-size:13px;border-radius:9px}
 
 /* ---------- home hub boxes: 3 across at every width ---------- */
-.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 16px}
-.box{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px;text-align:left;width:100%;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 12px}
+.box{position:relative;min-height:var(--hub);background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px 14px;text-align:left;width:100%;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
 .box:hover{border-color:#b9c8bb}
-.box .tile{width:40px;height:40px;border-radius:11px;background:var(--surface2);display:grid;place-items:center;margin-bottom:12px;color:var(--teal)}
-.box .down{position:absolute;right:18px;top:22px;color:var(--teal)}
+.box .tile{width:29px;height:29px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;margin-bottom:7px;color:var(--teal)}
+.box .down{position:absolute;right:12px;top:14px;color:var(--teal)}
 .box.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .box.dark .tile{background:var(--accent);color:#fff}
 .box.dark .down{color:var(--accent)}
-.box .boxlabel{font-weight:800;font-size:19px;letter-spacing:-.01em}
-.box b{font-size:27px;font-weight:800;line-height:1.25}
-.box .sub{color:var(--dim);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:2px}
+.box .boxlabel{font-weight:800;font-size:14px;letter-spacing:-.01em}
+.box b{font-size:20px;font-weight:800;line-height:1.2}
+.box .sub{color:var(--dim);font:400 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:2px}
 .box.dark .sub{color:#c4d2cb}
-.mailrow{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.mailrow .mail-main{color:var(--dim);display:flex;align-items:center;gap:14px}
+.mailrow{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mailrow .mail-main{color:var(--dim);display:flex;align-items:center;gap:12px}
 .mailrow .mail-main b{color:var(--ink)}
 .mailrow .mail-main svg{color:var(--teal)}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 14px;margin-bottom:9px}
 .inproc{padding:0;overflow:hidden}
-.inproc .detail{border-top:3px solid var(--accent);margin:0;padding:16px 22px 20px}
-.cardhead{display:flex;align-items:center;gap:14px;background:none;border:0;width:100%;text-align:left;padding:17px 22px}
-.cardhead .title{flex:1;min-width:0;font-size:18px;overflow-wrap:anywhere;color:var(--ink)}
+.inproc .detail{border-top:3px solid var(--accent);margin:0;padding:14px 19px 17px}
+.cardhead{display:flex;align-items:center;gap:10px;background:none;border:0;width:100%;text-align:left;padding:10px 14px}
+.cardhead .title{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
 .cardhead .title b{font-weight:700}
-.cardhead .step{display:block;color:var(--dim);font-size:16px;margin-top:3px}
+.cardhead .step{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 .chev{color:var(--teal);flex:none;display:inline-flex}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-weight:650;font-size:15px;white-space:nowrap;color:var(--ink);background:var(--surface)}
-.dot{width:11px;height:11px;border-radius:50%;flex:none;background:#8a958f}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-weight:650;font-size:12.5px;white-space:nowrap;color:var(--ink);background:var(--surface)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:#8a958f}
 .dot.Applied{background:#2f6fb5}.dot.Screening{background:#b98014}.dot.Interviewing{background:#9535ea}
 .dot.Outcome{background:#117670}.dot.Offer{background:#1d8a4a}.dot.Rejected{background:#b42318}
-.chip{background:var(--surface2);color:var(--teal);border-radius:999px;padding:5px 12px;font-weight:650;font-size:14px;white-space:nowrap}
+.chip{background:var(--surface2);color:var(--teal);border-radius:999px;padding:4px 10px;font-weight:650;font-size:13px;white-space:nowrap}
 .chip.strong{background:#e3f3e9;color:var(--green)}
 .chip.medium{background:var(--gold-bg);color:var(--gold)}
 .chip.weak,.chip.grey{background:var(--surface2);color:var(--dim)}
-.score{font-weight:800;font-size:21px;min-width:34px;color:var(--dim)}
+.score{font-weight:800;font-size:18px;min-width:30px;color:var(--dim)}
 .score.strong{color:var(--green)}.score.medium{color:var(--gold)}
-.vmark{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:inline-grid;place-items:center;font-weight:800;flex:none}
+.vmark{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:inline-grid;place-items:center;font-weight:800;flex:none}
 .vmark.ok{border-color:var(--green);color:var(--green)}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--dim)}
-.statussel{display:flex;align-items:center;gap:12px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--dim)}
+.statussel{display:flex;align-items:center;gap:10px}
 .statussel select{width:auto;font-weight:650;color:var(--ink);background:var(--bg)}
 .tl{list-style:none;margin:6px 0 4px;padding:0}
-.tl li{display:flex;gap:14px;align-items:flex-start;padding:9px 0}
-.tl .mark{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
-.tl .mark svg{width:17px;height:17px}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.tl .mark{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.tl .mark svg{width:15px;height:15px}
 .tl li.next .mark{background:var(--accent)}
 .tl .txt{flex:1;min-width:0;padding-top:4px;color:var(--dim);overflow-wrap:anywhere}
 .tl .txt b{color:var(--ink)}
 .tl .txt em{font-style:normal;font-weight:700;color:var(--accent-text)}
-details>summary{cursor:pointer;font-weight:600;color:var(--dim);padding:8px 0}
-details dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:4px 0 10px}
+details>summary{cursor:pointer;font-weight:600;color:var(--dim);padding:7px 0}
+details dl{display:grid;grid-template-columns:auto 1fr;gap:3px 15px;margin:3px 0 9px}
 details dt{color:var(--dim)}details dd{margin:0;overflow-wrap:anywhere}
-.cardfoot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.cardfoot{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .cardfoot .push{margin-left:auto}
-.notice{background:var(--gold-bg);border-radius:12px;padding:14px 18px;margin:0 0 14px}
-.feedbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.notice{background:var(--gold-bg);border-radius:10px;padding:12px 15px;margin:0 0 12px}
+.feedbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .feedbar input[type=search]{flex:1;min-width:220px;border-radius:999px}
-.scanline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px}
+.scanline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 3px}
 .btn.round{border-radius:999px}
-.detail{border-top:1px solid var(--border);margin-top:18px;padding-top:20px;display:none}
+.detail{border-top:1px solid var(--border);margin-top:15px;padding-top:17px;display:none}
 .card.open .detail{display:block}
 .section-body{display:none}
 .section-body.open{display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px 24px}
 .grid>div{min-width:0;overflow-wrap:anywhere}
-.k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--dim);font-weight:600;text-transform:uppercase;margin-bottom:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--dim);font-weight:600;text-transform:uppercase;margin-bottom:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}
 label.field{display:block}
 label.field .k{display:block}
 select,input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],input[type=url],input[type=search],textarea{
-  width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
-textarea{min-height:96px;resize:vertical}
-.notes{margin:22px 0 6px}
-.notes ul,.plainlist{margin:8px 0;padding-left:22px;line-height:1.7}
-.editwrap{text-align:right;margin-top:18px}
-.roundrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+textarea{min-height:82px;resize:vertical}
+.notes{margin:19px 0 5px}
+.notes ul,.plainlist{margin:7px 0;padding-left:19px;line-height:1.6}
+.editwrap{text-align:right;margin-top:15px}
+.roundrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
 .roundrow input[type=text]{flex:1;min-width:160px;width:auto}
 .roundrow input[type=date]{width:auto}
 .roundrow select{width:auto}
-.rounditem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.rounditem{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
 .rounditem:last-child{border-bottom:0}
 .chip.age{background:var(--gold-bg);color:var(--gold)}
 .chip.age.overdue{background:#fef2f2;color:var(--danger)}
-.clubsub{margin:10px 0 0 34px;border-top:1px solid var(--border)}
-.clubsub .actionitem{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
+.clubsub{margin:9px 0 0 29px;border-top:1px solid var(--border)}
+.clubsub .actionitem{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:10px 0;margin:0}
 .clubsub .actionitem:last-child{border-bottom:0}
-.empty{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:22px;color:var(--dim)}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.empty{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:14px 15px;color:var(--dim)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .toolbar .grow{flex:1;min-width:180px}
 .toolbar select{width:auto;min-width:170px}
-.tablewrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.tablewrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
-th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:normal;word-break:normal;hyphens:none}
+.locline{display:block;margin-top:2px}
+td select.compact{width:auto;max-width:100%;padding:5px 22px 5px 8px;font-size:13px;border-radius:8px}
+#filtersRow{display:none;gap:8px;flex-wrap:wrap;align-items:center}
+#filtersRow.open{display:flex}
+th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 tr:last-child td{border-bottom:0}
 tr.detailrow td{background:var(--bg)}
-td .btnrow{gap:6px;flex-wrap:nowrap}
-.actionitem{display:flex;gap:12px;align-items:flex-start}
+td .btnrow{gap:6px;flex-wrap:wrap}
+th,td{padding:10px 8px}td select.compact{max-width:none;font-size:12.5px;padding:5px 4px 5px 5px}td.actions{white-space:nowrap}td.actions .btnrow{flex-wrap:nowrap;gap:3px}td.actions .small-btn{padding:6px 9px}td.actions .iconbtn{padding:6px}
+.actionitem{display:flex;gap:10px;align-items:flex-start}
 .actionitem .grow{flex:1;min-width:0}
 .actionitem.done .action-title{text-decoration:line-through;color:var(--dim)}
-.check{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.check{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--teal)}
 
 /* ---------- feed one-liners / tab pills ---------- */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 15px;font-weight:700}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tabs button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 11px;font-weight:700}
 .tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.roleline{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:0;cursor:pointer;flex-wrap:wrap}
-.roleline .who{flex:1;min-width:180px;font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.roleline{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;text-align:left;padding:0;cursor:pointer;flex-wrap:wrap}
+.roleline .who{flex:1;min-width:160px;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
 .roleline .loc{color:var(--dim)}
 .roleline .chev{color:var(--dim);flex:none}
 
 /* ---------- kit ---------- */
-.kitgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kitgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kitgrid .card{margin-bottom:0}
 pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;background:var(--bg);
-  border:1px solid var(--border);border-radius:12px;padding:14px;max-height:260px;overflow:auto;margin:12px 0}
-.progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:12px 0}
+  border:1px solid var(--border);border-radius:10px;padding:12px;max-height:220px;overflow:auto;margin:10px 0}
+.progress{height:9px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0}
 .progress>div{height:100%;background:var(--teal);border-radius:999px;transition:width .25s}
-.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.presets button{border:1px dashed var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;color:var(--teal)}
-.grouphead{font-size:15px;margin:22px 0 10px;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.presets button{border:1px dashed var(--border);background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:600;color:var(--teal)}
+.grouphead{font-size:13.5px;margin:19px 0 9px;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
 
 /* ---------- modal / toast ---------- */
-.overlay{position:fixed;inset:0;background:rgba(12,36,34,.5);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:50;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(12,36,34,.5);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;z-index:50;overflow-y:auto}
 .overlay.open{display:flex}
-.modal{background:var(--surface);border-radius:20px;padding:24px;width:100%;max-width:640px;margin:auto 0}
-.modal h2{margin:0 0 16px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.modal{background:var(--surface);border-radius:15px;padding:17px;width:100%;max-width:560px;margin:auto 0}
+.modal h2{margin:0 0 14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .formgrid .full{grid-column:1/-1}
-.formerr{display:none;background:#fef2f2;border:1px solid #fecaca;color:var(--danger);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+.formerr{display:none;background:#fef2f2;border:1px solid #fecaca;color:var(--danger);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-weight:600}
 .formerr.show{display:block}
-.tablewrap .pill{padding:4px 11px;font-size:14px}
-.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
-.checkline{display:flex;gap:10px;align-items:center;font-weight:600}
-.checkline input{width:20px;height:20px;accent-color:var(--teal)}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
-  padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
+.tablewrap .pill{padding:3px 9px;font-size:13px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px;flex-wrap:wrap}
+.checkline{display:flex;gap:9px;align-items:center;font-weight:600}
+.checkline input{width:18px;height:18px;accent-color:var(--teal)}
+#toast{position:fixed;left:50%;bottom:19px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+  padding:10px 15px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.howgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.howgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .howgrid .card{margin-bottom:0}
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .settings-grid .full{grid-column:1/-1}
 
-/* ---------- phone: fixed bottom nav, 5 tabs, no horizontal scroll ---------- */
-@media(max-width:760px){
-  .layout{flex-direction:column}
-  nav{width:auto;height:auto;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;
-    border-right:0;border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-  nav button{flex-direction:column;gap:3px;position:relative}
-  nav button .n{position:absolute;top:4px;right:10px;font-size:11px;margin:0}
-  nav .navitems{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-  nav button{padding:10px 2px;font-size:12.5px;text-align:center;border-radius:10px;margin:0;line-height:1.25}
-  main{padding:18px 14px 110px}
-  h1{font-size:25px}
-  .boxes{gap:8px}
-  .box{padding:12px 10px;border-radius:16px}
-  .box .tile{width:32px;height:32px;margin-bottom:8px}
-  .box .down{right:8px;top:18px}
-  .box b{font-size:23px}
-  .box .boxlabel{font-size:14px;line-height:1.2}
-  .cardhead{padding:14px 16px;gap:10px;flex-wrap:wrap}
-  .cardhead .title{flex-basis:calc(100% - 40px);font-size:17px}
-  .cardhead .pill{order:3}
-  .inproc .detail{padding:14px 16px 16px}
-  .topline{align-items:flex-start;flex-direction:column-reverse;gap:8px}
-  .tl .link{max-width:76px;text-align:right;padding:4px 0}
-  .roleline .loc{order:3;flex-basis:100%}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:4px 14px}.tabs button{white-space:nowrap;flex:none}
-  .box .sub{display:none}
-  .grid,.grid2,.kitgrid,.howgrid,.formgrid,.settings-grid{grid-template-columns:1fr}
-  .card{padding:16px}.card.inproc{padding:0}
-  .toolbar select{width:100%}
-  #toast{bottom:92px}
+/* ---------- table stacks earlier: 7 columns do not fit beside the rail ---------- */
+@media(max-width:1279px){
   table,thead,tbody,tr,td{display:block;width:100%}
   thead{display:none}
   tr{border-bottom:1px solid var(--border);padding:10px 0}
@@ -241,10 +223,45 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   td::before{content:attr(data-label);display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;
     font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
   td.nolabel::before{content:none}
-  td .btnrow{flex-wrap:wrap}
+  td.actions{white-space:normal}td.actions .btnrow{flex-wrap:wrap}
+}
+/* ---------- phone: fixed bottom nav, 5 tabs, no horizontal scroll ---------- */
+@media(max-width:760px){
+  body{font-size:14px}
+  .layout{flex-direction:column}
+  nav{width:auto;height:auto;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;
+    border-right:0;border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  nav button{flex-direction:column;gap:3px;position:relative}
+  nav button .n{position:absolute;top:4px;right:10px;font-size:11px;margin:0}
+  nav .navitems{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  nav button{padding:10px 2px;font-size:12.5px;text-align:center;border-radius:10px;margin:0;line-height:1.25}
+  main{padding:16px 12px 104px}
+  h1{font-size:20px}
+  .boxes{gap:8px}
+  .box{padding:11px 9px;border-radius:14px;min-height:100px}
+  .box .tile{width:30px;height:30px;margin-bottom:7px}
+  .box .down{right:8px;top:18px}
+  .box b{font-size:19px}
+  .box .boxlabel{font-size:13px;line-height:1.2}
+  .cardhead{padding:12px 14px;gap:9px;flex-wrap:wrap}
+  .cardhead .title{flex-basis:calc(100% - 40px);font-size:15px}
+  .cardhead .pill{order:3}
+  .inproc .detail{padding:12px 14px 14px}
+  .topline{align-items:flex-start;flex-direction:column-reverse;gap:8px}
+  .tl .link{max-width:76px;text-align:right;padding:4px 0}
+  .roleline .loc{order:3;flex-basis:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:4px 12px}.tabs button{white-space:nowrap;flex:none}
+  .box .sub{display:none}
+  .grid,.grid2,.kitgrid,.howgrid,.formgrid,.settings-grid{grid-template-columns:1fr}
+  .card{padding:14px}.card.inproc{padding:0}
+  .toolbar select{width:100%}
+  #toast{bottom:92px}
   .mailrow .btn{width:100%}
   .roleline .who{min-width:140px}
 }
+.collapsedcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-top:12px}.collapsedcard h2{margin:0}.collapsedcard>.row{flex-wrap:nowrap;align-items:flex-start}.collapsedcard>.row>div:first-child{flex:1;min-width:0}.collapsedcard .btnrow{margin-left:auto;flex:none;flex-wrap:nowrap}.showbtn{color:var(--teal);font-weight:800;background:none;border:0;margin-left:auto;flex:none;white-space:nowrap;padding:6px 0 6px 12px}.howcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-bottom:12px;line-height:1.6}.kitsearch{margin:19px 0;width:100%}.readycheck{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--dim)}
+input[type=file]{width:100%;padding:9px 10px;border:1px dashed var(--border);border-radius:10px;background:var(--bg)}
+audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:13px;margin:7px 0;overflow-wrap:anywhere}.recbox{border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:14px}.recbox .timer{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700}iframe.preview{width:100%;height:62vh;border:1px solid var(--border);border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -259,8 +276,8 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       <div class="row">
         <h1>Home</h1>
         <div class="btnrow">
-          <button class="btn" type="button" onclick="showPage('how')"><svg class="i"><use href="#i-help"/></svg>How to use</button>
-          <button class="btn primary" type="button" onclick="openAppForm()"><svg class="i"><use href="#i-plus"/></svg>Add a job</button>
+          <button class="btn" type="button" data-action="show-page" data-page="how"><svg class="i"><use href="#i-help"/></svg>How to use</button>
+          <button class="btn primary" type="button" data-action="open-app-form"><svg class="i"><use href="#i-plus"/></svg>Add a job</button>
         </div>
       </div>
 
@@ -268,7 +285,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
       <div class="mailrow">
         <div class="mail-main" id="mailText">Gmail or Outlook · Not synced yet</div>
-        <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
+        <button class="btn line" type="button" data-action="open-sync"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
       </div>
 
       <h2 id="sec-inprocess">In process<span class="n" id="n-inprocess"></span></h2>
@@ -277,32 +294,26 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
       <div class="row" style="margin-top:30px">
         <h2 id="sec-actions" style="margin:0">Take action<span class="n" id="n-actions"></span></h2>
-        <button class="btn small-btn" type="button" onclick="openActionForm()">Add action</button>
+        <button class="btn small-btn" type="button" data-action="open-action-form">Add action</button>
       </div>
       <div id="actions" style="margin-top:14px"></div>
 
-      <div class="row" style="margin-top:30px">
-        <h2 id="sec-all" style="margin:0">All applications<span class="n" id="n-all"></span></h2>
-        <button class="btn small-btn" type="button" id="allToggle" aria-expanded="false" onclick="toggleSection('all')">Show</button>
-      </div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-all">All applications<span class="n" id="n-all"></span></h2><p class="muted" id="allSub" style="margin:4px 0 0"></p></div><button class="showbtn" type="button" id="allToggle" aria-expanded="false" data-action="toggle-section" data-section="all">Show ↓</button></div></div>
       <div class="section-body" id="allSection" style="margin-top:14px">
         <div class="toolbar">
-          <input class="grow" type="text" id="search" placeholder="Search company or role…" aria-label="Search applications" oninput="renderAllApps()">
-          <select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
-          <select id="sourceFilter" aria-label="Filter by source" onchange="renderAllApps()"></select>
-          <select id="sortBy" aria-label="Sort applications" onchange="renderAllApps()"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
+          <input class="grow" type="text" id="search" placeholder="Search company, role, status, location, referral..." aria-label="Search applications" data-action="search-apps">
+          <button class="btn small-btn" type="button" id="filtersToggle" aria-expanded="false" data-action="toggle-filters">Filters ↓</button>
+          <span id="filtersRow"><select id="statusFilter" aria-label="Filter by status" data-action="render-all-apps"></select>
+          <select id="sourceFilter" aria-label="Filter by source" data-action="render-all-apps"></select>
+          <select id="referralFilter" aria-label="Filter by referral" data-action="render-all-apps"></select>
+          <button class="btn small-btn" type="button" id="clearFilters" data-action="clear-filters">Clear filters</button></span>
+          <select id="sortBy" aria-label="Sort applications" data-action="render-all-apps"><option value="new">Recently applied first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
         </div>
         <p class="muted small" id="allCount"></p>
         <div id="all"></div>
       </div>
 
-      <div class="row" style="margin-top:30px">
-        <h2 id="sec-notes" style="margin:0">Interview notes</h2>
-        <div class="btnrow">
-          <button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button>
-          <button class="btn small-btn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show</button>
-        </div>
-      </div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes,<span class="needs-files"> recordings,</span> transcripts and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" data-action="open-note-form">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" data-action="toggle-section" data-section="notes">Show ↓</button></div></div></div>
       <div class="section-body" id="notesSection" style="margin-top:14px">
         <div id="interviewNotes"></div>
       </div>
@@ -312,42 +323,42 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
     <section class="page" id="page-feed">
       <div class="row">
         <h1>Roles worth your next move</h1>
-        <button class="btn" type="button" onclick="openFeedForm()">Add a role</button>
+        <button class="btn" type="button" data-action="open-feed-form">Add a role</button>
       </div>
       <div class="scanline">
-        <button class="btn primary round" type="button" onclick="openScan()">Scan for new roles now</button>
+        <button class="btn primary round" type="button" data-action="open-scan">Scan for new roles now</button>
         <span class="muted" id="scanStatus"></span>
       </div>
       <details><summary>What the last scan checked and rejected</summary><p class="muted" id="scanNotes" style="white-space:pre-wrap"></p></details>
       <div class="tabs" id="feedTabs" role="tablist"></div>
       <div id="feedTools">
         <p class="muted">Score = profile match: <b style="color:var(--green)">70+ Strong</b> · <b style="color:var(--gold)">60–69 Medium</b> · under 60 Weak (archive). <b style="color:var(--green)">✓</b> verified employer page &amp; fresh · <b style="color:var(--gold)">!</b> proof pending — verify before applying.</p>
-        <div class="feedbar"><input type="search" id="feedSearch" placeholder="Search company, role, city…" aria-label="Search feed" oninput="renderFeedList()"><div class="tabs" id="fitFilters" style="margin:0;padding:0"></div></div>
+        <div class="feedbar"><input type="search" id="feedSearch" placeholder="Search company, role, city…" aria-label="Search feed" data-action="search-feed"><div class="tabs" id="fitFilters" style="margin:0;padding:0"></div></div>
       </div>
       <div id="feedList"></div>
     </section>
 
     <!-- ================= KIT ================= -->
     <section class="page" id="page-kit">
-      <h1>Kit</h1>
-      <div id="kitReady" style="margin-top:16px"></div>
+      <div class="row"><div><h1>Kit</h1><p class="muted">Résumé versions and standard answers, ready to paste.</p></div><button class="btn primary" type="button" data-action="open-kit-form" data-kind="answer">+ Add answer</button></div>
+      <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" data-action="search-kit">
 
       <div class="row" style="margin-top:26px">
-        <h2 style="margin:0">Résumés</h2>
-        <button class="btn small-btn" type="button" onclick="openKitForm('resume')">Add résumé</button>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. <span class="needs-files">Upload a PDF, DOC, DOCX, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text below it.</span> Keep the text here so you can copy it in one tap, and note which version you sent with each job.</p></div>
+        <button class="btn primary small-btn" type="button" data-action="open-kit-form" data-kind="resume">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
 
       <div class="row" style="margin-top:30px">
         <h2 style="margin:0">Workday</h2>
-        <button class="btn small-btn" type="button" onclick="openKitForm('workday')">Add Workday text</button>
+        <button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="workday">Add Workday text</button>
       </div>
       <p class="muted small">Role descriptions and history text Workday asks you to paste, kept ready to copy.</p>
       <div id="kitWorkday" style="margin-top:14px"></div>
 
       <div class="row" style="margin-top:30px">
         <h2 style="margin:0">Saved answers</h2>
-        <button class="btn small-btn" type="button" onclick="openKitForm('answer')">Add answer</button>
+        <button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="answer">Add answer</button>
       </div>
       <p class="muted small">Start from a preset heading, or add your own. Answers are grouped below.</p>
       <div class="presets" id="kitPresets"></div>
@@ -356,135 +367,80 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
     <!-- ================= HOW TO USE ================= -->
     <section class="page" id="page-how">
-      <h1>How to use</h1>
-      <div class="howgrid" style="margin-top:18px">
-        <div class="card">
-          <h3>The five sections</h3>
-          <ul class="plainlist">
-            <li><b>Home</b> — your tracker: In process, Take action, All applications, Interview notes.</li>
-            <li><b>Feed</b> — roles worth your next move: Shortlist, Pursuing, Archive, Already applied/excluded, Profile &amp; resumes.</li>
-            <li><b>Kit</b> — résumés (one default), Workday text and saved answers, ready to copy.</li>
-            <li><b>How to use</b> — this page.</li>
-            <li><b>Settings</b> — your email choice and profile.</li>
-          </ul>
-          <p class="muted">On your phone the five sections sit in the bottom bar.</p>
-        </div>
-        <div class="card">
-          <h3>Three ways jobs get in</h3>
-          <ul class="plainlist">
-            <li><b>Gmail or Outlook sync</b> — ask Muse to import (see below).</li>
-            <li><b>Paste a link</b> — give Muse a job link and ask it to add and score the role.</li>
-            <li><b>Add manually</b> — use <b>Add a job</b> on Home and fill the form.</li>
-          </ul>
-          <p class="muted">One row per company + role. Adding the same company and role twice is refused.</p>
-        </div>
-        <div class="card">
-          <h3>Gmail or Outlook sync</h3>
-          <p>Sync is done by Muse, not by this page. Tap <b>Sync now</b> on Home and send Muse the message it gives you. Access is <b>read-only</b> and for <b>job-application email only</b> — Muse never sends, edits, labels, archives or deletes your mail.</p>
-          <p>First import covers the last <b>30 days</b> (ask for 60 or 90 if you applied earlier). After that, each sync covers the time since the last one. Muse clubs emails into one row per company + role and reports what was added, updated, needs action, was ignored, or needs your confirmation.</p>
-        </div>
-        <div class="card">
-          <h3>Feed scan</h3>
-          <p>Tap <b>Scan for new roles now</b> on Feed and send Muse the message it gives you. Muse looks on employer career pages and public job boards — never by scraping LinkedIn — scores each role against your profile, and fills the Shortlist.</p>
-          <p>Scores: <b>70+ Strong fit</b>, <b>60–69 Medium fit</b>, under 60 goes to Archive. ✓ means verified live on the employer page; ! means proof is still pending. Roles you have already applied to never stay in the Shortlist.</p>
-          <p><b>Daily scan:</b> it is off until you ask. In Settings pick a time, tap <b>Set up daily scan</b> and send Muse the message. Tick the box once Muse confirms. Muse then runs the email sync + feed scan once a day and reports only changes and new Take action items.</p>
-        </div>
-        <div class="card">
-          <h3>Getting started</h3>
-          <ul class="plainlist">
-            <li>In <b>Settings</b>, pick Gmail or Outlook, then fill your profile: name, email, country, experience, what roles you want.</li>
-            <li>Tap <b>Sync now</b> on Home to import your applications.</li>
-            <li>Add your résumés, Workday text and standard answers in <b>Kit</b>; mark one résumé as default.</li>
-            <li>Tap <b>Scan for new roles now</b> on Feed for roles that fit.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Keeping it true</h3>
-          <p>If an application closed without an email update, mark it closed manually — set its status to Rejected. The seven statuses are Saved, Applied, Screening, Interviewing, Outcome awaited, Offer and Rejected. In process shows Screening, Interviewing, Outcome awaited and Offer.</p>
-          <p>This tracker starts empty and holds only what you or Muse add. Interview notes are blank until you write them. Nothing here is shared unless you share it.</p>
-          <p><button class="btn primary" type="button" onclick="showPage('home')">Open Home</button></p>
-        </div>
-      </div>
+      <div class="row"><h1>How to use</h1><button class="btn" type="button" data-action="show-page" data-page="home"><svg class="i"><use href="#i-home"/></svg>Open Home</button></div>
+      <div style="margin-top:22px"><div class="howcard">
+        <p><b>Home</b> is your tracker: roles in process, what needs you under Take action, and every application below.</p>
+        <p><b>Feed</b> is your Opportunity Radar: Strong and Medium fit roles ranked by score, with pursuing, archive and the already-applied registry. Marking a role applied there adds it to your tracker.</p>
+        <p><b>Kit</b> holds your résumé versions and standard answers, ready to paste.</p>
+        <p><b>Settings</b> holds your name, email, country, experience and target roles, plus Gmail or Outlook sync. Feed search settings, the daily scan and your Feed résumé version live in <b>Feed → Profile &amp; resumes</b>.</p>
+        <p><b>Gmail or Outlook</b> keeps Home current: the first sync covers the last <b>60 days (recommended)</b> — or pick 30 days for a quicker start, or 90 days to catch older applications, every email about one company + role is clubbed into a single row, people and ATS senders (Greenhouse, Workday, foundit) are never treated as companies, and an application closed without an email must be marked closed manually. <span id="howDailyRefresh">After that, sync again whenever you like — or set up a daily scan in Feed → Profile &amp; resumes.</span></p>
+      </div><div class="howcard">
+        <h2 style="margin-top:0">Sync Gmail or Outlook again</h2>
+        <p><b>First sync: pick 30, 60 or 90 days — 60 is recommended.</b> It gives enough context to club interview rounds and name roles correctly. 30 days is quicker; 90 days catches older applications, which are more likely to be stale or already closed.</p>
+        <p><b>One row per company + role.</b> Confirmations, referrals, replies, invites and rejections about the same application are clubbed into that single row — never repeated rows.</p>
+        <p><b>People and ATS senders are never companies.</b> A recruiter's name becomes the contact; Greenhouse, Workday, foundit and similar senders are read through to the real employer.</p>
+        <p><b>Closed without an email?</b> If an application closed but no email said so, sync can't know — mark it closed (Rejected) manually.</p>
+        <p id="howDailyState"><b>Daily scan is off.</b> Nothing runs automatically until you set it up in Feed → Profile &amp; resumes (below). A manual sync simply covers the time since your last sync.</p>
+        <p><button class="btn primary" type="button" data-action="open-sync"><svg class="i"><use href="#i-mail"/></svg>Sync Gmail or Outlook now</button></p>
+      </div><div class="howcard">
+        <h2 style="margin-top:0">Add a job by link, or manually</h2>
+        <p><b>Paste a link:</b> on Home, tap <b>Add a job</b>, paste the job posting into <b>Job link</b>, add the company and role, and save. The link stays on the row so you can reopen the posting, and the source is set to Pasted link.</p>
+        <p><b>Add manually:</b> tap <b>Add a job</b> and fill in what you know — no link needed. You can add or change the Job link later with <b>Edit</b>.</p>
+        <h2>Set up the daily scan</h2>
+        <p id="howDailySetup">In <b>Feed → Profile &amp; resumes</b>, choose a morning time, tap <b>Set up daily scan</b>, and send Muse the message it gives you. Tick “Muse has set up my daily scan” only once Muse confirms the daily job exists.</p>
+        <p><button class="btn" type="button" data-action="open-feed-profile">Open Feed profile</button></p>
+      </div></div>
     </section>
 
     <!-- ================= SETTINGS ================= -->
     <section class="page" id="page-settings">
       <h1>Settings</h1>
-
       <div class="card" style="margin-top:18px">
-        <h3>Email</h3>
-        <div class="mailrow" style="border:0;padding:6px 0 14px">
+        <div class="mailrow" style="border:0;padding:0">
           <div class="mail-main" id="settingsMailMain">Gmail or Outlook · Not synced yet</div>
-          <button class="btn line" type="button" onclick="openSync()"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
-        </div>
-        <div class="settings-grid">
-          <label class="field"><span class="k">Email to import from</span>
-            <select id="set-emailProvider">
-              <option value="">Not chosen yet</option>
-              <option value="gmail">Gmail</option>
-              <option value="outlook">Outlook</option>
-              <option value="none">None — I'll add jobs myself</option>
-            </select>
-          </label>
-          <label class="field"><span class="k">Last synced</span><input type="text" id="set-lastSynced" placeholder="Not synced yet"></label>
+          <button class="btn line" type="button" data-action="open-sync"><svg class="i"><use href="#i-sync"/></svg>Sync now</button>
         </div>
       </div>
-
-      <div class="card">
-        <h3>Daily scan</h3>
-        <div class="settings-grid">
-          <label class="checkline"><input type="checkbox" id="set-dailyScan"> Muse has set up my daily scan</label>
-          <label class="field"><span class="k">Around</span><input type="time" id="set-dailyScanTime" value="08:00"></label>
-          <label class="field"><span class="k">Last scan</span><input type="text" id="set-lastScan" placeholder="Not scanned yet"></label>
-        </div>
-        <p class="muted small">Once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.</p>
-        <p><button class="btn ink" type="button" onclick="openDailyScan()">Set up daily scan</button></p>
-      </div>
-
       <div class="card">
         <h3>Profile</h3>
-        <p class="muted small">Used to score Feed roles and tailor applications. Nothing is pre-filled.</p>
         <div class="settings-grid">
           <label class="field"><span class="k">Name</span><input type="text" id="set-name" autocomplete="name"></label>
           <label class="field"><span class="k">Email</span><input type="email" id="set-email" autocomplete="email" placeholder="you@example.com"></label>
           <label class="field"><span class="k">Country</span><input type="text" id="set-country" placeholder="Your country"></label>
           <label class="field"><span class="k">Experience</span><input type="text" id="set-experience" placeholder="e.g. years and field"></label>
           <label class="field full"><span class="k">What roles are you looking for?</span><input type="text" id="set-targetRoles" placeholder="e.g. job titles you want"></label>
-          <label class="field full"><span class="k">Locations</span><input type="text" id="set-locations" placeholder="e.g. cities, or Remote"></label>
-          <label class="field"><span class="k">Pay floor</span><input type="text" id="set-payFloor" placeholder="Your minimum pay"></label>
-          <label class="field"><span class="k">Notice period</span><input type="text" id="set-notice" placeholder="e.g. 30 days"></label>
-          <label class="field full"><span class="k">Hard no's</span><input type="text" id="set-hardNos" placeholder="e.g. No sales quota roles"></label>
+        </div>
+        <div class="btnrow" style="margin-top:18px">
+          <button class="btn primary" type="button" data-action="save-settings">Save</button>
+          <span class="muted small" id="settingsSaved"></span>
         </div>
       </div>
       <div class="card">
         <h3>Backup</h3>
-        <p class="muted small">Copies everything in this tracker as text. Keep it somewhere private: it includes your applications and notes.</p>
-        <p><button class="btn" type="button" onclick="copyText(JSON.stringify(state), 'Backup copied')">Copy a backup</button></p>
-      </div>
-      <div class="btnrow">
-        <button class="btn primary" type="button" onclick="saveSettings()">Save settings</button>
-        <span class="muted small" id="settingsSaved"></span>
+        <p class="muted">Copy a backup of your tracker data — applications, actions, notes and transcripts, feed, Kit text and settings.<span class="needs-files"> <b>Uploaded files and recordings are not included.</b> Download those from Kit, Feed or the interview note if you want copies.</span></p>
+        <div class="btnrow"><button class="btn" type="button" data-action="copy-backup">Copy a backup</button></div>
       </div>
     </section>
   </main>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-kit" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.4 2.4 0 1 1 3.4 2.6c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2.5h10V19H3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.5 6M20 5v6h-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M7 9l5-5 5 5"/></symbol><symbol id="i-vee" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-wedge" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></symbol><symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol></svg>
 
+<div id="saveBar" role="status" hidden><span id="saveBarText"></span><button class="btn small-btn" type="button" id="saveBarBtn" data-action="save-bar">Try now</button></div>
 <div class="overlay" id="askBox" role="alertdialog" aria-modal="true" aria-labelledby="askText" style="z-index:55">
   <div class="modal" style="max-width:440px">
     <p id="askText" style="font-size:17px"></p>
-    <div class="modal-actions"><button class="btn" type="button" id="askNo">Go back</button><button class="btn primary" type="button" id="askYes"></button></div>
+    <div class="modal-actions"><button class="btn" type="button" id="askNo" data-action="ask-no">Go back</button><button class="btn primary" type="button" id="askYes" data-action="ask-yes"></button></div>
   </div>
 </div>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="overlay" id="overlay" data-action="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <h2 id="modalTitle"></h2>
     <div class="formerr" id="formErr"></div>
-    <form id="modalForm" novalidate>
+    <form id="modalForm" data-action="modal-submit" novalidate>
       <div id="modalBody"></div>
       <div class="modal-actions">
-        <button class="btn" type="button" onclick="tryClose()">Cancel</button>
+        <button class="btn" type="button" data-action="try-close">Cancel</button>
         <button class="btn primary" type="submit" id="modalSubmit">Save</button>
       </div>
     </form>
@@ -495,13 +451,24 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 <script>
 "use strict";
 /* TrackToHired — single-file recreation. Starts EMPTY: no personal or sample data.
-   Persistence: localStorage key "tth_v11" for the standalone file.
-   NOTE FOR THE INSTALLER: when Muse hosts this as a Space, wire this same
-   state object to Space storage instead of localStorage (load on start, save
-   on every change) so the tracker survives across devices. Keep the shape. */
+   Architecture: one delegated event handler (data-action attributes, zero
+   inline handlers), bound before the first render; each render section is
+   isolated in its own try/catch so one bad row cannot kill the page.
+   Persistence (standalone file): tracker state in localStorage key "tth_v11";
+   uploaded files and recording audio in IndexedDB (see FileStore below).
+   state NEVER holds file/audio contents — only a small reference
+   {ref,name,type,size,uploadedAt} per file. One shared ~5 MB browser store
+   cannot hold the promised 10 MB / 15 MB files; that is why they are separate.
+   NOTE FOR THE INSTALLER (Muse Space): wire load()/save() to the Space's own
+   storage AND replace FileStore.put/get/remove with the Space's own file
+   storage (a separate files table/store in the Space, chunked upload if one
+   request cannot carry 10–15 MB) so files survive across devices. Keep the
+   state shape and the ref-only rule. If the Space storage cannot really hold
+   a 10 MB résumé / 15 MB recording, lower RESUME_MAX_MB / AUDIO_MAX_MB (and
+   every label) to the real limit instead of promising more. See INSTALL.md. */
 const STORE_KEY = "tth_v11";
 const STATUSES = ["Saved","Applied","Screening","Interviewing","Outcome awaited","Offer","Rejected"];
-const REFERRALS = ["Referral","Direct application","Looking for referral"];
+const REFERRALS = ["Not set","Referral","Direct application","Looking for referral"];
 const SOURCES = ["From email","Curated feed","Pasted link","Added manually"];
 const IN_PROCESS = ["Screening","Interviewing","Outcome awaited","Offer"];
 const IN_PROCESS_ORDER = ["Offer","Interviewing","Outcome awaited","Screening"];
@@ -510,13 +477,14 @@ const FEED_SECTIONS = ["Shortlist","Pursuing","Archive","Already applied/exclude
 const PAGES = [["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"],["settings","Settings"]];
 
 const emptyState = () => ({
-  apps: [],        // {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
+  apps: [],        // {id,company,role,location,link,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
   actions: [],     // {id,kind,title,detail,due,done,createdAt}
-  notes: [],       // interview notes {id,appId,title,date,body}
+  notes: [],       // interview notes {id,appId,title,date,body,transcript,prepBrief,audio:{ref,name,type,size,duration}|null} — audio bytes live in FileStore, never in state
   feed: [],        // {id,company,role,location,score,section,link,why,risks,resumeVersion,postedDate,verified,archiveReason}
-  kitResumes: [],  // {id,title,content,isDefault}
+  kitResumes: [],  // {id,title,content,isDefault,file:{ref,name,type,size,uploadedAt}|null} — file bytes live in FileStore, never in state
   kitWorkday: [],  // {id,title,content} Workday role descriptions
   kitAnswers: [],  // {id,title,group,content}
+  feedResume: null, // Feed Profile résumé version, stored separately from Kit: {ref,name,type,size,uploadedAt} | null — bytes in FileStore
   settings: {name:"",email:"",country:"",experience:"",targetRoles:"",locations:"",payFloor:"",notice:"",hardNos:"",emailProvider:"",lastSynced:"",dailyScan:false,dailyScanTime:"08:00",lastScan:"",lastScanNotes:""}
 });
 let state = load();
@@ -529,12 +497,33 @@ const ANSWER_GROUPS = ["About me","Why this role","Why this company","Why move",
 let modalHandler = null;
 let modalStart = "";
 let fitFilter = "All";
+function setFitFilter(k){ fitFilter = k; renderFeedList(); }
+function downloadFeedResume(){ if(state.feedResume) downloadFile(state.feedResume); }
 const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };
 const dotClass = s => String(s).split(" ")[0];
 const pill = s => `<span class="pill"><span class="dot ${esc(dotClass(s))}"></span>${esc(s)}</span>`;
 function logHistory(a, text){ (a.history = a.history || []).unshift({at: today(), text}); }
 
+function normalizeReferral(v){ return v === "Direct" ? "Direct application" : REFERRALS.includes(v) ? v : "Not set"; }
+// One referral list and one job-link field everywhere, however the data arrived.
+let saveWarned = false;
+function warnNotSaved(){
+  if(saveWarned) return; saveWarned = true;
+  toast("Not saved — storage is full or blocked here, so that change was undone. Free up space, then try again.");
+}
+function normalizeApps(){
+  const snap = JSON.stringify(state);
+  let changed = false;
+  for(const a of state.apps){
+    const r = normalizeReferral(a.referral);
+    if(a.referral !== r){ a.referral = r; changed = true; }
+    if(!a.link && a.postingUrl){ a.link = a.postingUrl; changed = true; }
+    if("postingUrl" in a){ delete a.postingUrl; changed = true; }
+  }
+  if(changed && !save()){ state = JSON.parse(snap); warnNotSaved(); return false; }
+  return changed;
+}
 function load(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
@@ -543,13 +532,74 @@ function load(){
     const base = emptyState();
     for(const k of Object.keys(base)){
       if(k === "settings") base.settings = Object.assign(base.settings, parsed.settings || {});
+      else if(k === "feedResume") base.feedResume = parsed.feedResume && typeof parsed.feedResume === "object" ? parsed.feedResume : null;
       else if(Array.isArray(parsed[k])) base[k] = parsed[k];
+    }
+    for(const a of base.apps){
+      a.referral = normalizeReferral(a.referral);
+      if(!a.link && a.postingUrl) a.link = a.postingUrl;
+      delete a.postingUrl;
     }
     return base;
   }catch(e){ return emptyState(); }
 }
+/* INSTALLER: if the Space saves over the network, set SPACE_SAVE and change nothing else here:
+     const SPACE_SAVE = async (json) => { ...store json; throw if it was refused... };
+   Throw an error whose .code is "stale" when the stored copy is newer than the one this page
+   loaded (for example Muse has just imported emails). The page then stops saving and asks for a reload.
+   Saves go one at a time and only the latest is sent, so older data never lands on newer data. */
+const SPACE_SAVE = null;
+const SAVE_RETRY_MS = 5000;
+let saveQueue = null, saveBusy = false, saveStale = false, saveRetryTimer = null, saveSlowTimer = null;
+function saveBar(text, button){
+  document.getElementById("saveBar").hidden = !text;
+  document.getElementById("saveBarText").textContent = text || "";
+  const b = document.getElementById("saveBarBtn"); b.textContent = button || ""; b.hidden = !button;
+}
+function saveBarAction(){ if(saveStale) location.reload(); else pumpSave(); }
+async function pumpSave(){
+  if(saveBusy || saveStale || saveQueue === null) return;
+  clearTimeout(saveRetryTimer); saveBusy = true;
+  saveSlowTimer = setTimeout(() => saveBar("Not saved yet. Still saving, so keep this page open."), 1500);
+  try{
+    while(saveQueue !== null){
+      const json = saveQueue; saveQueue = null;
+      try{ await SPACE_SAVE(json); }
+      catch(e){ if(saveQueue === null) saveQueue = json; throw e; } // a newer change waiting wins
+    }
+    saveBar("");
+  }catch(e){
+    if(e && e.code === "stale"){
+      saveStale = true;
+      saveBar("Your last change was not saved: this tracker was updated somewhere else. Reload, then make it again.", "Reload");
+    }else{
+      saveBar("Not saved yet. Keep this page open while it tries again.", "Try now");
+      saveRetryTimer = setTimeout(pumpSave, SAVE_RETRY_MS);
+    }
+  }finally{ clearTimeout(saveSlowTimer); saveBusy = false; }
+}
+window.addEventListener("beforeunload", ev => { if(!saveStale && (saveBusy || saveQueue !== null)){ ev.preventDefault(); ev.returnValue = ""; } });
 function save(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){ /* storage full/blocked: keep working in-memory */ }
+  if(SPACE_SAVE){
+    if(saveStale) return false;
+    saveQueue = JSON.stringify(state); pumpSave(); return true;
+  }
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
+  catch(e){ return false; /* storage full/blocked: EVERY caller must check this, undo, and say it was not saved */ }
+}
+/* Checked-save helpers. Pattern for every mutation:
+   const snap = snapshotState(); ...mutate...;
+   if(!commitState(snap)){ notSaved(true/false); return; }  // form stays open / UI re-rendered from restored state
+   Never toast "saved" before commitState returns true. */
+const snapshotState = () => JSON.stringify(state);
+function commitState(snap){
+  if(save()) return true;
+  state = JSON.parse(snap); // undo the change: what is on screen must match what is stored
+  return false;
+}
+function notSaved(inForm, extra){
+  const msg = "Not saved — storage is full or blocked here, so nothing was changed. Free up space (for example remove a large file or recording), then try again." + (extra ? " " + extra : "");
+  if(inForm) formError(msg); else toast(msg);
 }
 const uid = () => "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -558,6 +608,136 @@ const byId = (list,id) => list.find(x => x.id === id);
 function safeUrl(u){
   const s = String(u ?? "").trim();
   return /^https?:\/\/[^\s]+$/i.test(s) ? s : "";
+}
+const MB = 1024 * 1024;
+const fmtSize = n => !n ? "" : n < MB ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / MB).toFixed(1) + " MB";
+const fileExt = name => String(name || "").split(".").pop().toLowerCase();
+function checkFile(file, exts, maxMB, label){
+  if(!file || !file.size) return `Choose a ${label} file first.`;
+  if(exts && !exts.includes(fileExt(file.name))) return `${label} must be ${exts.map(e => e.toUpperCase()).join(", ")}.`;
+  if(file.size > maxMB * MB) return `${label} is ${fmtSize(file.size)} — the limit is ${maxMB} MB.`;
+  return "";
+}
+const readAs = (file, how) => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.addEventListener("load", () => resolve(r.result));
+  r.addEventListener("error", () => reject(new Error("read failed")));
+  how === "text" ? r.readAsText(file) : r.readAsDataURL(file);
+});
+/* ---- file/audio storage, separate from state ----
+   Standalone page: IndexedDB. Its quota is browser/device dependent — usually
+   far larger than localStorage, but never guaranteed; a put can still fail,
+   and every caller must then say so and keep/offer the file, never drop it.
+   INSTALLER: replace these three functions with the Space's file storage. */
+/* INSTALLER: leave these on only if the matching check in INSTALL.md step 5 passed
+   in this Space. Off hides the buttons and the wording; pasted text and typed notes
+   still work, and files already stored can still be opened. */
+const FILES_ON = true;       // résumé files and audio upload
+const RECORDING_ON = true;   // microphone recording (also needs FILES_ON)
+document.documentElement.classList.toggle("files-off", !FILES_ON);
+document.documentElement.classList.toggle("rec-off", !FILES_ON || !RECORDING_ON);
+const RESUME_MAX_MB = 10, AUDIO_MAX_MB = 15;
+const RECORD_BITRATE = 32000; // 32 kbps speech: ~4 KB/s, so 15 MB is about an hour, not 17 minutes
+const RECORD_MAX_SECONDS = Math.floor(AUDIO_MAX_MB * MB * 8 / RECORD_BITRATE * 0.92);
+function idbOpen(){
+  return new Promise((resolve, reject) => {
+    if(!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+    const r = indexedDB.open("tth_files_v1", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files");
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+async function idbTx(mode, run){
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("files", mode);
+    const req = run(tx.objectStore("files"));
+    tx.oncomplete = () => resolve(req ? req.result : undefined);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("storage aborted"));
+  });
+}
+const FileStore = {
+  put: (ref, blob) => idbTx("readwrite", s => s.put(blob, ref)),
+  get: ref => idbTx("readonly", s => s.get(ref)),
+  remove: ref => idbTx("readwrite", s => s.delete(ref))
+};
+const fileCache = new Map();   // ref -> object URL (bytes stay in FileStore)
+const filePending = new Set(), fileMissing = new Set();
+function fileUrl(rec){
+  if(!rec) return "";
+  if(rec.url) return rec.url;                       // unsaved draft recording/upload
+  if(String(rec.dataUrl || "").startsWith("data:")) return rec.dataUrl; // legacy, pre-separation
+  return rec.ref ? (fileCache.get(rec.ref) || "") : "";
+}
+async function resolveFile(rec){
+  const have = fileUrl(rec);
+  if(have || !rec || !rec.ref) return have;
+  try{
+    const blob = await FileStore.get(rec.ref);
+    if(blob){ const url = URL.createObjectURL(blob); fileCache.set(rec.ref, url); fileMissing.delete(rec.ref); return url; }
+    fileMissing.add(rec.ref);
+  }catch(e){ fileMissing.add(rec.ref); }
+  return "";
+}
+function allFileRecords(){
+  const recs = [];
+  for(const r of state.kitResumes) if(r.file) recs.push(r.file);
+  if(state.feedResume) recs.push(state.feedResume);
+  for(const n of state.notes) if(n.audio) recs.push(n.audio);
+  return recs;
+}
+function hydrateFiles(){
+  const todo = allFileRecords().filter(r => r.ref && !fileCache.has(r.ref) && !filePending.has(r.ref) && !fileMissing.has(r.ref));
+  if(!todo.length) return;
+  todo.forEach(r => filePending.add(r.ref));
+  Promise.all(todo.map(r => resolveFile(r))).then(urls => {
+    todo.forEach(r => filePending.delete(r.ref));
+    if(urls.some(Boolean)) renderAll(); // now previews/players have real URLs
+  });
+}
+/* Older versions kept dataUrls inside state (the ~5 MB trap). Move those bytes
+   into FileStore and keep only the ref; if anything fails, keep the legacy
+   copy exactly as it was — migration must never lose a file. */
+async function migrateLegacyFiles(){
+  const legacy = allFileRecords().filter(r => String(r.dataUrl || "").startsWith("data:"));
+  if(!legacy.length) return;
+  const snap = snapshotState(), putRefs = [];
+  try{
+    for(const rec of legacy){
+      const comma = rec.dataUrl.indexOf(",");
+      const bin = atob(rec.dataUrl.slice(comma + 1));
+      const bytes = new Uint8Array(bin.length);
+      for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], {type: rec.type || "application/octet-stream"});
+      rec.ref = rec.ref || uid();
+      await FileStore.put(rec.ref, blob); putRefs.push(rec.ref);
+      fileCache.set(rec.ref, URL.createObjectURL(blob));
+      delete rec.dataUrl;
+    }
+    if(!commitState(snap)) throw new Error("state save failed");
+    renderAll();
+  }catch(e){
+    state = JSON.parse(snap);
+    for(const ref of putRefs){ try{ await FileStore.remove(ref); }catch(_){} fileCache.delete(ref); }
+  }
+}
+async function storeBlob(blob, name, type, extra){
+  const ref = uid();
+  await FileStore.put(ref, blob); // throws if storage is full/blocked: caller keeps the file and says so
+  fileCache.set(ref, URL.createObjectURL(blob));
+  return Object.assign({ref, name, type: type || blob.type || "", size: blob.size, uploadedAt: today()}, extra || {});
+}
+async function removeStoredFile(rec){
+  if(rec && rec.ref){ try{ await FileStore.remove(rec.ref); }catch(e){} fileCache.delete(rec.ref); }
+}
+async function downloadFile(rec){
+  const url = rec ? await resolveFile(rec) : "";
+  if(!url) return toast("That file could not be found in storage, so there is nothing to download.");
+  const a = document.createElement("a");
+  a.href = url; a.download = rec.name || "download";
+  document.body.appendChild(a); a.click(); a.remove();
 }
 function fmtDate(d){
   if(!d) return "—";
@@ -599,15 +779,17 @@ function showPage(id){
   window.scrollTo({top:0});
 }
 const sectionOpen = {all:false, notes:false};
+let selectedHub = "sec-inprocess";
 function setSection(name, open){
   sectionOpen[name] = open;
   document.getElementById(name + "Section").classList.toggle("open", open);
   const btn = document.getElementById(name + "Toggle");
-  btn.textContent = open ? "Hide" : "Show";
+  btn.textContent = open ? "Hide ↑" : "Show ↓";
   btn.setAttribute("aria-expanded", String(open));
 }
 function toggleSection(name){ setSection(name, !sectionOpen[name]); }
 function scrollToSection(id){
+  selectedHub = id; renderBoxes();
   showPage("home");
   if(id === "sec-all") setSection("all", true);
   if(id === "sec-notes") setSection("notes", true);
@@ -637,82 +819,94 @@ function openModal(title, bodyHtml, submitLabel, handler){
   const first = document.querySelector("#modalBody input, #modalBody textarea, #modalBody select");
   if(first) first.focus();
 }
-function formText(){ return JSON.stringify([...new FormData(document.getElementById("modalForm"))]); }
+function formText(){ return JSON.stringify([...new FormData(document.getElementById("modalForm"))].map(([k,v]) => v instanceof File ? [k, v.name, v.size] : [k, v])); }
 function closeModal(){
+  stopNoteRecorder(true);
   document.getElementById("overlay").classList.remove("open");
   modalHandler = null;
 }
+function isRecording(){ return !!(mediaRecorder && mediaRecorder.state !== "inactive"); }
 function tryClose(){
-  if(modalHandler && formText() !== modalStart) ask("Close without saving? What you typed will be lost.", "Close", closeModal);
+  if(isRecording())
+    return ask("You're still recording. Close now and throw away this recording?", "Close and discard", closeModal);
+  if(modalHandler && (formText() !== modalStart || noteAudioChanged()))
+    ask("Close without saving? What you typed or recorded will be lost.", "Close", closeModal);
   else closeModal();
 }
-// In-page question. Browser confirm() boxes can be blocked where this is hosted.
+// In-page question (askBox). Browser pop-up boxes can be blocked where this
+// is hosted, so deletes and unsaved-form closes ask here instead. The Yes
+// callback waits in pendingAsk; the delegated click handler runs it.
+let pendingAsk = null;
 function ask(text, yes, onYes){
   const box = document.getElementById("askBox");
   document.getElementById("askText").textContent = text;
-  const y = document.getElementById("askYes");
-  y.textContent = yes;
-  y.onclick = () => { box.classList.remove("open"); onYes(); };
-  document.getElementById("askNo").onclick = () => box.classList.remove("open");
+  document.getElementById("askYes").textContent = yes;
+  pendingAsk = onYes;
   box.classList.add("open"); document.getElementById("askNo").focus();
+}
+function answerAsk(yes){
+  document.getElementById("askBox").classList.remove("open");
+  const onYes = pendingAsk; pendingAsk = null;
+  if(yes && onYes) onYes();
 }
 function formError(msg){
   const e = document.getElementById("formErr");
   e.textContent = msg; e.classList.add("show");
   e.scrollIntoView({block:"nearest"});
 }
-document.getElementById("modalForm").addEventListener("submit", ev => {
+function submitModal(ev){
   ev.preventDefault();
   if(!modalHandler) return;
   const data = {};
   new FormData(ev.target).forEach((v,k) => { data[k] = typeof v === "string" ? v.trim() : v; });
+  ev.target.querySelectorAll('input[type="file"][name]').forEach(el => { data[el.name] = el.files && el.files[0] ? el.files[0] : null; });
   modalHandler(data);
-});
-document.getElementById("overlay").addEventListener("click", ev => {
-  if(ev.target.id === "overlay") tryClose();
-});
-document.addEventListener("keydown", ev => { if(ev.key !== "Escape") return;
+}
+function escapeKey(){
   const box = document.getElementById("askBox");
-  if(box.classList.contains("open")) box.classList.remove("open");
-  else if(document.getElementById("overlay").classList.contains("open")) tryClose(); });
+  if(box.classList.contains("open")) answerAsk(false);
+  else if(document.getElementById("overlay").classList.contains("open")) tryClose();
+}
 
 /* ---------------- sync (asks Muse; page cannot read email) ---------------- */
 function providerLabel(){
   const p = state.settings.emailProvider;
   return p === "outlook" ? "Outlook" : p === "gmail" ? "Gmail" : "Gmail or Outlook";
 }
-function syncPrompt(provider){
+function syncPrompt(provider, days){
   const from = provider || providerLabel(), last = state.settings.lastSynced;
-  return `Import my job applications from ${from}, ${last ? "since my last sync (" + last + ")" : "last 30 days"}. Read-only, job-application email only. Club one row per company + role, update my TrackToHired tracker and its Last synced time, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
+  const period = last ? "since my last sync (" + last + ")" : "last " + (days || 60) + " days";
+  return `Import my job applications from ${from}, ${period}. Read-only, job-application email only. Club one row per company + role; before calling any role unknown, cross-check my tracker, my Feed (including already applied/excluded), your memory/notes of my search, and earlier emails in the window. Update my TrackToHired tracker and its Last synced time, and report what was added, updated, needs action, was ignored, or needs my confirmation.`;
+}
+function refreshSyncMsg(){
+  const prov = document.querySelector('[name="provider"]'), per = document.querySelector('[name="period"]');
+  document.getElementById("syncMsg").value = syncPrompt(prov && prov.value, per && per.value.replace(/[^0-9]/g, ""));
 }
 function openSync(){
-  if(state.settings.emailProvider === "none"){
-    openModal("Sync now",
-      `<p>You chose <b>None</b> for email in Settings, so there's nothing to import from.</p>
-       <p class="muted">Pick Gmail or Outlook in Settings if you'd like Muse to import your job-application email (read-only), or keep adding jobs yourself with <b>Add a job</b>.</p>`,
-      "Open Settings", () => { closeModal(); showPage("settings"); });
-    return;
-  }
   const p = state.settings.emailProvider === "outlook" ? "Outlook" : "Gmail";
   openModal("Sync now",
     `<p>Muse reads your job emails and fills this tracker. Send Muse this message:</p>
-     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select onchange="document.getElementById(\'syncMsg\').value = syncPrompt(this.value)"'), true)}
+     ${field("Which email?", selectIn("provider", ["Gmail","Outlook"], p).replace("<select", '<select data-action="refresh-sync-msg"'))}
+     ${state.settings.lastSynced ? "" : field("How far back?", selectIn("period", ["30 days","60 days (recommended)","90 days"], "60 days (recommended)").replace("<select", '<select data-action="refresh-sync-msg"'))}
      ${field("Message for Muse", `<textarea id="syncMsg" readonly rows="6">${esc(syncPrompt(p))}</textarea>`, true)}
-     <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " Applied earlier? Change 30 days to 60 or 90."}</p>`,
+     <p class="muted small">Read-only: Muse searches and reads job emails, and never sends, changes or deletes any.${state.settings.lastSynced ? "" : " 60 days is recommended — enough context to club rounds and name roles. 30 is quicker; 90 catches older applications."}</p>`,
     "Copy message", data => {
-      state.settings.emailProvider = data.provider.toLowerCase(); save(); renderAll();
-      copyText(syncPrompt(data.provider), "Message copied"); closeModal();
+      const snap = snapshotState();
+      state.settings.emailProvider = data.provider.toLowerCase();
+      if(!commitState(snap)) return notSaved(true); // keep the form (and message) open
+      renderAll();
+      copyText(syncPrompt(data.provider, (data.period || "").replace(/[^0-9]/g, "")), "Message copied"); closeModal();
     });
 }
 
 function dailyScanPrompt(){
   const t = state.settings.dailyScanTime || "08:00";
-  return `Set up a daily TrackToHired scan for me, every morning around ${t}. Each day: (1) import my job applications from ${providerLabel()} since the last sync, read-only, job-application email only, clubbing one row per company + role; (2) scan employer career pages and public job boards (no LinkedIn scraping) for new Strong fit (70+) and Medium fit (60–69) roles for my profile, excluding anything already applied to; (3) update my tracker and Feed, note the last synced / last scan times in Settings, and report only what changed plus new Take action items. Never send, edit, label, archive or delete mail.`;
+  return `Set up a daily TrackToHired scan for me, every morning around ${t}. Each day: (1) import my job applications from ${providerLabel()} since the last sync, read-only, job-application email only, clubbing one row per company + role; (2) scan employer career pages and public job boards (no LinkedIn scraping) for new Strong fit (70+) and Medium fit (60–69) roles for my profile, excluding anything already applied to; (3) update my tracker and Feed, note the last synced / last scan times in my tracker, and report only what changed plus new Take action items. Never send, edit, label, archive or delete mail.`;
 }
 function openDailyScan(){
   openModal("Daily scan — ask Muse to schedule it",
     `<p>This page can't run on a schedule. <b>Daily scan means asking Muse</b> to create a daily morning job that syncs ${esc(providerLabel())} (read-only) and scans the Feed, then reports only changes.</p>
-     <p class="muted">Save your Daily scan time in Settings first, then copy this message and send it to Muse in chat:</p>
+     <p class="muted">Save your daily scan time in Feed → Profile &amp; resumes first, then copy this message and send it to Muse in chat:</p>
      ${field("Message for Muse", `<textarea readonly>${esc(dailyScanPrompt())}</textarea>`, true)}`,
     "Copy message", () => { copyText(dailyScanPrompt(), "Daily scan message copied"); closeModal(); });
 }
@@ -723,7 +917,7 @@ function duplicateApp(company, role, exceptId){
 }
 function openAppForm(id){
   const a = id ? byId(state.apps, id) : null;
-  const v = a || {status:"Applied", referral:"Direct application", source:"Added manually", chaseLabel:"Chase outcome"};
+  const v = a || {status:"Applied", referral:"Not set", source:"Added manually", chaseLabel:"Chase outcome"};
   openModal(a ? "Edit application" : "Add a job",
     `<div class="formgrid">
       ${field("Company *", textIn("company", v.company, "Company name"))}
@@ -735,35 +929,45 @@ function openAppForm(id){
       ${field("Follow-up label", selectIn("chaseLabel", ["Chase outcome","Next round","Decide by"], v.chaseLabel || "Chase outcome"))}
       ${field("Follow-up date / note", textIn("chase", v.chase, "e.g. 12 Jan"))}
       ${field("Status", selectIn("status", STATUSES, v.status))}
-      ${field("Referral", selectIn("referral", REFERRALS, v.referral))}
+      ${field("Referral", selectIn("referral", REFERRALS, normalizeReferral(v.referral)))}
       ${field("Source", selectIn("source", SOURCES, v.source))}
-      <div></div>
+      ${field("Job link", `<input type="url" name="link" value="${esc(v.link || v.postingUrl || "")}" placeholder="https://…">`, true)}
       ${field("Notes (one per line)", areaIn("notes", v.notes, "Stage: …\nNext: …"), true)}
     </div>`,
     a ? "Save changes" : "Add job",
     data => {
       if(!data.company || !data.role) return formError("Company and role are both needed.");
       if(!validDate(data.dateApplied)) return formError("That date applied isn't a real date — please fix it.");
+      if(data.link && !safeUrl(data.link)) return formError("Job link must start with http:// or https://");
+      data.referral = normalizeReferral(data.referral);
       if(duplicateApp(data.company, data.role, id))
         return formError(`Already tracked: ${data.company} · ${data.role}. One row per company + role — edit that row instead.`);
-      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); toast("Application updated."); }
-      else{ const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); toast("Job added to your tracker."); }
-      save(); closeModal(); renderAll();
+      const snap = snapshotState(), wasEdit = !!a;
+      if(a){ if(a.status !== data.status) logHistory(a, `${a.status} → ${data.status}`); Object.assign(a, data); delete a.postingUrl; }
+      else{ if(data.link && data.source === "Added manually") data.source = "Pasted link";
+        const n = Object.assign({id: uid(), rounds: []}, data); logHistory(n, `Added as ${n.status}`); state.apps.unshift(n); }
+      if(!commitState(snap)) return notSaved(true); // undo, keep form open, never say added/updated
+      closeModal(); renderAll(); toast(wasEdit ? "Application updated." : "Job added to your tracker.");
     });
 }
 function deleteApp(id){
   const a = byId(state.apps, id); if(!a) return;
   ask(`Delete ${a.company} · ${a.role}? This removes it from your tracker.`, "Delete", () => {
+  const snap = snapshotState();
   state.apps = state.apps.filter(x => x.id !== id);
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
   if(openCardId === id) openCardId = null;
   if(openRowId === id) openRowId = null;
-  save(); renderAll(); toast("Application deleted.");
+  renderAll(); toast("Application deleted.");
   });
 }
 function setAppField(id, key, value){
   const a = byId(state.apps, id); if(!a) return;
+  const snap = snapshotState();
   if(key === "status" && a.status !== value) logHistory(a, `${a.status} → ${value}`);
-  a[key] = value; save(); renderAll();
+  a[key] = key === "referral" ? normalizeReferral(value) : value;
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; } // dropdown reverts to the stored value
+  renderAll();
   if(key === "status") toast(`${a.company} is now ${value}.`);
 }
 function toggleCard(id){ openCardId = openCardId === id ? null : id; renderInProcess(); }
@@ -790,7 +994,7 @@ function openAppNotes(id){
   const list = appNotes(a);
   if(!list.length) return openNoteForm(null, a);
   openModal(`Interview notes · ${a.company}`, list.map(n => `<div class="card"><div class="row"><b>${n.date ? fmtDate(n.date) : "No date"}</b>
-    <button class="link" type="button" onclick="openNoteForm('${n.id}')">Edit</button></div><p style="white-space:pre-wrap">${esc(n.body || "Blank")}</p></div>`).join(""),
+    <button class="link" type="button" data-action="open-note-form" data-id="${esc(n.id)}">Edit</button></div>${noteBodyHtml(n)}</div>`).join(""),
     "Add note", () => openNoteForm(null, a));
 }
 function roundState(r){
@@ -809,12 +1013,12 @@ function roundsHtml(a){
     const done = roundState(r) === "done", extra = [r.date && fmtShort(r.date), r.note].filter(Boolean).map(esc).join(" · ");
     return `<li class="${done ? "done" : "next"}"><span class="mark">${icon(done ? "check" : "arrow")}<span class="sr">${done ? "Done" : ""}</span></span>
       <span class="txt">${done ? "" : "<em>Next:</em> "}<b>${esc(r.text)}</b>${extra ? " · " + extra : ""}</span>
-      <button class="link" type="button" onclick="openRound('${a.id}','${r.id}')">${done && !r.note ? "Add title / note" : "Edit"}</button></li>`;
+      <button class="link" type="button" data-action="open-round" data-id="${esc(a.id)}" data-round-id="${esc(r.id)}">${done && !r.note ? "Add title / note" : "Edit"}</button></li>`;
   });
   if(!nextRound(a) && (a.chase || a.status === "Outcome awaited")){
     const label = a.chase && a.chaseLabel && a.chaseLabel !== "Next round" ? a.chaseLabel : "Next";
     items.push(`<li class="next"><span class="mark">${icon("arrow")}</span><span class="txt"><em>${esc(label)}:</em> <b>${esc(a.chase || "Outcome awaited")}</b></span>
-      <button class="link" type="button" onclick="openAppForm('${a.id}')">Edit</button></li>`);
+      <button class="link" type="button" data-action="open-app-form" data-id="${esc(a.id)}">Edit</button></li>`);
   }
   return items.length ? `<ol class="tl">${items.join("")}</ol>` : "";
 }
@@ -828,42 +1032,47 @@ function openRound(appId, roundId){
       ${field("Stage", `<select name="state"><option value="next">Next</option><option value="done"${r && roundState(r) === "done" ? " selected" : ""}>Done</option></select>`)}
       ${field("Title / note", textIn("note", v.note, "e.g. Hiring manager, asked about team size"), true)}
     </div><p class="muted small">A round with a past date always shows as done.</p>
-    ${r ? `<button class="link" type="button" style="color:var(--danger)" onclick="closeModal();deleteRound('${a.id}','${r.id}')">Delete this round</button>` : ""}`,
+    ${r ? `<button class="link" type="button" style="color:var(--danger)" data-action="delete-round" data-id="${esc(a.id)}" data-round-id="${esc(r.id)}">Delete this round</button>` : ""}`,
     r ? "Save changes" : "Add round",
     data => {
       if(!data.text) return formError("Name the round or interviewer.");
       if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
+      const snap = snapshotState();
       if(r) Object.assign(r, data); else (a.rounds = a.rounds || []).push(Object.assign({id: uid()}, data));
-      save(); closeModal(); renderAll(); toast("Round saved.");
+      if(!commitState(snap)) return notSaved(true);
+      closeModal(); renderAll(); toast("Round saved.");
     });
 }
 function appDetail(a){
-  const facts = [["Date applied", a.dateApplied ? fmtDate(a.dateApplied) : ""],["Résumé sent", a.resumeSent],["Source", a.source],["Referral", a.referral]].filter(x => x[1]);
+  const facts = [["Date applied", a.dateApplied ? fmtDate(a.dateApplied) : ""],["Résumé sent", a.resumeSent],["Source", a.source],["Referral", normalizeReferral(a.referral)]].filter(x => x[1]);
   return `
   <div class="topline"><span>${esc(a.location || "Location not added")}</span>
     <label class="statussel"><span class="dot ${esc(dotClass(a.status))}"></span>
-      <select onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">
+      <select data-action="set-app-field" data-id="${esc(a.id)}" data-field="status" aria-label="Status for ${esc(a.company)}">
         ${STATUSES.map(s => `<option${s === a.status ? " selected" : ""}>${esc(s)}</option>`).join("")}
       </select></label></div>
   ${a.contact ? `<p class="muted">Contact: ${esc(a.contact)}</p>` : ""}
+  ${safeUrl(a.link) ? `<p><a href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Job link ↗</a></p>` : ""}
   ${roundsHtml(a)}
-  <button class="link" type="button" onclick="openRound('${a.id}')">+ Add a round</button>
+  <button class="link" type="button" data-action="open-round" data-id="${esc(a.id)}">+ Add a round</button>
   ${notesHtml(a)}
   <details><summary>History</summary>
     <dl>${facts.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}${(a.history || []).map(h => `<dt>${esc(fmtShort(h.at))}</dt><dd>${esc(h.text)}</dd>`).join("")}</dl>
   </details>
   <div class="cardfoot">
-    <button class="btn line" type="button" onclick="openAppNotes('${a.id}')">${icon("mic")}Interview notes · ${appNotes(a).length}</button>
-    <button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
-    <button class="btn push" type="button" onclick="openAppForm('${a.id}')">Edit</button>
+    <button class="btn line" type="button" data-action="open-app-notes" data-id="${esc(a.id)}">${icon("note")}Interview notes · ${appNotes(a).length}</button>
+    <button class="iconbtn" type="button" data-action="delete-app" data-id="${esc(a.id)}" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
+    <button class="btn push" type="button" data-action="open-app-form" data-id="${esc(a.id)}">Edit</button>
   </div>`;
 }
 
 
 function deleteRound(appId, roundId){
   const a = byId(state.apps, appId); if(!a) return;
+  const snap = snapshotState();
   a.rounds = (a.rounds || []).filter(r => r.id !== roundId);
-  save(); renderAll();
+  if(!commitState(snap)) return notSaved(true); // round form stays open
+  closeModal(); renderAll(); toast("Round deleted.");
 }
 
 /* ---------------- take action ---------------- */
@@ -881,48 +1090,266 @@ function openActionForm(id){
     data => {
       if(!data.title) return formError("Say what needs doing.");
       if(!validDate(data.due)) return formError("That due date isn't a real date — please fix it.");
+      const snap = snapshotState();
       if(x) Object.assign(x, data);
       else state.actions.unshift(Object.assign({id: uid(), done: false, createdAt: new Date().toISOString()}, data));
-      save(); closeModal(); renderAll(); toast("Action saved.");
+      if(!commitState(snap)) return notSaved(true);
+      closeModal(); renderAll(); toast("Action saved.");
     });
 }
 function toggleAction(id, done){
   const x = byId(state.actions, id); if(!x) return;
-  x.done = done; save(); renderAll();
+  const snap = snapshotState();
+  x.done = done;
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll();
   toast(done ? "Done — nice." : "Back on your list.");
 }
 function deleteAction(id){
   const x = byId(state.actions, id); if(!x) return;
   ask(`Delete this action? “${x.title}”`, "Delete", () => {
+  const snap = snapshotState();
   state.actions = state.actions.filter(a => a.id !== id);
-  save(); renderAll();
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll(); toast("Action deleted.");
   });
 }
 
 /* ---------------- interview notes ---------------- */
+let noteAudioDraft = null, noteAudioInitial = "", noteSession = 0;
+let mediaRecorder = null, mediaStream = null, recordStopHandler = null, recordedChunks = [], recordedBytes = 0, recordStartedAt = 0, recordTimer = null, recognition = null, recordAutoStop = "";
+const noteAudioKey = a => a ? `${a.ref || a.draftId || ""}|${a.name}|${a.size}` : "";
+function noteAudioChanged(){ return noteAudioKey(noteAudioDraft) !== noteAudioInitial; }
+function noteBodyHtml(n){
+  const part = (label, text, fieldName) => text ? `<div class="k" style="margin-top:14px">${label}</div>
+    <p style="white-space:pre-wrap">${esc(text)}</p>
+    <button class="btn small-btn" type="button" data-action="copy-note-field" data-id="${esc(n.id)}" data-field="${esc(fieldName)}" data-label="${esc(label)}">Copy ${label.toLowerCase()}</button>` : "";
+  return `${n.body ? `<p style="white-space:pre-wrap">${esc(n.body)}</p>` : ""}
+    ${n.audio
+      ? `<p class="fileline"><b>${esc(n.audio.name)}</b> · ${esc(fmtSize(n.audio.size))}${n.audio.duration ? " · " + esc(fmtClock(n.audio.duration)) : ""}</p>
+         ${fileUrl(n.audio) ? `<audio controls src="${esc(fileUrl(n.audio))}"></audio>`
+           : `<p class="muted small">${n.audio.ref && fileMissing.has(n.audio.ref) ? "This recording could not be found in storage." : "Loading recording…"}</p>`}
+         <p><button class="btn small-btn" type="button" data-action="download-note-audio" data-id="${esc(n.id)}">Download audio</button></p>` : ""}
+    ${part("Transcript", n.transcript, "transcript")}
+    ${part("Prep brief", n.prepBrief, "prepBrief")}
+    ${!n.body && !n.audio && !n.transcript && !n.prepBrief ? `<p class="muted">Blank — add your notes after the round.</p>` : ""}`;
+}
+function copyNoteField(id, fieldName, label){
+  const n = byId(state.notes, id);
+  if(n && n[fieldName]) copyText(n[fieldName], `${label} copied`);
+  else toast(`No ${label.toLowerCase()} to copy yet.`);
+}
+function downloadNoteAudio(id){ const n = byId(state.notes, id); if(n) downloadFile(n.audio); }
+const fmtClock = sec => `${String(Math.floor(sec / 60)).padStart(2,"0")}:${String(Math.floor(sec % 60)).padStart(2,"0")}`;
+function noteStatus(msg){ const el = document.getElementById("noteRecStatus"); if(el) el.textContent = msg; }
+const REC_IDLE = FILES_ON && RECORDING_ON ? "Tick the consent box to record or upload audio." : "Tick the consent box to upload audio.";
+function toggleNoteRecorder(){
+  const on = document.getElementById("noteConsent").checked;
+  for(const id of ["noteRecordBtn","noteAudioFile","noteLiveTranscribe"]){
+    const el = document.getElementById(id); if(el) el.disabled = !on || (id === "noteLiveTranscribe" && !window.SpeechRecognition && !window.webkitSpeechRecognition);
+  }
+  if(!on && isRecording()){
+    stopRecording(); // consent withdrawn mid-recording: stop now, keep what was recorded
+    noteStatus("Consent unticked, so recording stopped. What was recorded is kept below — preview, download or remove it. Tick consent again to record more.");
+    return;
+  }
+  noteStatus(on && !(FILES_ON && RECORDING_ON) ? `Ready. Upload audio (max ${AUDIO_MAX_MB} MB).` : on ? `Ready. Record (about ${Math.floor(RECORD_MAX_SECONDS / 60)} minutes max at low speech quality), or upload audio (max ${AUDIO_MAX_MB} MB).`
+                : REC_IDLE);
+}
+function setNoteAudioDraft(audio, msg){
+  noteAudioDraft = audio;
+  const prev = document.getElementById("noteAudioPreview"), line = document.getElementById("noteAudioLine");
+  const url = audio ? fileUrl(audio) : "";
+  if(prev){ if(url){ prev.src = url; prev.hidden = false; } else { prev.removeAttribute("src"); prev.hidden = true; } }
+  if(audio && !url) resolveFile(audio).then(u => { if(u && noteAudioDraft === audio) setNoteAudioDraft(audio); });
+  if(line) line.textContent = audio ? `${audio.name} · ${fmtSize(audio.size)}${audio.duration ? " · " + fmtClock(audio.duration) : ""}` : "No recording yet.";
+  const rm = document.getElementById("noteRemoveAudio"); if(rm) rm.hidden = !audio;
+  const dl = document.getElementById("noteDownloadAudio"); if(dl) dl.hidden = !audio;
+  if(msg) noteStatus(msg);
+}
+function downloadDraftAudio(){ if(noteAudioDraft) downloadFile(noteAudioDraft); }
+function removeNoteAudio(){ setNoteAudioDraft(null, "Recording removed. Save to keep that change."); }
+async function handleNoteAudioUpload(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  if(!document.getElementById("noteConsent").checked){ formError("Confirm everyone consented before uploading a recording."); input.value = ""; return; }
+  const err = checkFile(file, ["mp3","wav","m4a","ogg","webm","aac","flac"], AUDIO_MAX_MB, "Audio file");
+  if(err || (file.type && !file.type.startsWith("audio/"))){
+    formError(err || "That is not an audio file."); input.value = ""; return;
+  }
+  // Held as a draft until the note is saved; only then do its bytes go to FileStore.
+  setNoteAudioDraft({draftId: uid(), blob: file, url: URL.createObjectURL(file),
+    name: file.name, type: file.type || "", size: file.size},
+    "Audio ready. It is not transcribed automatically — type or paste a transcript below if you have one. Save the note to keep it.");
+  input.value = "";
+}
+function startLiveTranscription(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return;
+  recognition = new SR();
+  recognition.continuous = true; recognition.interimResults = true;
+  recognition.lang = navigator.language || "en";
+  recognition.addEventListener("result", ev => {
+    const box = document.getElementById("noteTranscript"); if(!box) return;
+    for(let i = ev.resultIndex; i < ev.results.length; i++){
+      if(ev.results[i].isFinal) box.value = (box.value ? box.value.replace(/\s+$/,"") + " " : "") + ev.results[i][0].transcript.trim();
+    }
+  });
+  recognition.addEventListener("error", () => noteStatus("Live transcription stopped (browser speech service error). Recording continues."));
+  try{ recognition.start(); }catch(e){ recognition = null; }
+}
+async function startRecording(){
+  if(!FILES_ON || !RECORDING_ON) return formError("Recording is switched off in this tracker.");
+  if(!document.getElementById("noteConsent").checked) return formError("Confirm everyone consented before recording.");
+  if(!navigator.mediaDevices || !window.MediaRecorder) return formError("Recording is not supported in this browser. Upload audio instead.");
+  const session = noteSession;
+  try{ mediaStream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch(e){ return formError("Microphone access was not allowed, so nothing was recorded."); }
+  if(session !== noteSession){ mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; return; }
+  const mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+  recordedChunks = []; recordedBytes = 0; recordAutoStop = ""; recordStartedAt = Date.now();
+  const options = {audioBitsPerSecond: RECORD_BITRATE}; // low speech bitrate: an hour fits the limit
+  if(mime) options.mimeType = mime;
+  try{ mediaRecorder = new MediaRecorder(mediaStream, options); }
+  catch(e){ mediaRecorder = new MediaRecorder(mediaStream); } // browser refused options: byte/time guards below still apply
+  mediaRecorder.addEventListener("dataavailable", ev => {
+    if(ev.data && ev.data.size){ recordedChunks.push(ev.data); recordedBytes += ev.data.size; }
+    if(isRecording() && recordedBytes >= AUDIO_MAX_MB * MB * 0.98){
+      recordAutoStop = "size"; stopRecording();
+    }
+  });
+  recordStopHandler = () => {
+    const secs = Math.max(1, Math.round((Date.now() - recordStartedAt) / 1000));
+    const type = (mediaRecorder && mediaRecorder.mimeType) || mime || "audio/webm";
+    const blob = new Blob(recordedChunks, {type});
+    const auto = recordAutoStop; recordAutoStop = "";
+    stopNoteTracks();
+    if(session !== noteSession) return; // form was closed after an explicit discard
+    const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+    // Kept whatever its size: preview/download/save from here, never silently dropped.
+    setNoteAudioDraft({draftId: uid(), blob, url: URL.createObjectURL(blob),
+      name: `interview-note-${today()}.${ext}`, type, size: blob.size, duration: secs},
+      auto ? `Stopped at the ${AUDIO_MAX_MB} MB / ${Math.floor(RECORD_MAX_SECONDS / 60)}-minute limit — the recording is kept below. Preview, download or save it.`
+           : "Recording ready — preview it below, then save. Download it now if you want a copy outside the tracker.");
+  };
+  mediaRecorder.addEventListener("stop", recordStopHandler);
+  mediaRecorder.start(1000); // 1s chunks so the size guard can stop in time
+  if(document.getElementById("noteLiveTranscribe").checked) startLiveTranscription();
+  document.getElementById("noteRecordBtn").hidden = true;
+  document.getElementById("noteStopBtn").hidden = false;
+  const tick = () => {
+    const elapsed = (Date.now() - recordStartedAt) / 1000;
+    const left = Math.max(0, RECORD_MAX_SECONDS - elapsed);
+    const el = document.getElementById("noteTimer");
+    if(el) el.textContent = `${fmtClock(elapsed)} · ${fmtClock(left)} left`;
+    if(isRecording() && left <= 0){ recordAutoStop = "time"; stopRecording(); }
+  };
+  tick(); recordTimer = setInterval(tick, 500);
+  noteStatus(`Recording at low speech quality — about ${Math.floor(RECORD_MAX_SECONDS / 60)} minutes fits. It stops by itself at the limit and keeps the audio.`);
+}
+function stopNoteTracks(){
+  clearInterval(recordTimer); recordTimer = null;
+  if(recognition){ try{ recognition.stop(); }catch(e){} recognition = null; }
+  if(mediaStream){ mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+  const rec = document.getElementById("noteRecordBtn"), stop = document.getElementById("noteStopBtn");
+  if(rec) rec.hidden = false; if(stop) stop.hidden = true;
+}
+function stopRecording(){
+  noteStatus("Finishing recording…"); // before stop(): onstop may run at once and set the final status
+  if(mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+  else stopNoteTracks();
+}
+function stopNoteRecorder(discard){
+  if(discard) noteSession++;
+  if(mediaRecorder && recordStopHandler) mediaRecorder.removeEventListener("stop", recordStopHandler);
+  recordStopHandler = null;
+  if(mediaRecorder && mediaRecorder.state !== "inactive"){
+    try{ mediaRecorder.stop(); }catch(e){}
+  }
+  mediaRecorder = null;
+  stopNoteTracks();
+}
 function openNoteForm(id, app){
   const n = id ? byId(state.notes, id) : null;
   const v = n || (app ? {title: `${app.company} · ${app.role}`, date: ""} : {});
+  noteSession++;
+  noteAudioDraft = v.audio || null;
+  noteAudioInitial = noteAudioKey(noteAudioDraft);
+  const sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   openModal(n ? "Edit interview note" : "Add interview note",
     `<div class="formgrid">
       ${field("Company / role *", textIn("title", v.title, "Company · Role"))}
       ${field("Date", dateIn("date", v.date))}
       ${field("Notes", areaIn("body", v.body, "Questions asked, how it went, what to prepare next…"), true)}
+      ${field("Transcript", `<textarea name="transcript" id="noteTranscript" placeholder="Type or paste a transcript.">${esc(v.transcript || "")}</textarea>`, true)}
+      ${field("Prep brief", areaIn("prepBrief", v.prepBrief, "What to prepare before the next round…"), true)}
+    </div>
+    <div class="recbox needs-files">
+      <h3>Recording</h3>
+      <label class="checkline"><input type="checkbox" id="noteConsent" data-action="toggle-note-recorder">
+        Everyone being recorded has consented to this recording, and recording is lawful where we are.</label>
+      <p class="muted small">The buttons below stay off until you tick that box.</p>
+      <label class="checkline needs-rec"><input type="checkbox" id="noteLiveTranscribe" disabled>
+        Also transcribe live while recording (optional)</label>
+      <p class="muted small needs-rec">${sr
+        ? "Live transcription uses your browser's speech service, which may process the audio online to turn it into text. It is off unless you tick it. Check the transcript before relying on it."
+        : "Live transcription is not available in this browser, so that option is off. You can still record and type a transcript."}</p>
+      <div class="btnrow">
+        <button class="btn small-btn needs-rec" type="button" id="noteRecordBtn" disabled data-action="start-recording">● Record</button>
+        <button class="btn small-btn primary" type="button" id="noteStopBtn" hidden data-action="stop-recording">■ Stop</button>
+        <span class="timer needs-rec" id="noteTimer">00:00</span>
+        <button class="btn small-btn" type="button" id="noteDownloadAudio" ${v.audio ? "" : "hidden"} data-action="download-draft-audio">Download recording</button>
+        <button class="btn small-btn danger" type="button" id="noteRemoveAudio" ${v.audio ? "" : "hidden"} data-action="remove-note-audio">Remove recording</button>
+      </div>
+      <p class="muted small" id="noteRecStatus">${REC_IDLE}</p>
+      <p class="muted small">Recordings are stored separately from your tracker data, in your own Muse account when installed as a Space. If saving ever fails, this form stays open and you can download the recording instead of losing it.</p>
+      <label class="field"><span class="k">Upload audio (max ${AUDIO_MAX_MB} MB · not transcribed automatically)</span>
+        <input type="file" id="noteAudioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" disabled data-action="note-audio-upload"></label>
+      <p class="fileline" id="noteAudioLine">${v.audio ? `${esc(v.audio.name)} · ${esc(fmtSize(v.audio.size))}` : "No recording yet."}</p>
+      <audio id="noteAudioPreview" controls ${v.audio && fileUrl(v.audio) ? `src="${esc(fileUrl(v.audio))}"` : "hidden"}></audio>
     </div>`,
     n ? "Save changes" : "Add note",
-    data => {
+    async data => {
+      if(isRecording()) return formError("Stop the recording first, then save.");
       if(!data.title) return formError("Add the company / role for this note.");
       if(!validDate(data.date)) return formError("That date isn't a real date — please fix it.");
-      if(n) Object.assign(n, data);
-      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data));
-      save(); closeModal(); if(!app) setSection("notes", true); renderAll(); toast("Interview note saved.");
+      const oldAudio = n ? n.audio : null;
+      let audioRec = null, newRec = null;
+      if(noteAudioDraft && noteAudioDraft.blob){
+        try{
+          newRec = await storeBlob(noteAudioDraft.blob, noteAudioDraft.name, noteAudioDraft.type,
+            noteAudioDraft.duration ? {duration: noteAudioDraft.duration} : {});
+          audioRec = newRec;
+        }catch(e){
+          return formError("Not saved — the recording could not be stored (storage full or blocked). It is still here: use Download recording below so you don't lose it, free up space, then save again.");
+        }
+      }else if(noteAudioDraft){
+        audioRec = {ref: noteAudioDraft.ref, name: noteAudioDraft.name, type: noteAudioDraft.type || "",
+          size: noteAudioDraft.size, uploadedAt: noteAudioDraft.uploadedAt || today()};
+        if(noteAudioDraft.duration) audioRec.duration = noteAudioDraft.duration;
+        if(noteAudioDraft.dataUrl) audioRec.dataUrl = noteAudioDraft.dataUrl; // legacy not yet migrated: keep as-is
+      }
+      const snap = snapshotState();
+      const live = n ? byId(state.notes, n.id) : null;
+      if(live) Object.assign(live, data, {audio: audioRec});
+      else state.notes.unshift(Object.assign({id: uid(), appId: app ? app.id : ""}, data, {audio: audioRec}));
+      if(!commitState(snap)){
+        if(newRec) await removeStoredFile(newRec); // state does not point at it; draft blob is still in the form
+        return notSaved(true, noteAudioDraft ? "Your recording is still here — use Download recording below so you don't lose it." : "");
+      }
+      if(oldAudio && (!audioRec || oldAudio.ref !== audioRec.ref)) await removeStoredFile(oldAudio);
+      noteAudioInitial = noteAudioKey(audioRec);
+      closeModal(); if(!app) setSection("notes", true); renderAll(); toast("Interview note saved.");
     });
 }
 function deleteNote(id){
   const n = byId(state.notes, id); if(!n) return;
-  ask(`Delete the interview note for ${n.title}?`, "Delete", () => {
+  ask(`Delete the interview note for ${n.title}? Its recording, transcript and prep brief go too.`, "Delete", async () => {
+  const snap = snapshotState(), audio = n.audio;
   state.notes = state.notes.filter(x => x.id !== id);
-  save(); renderAll(); toast("Note deleted.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  await removeStoredFile(audio); // bytes go only after the state change is safely stored
+  renderAll(); toast("Note deleted.");
   });
 }
 
@@ -931,6 +1358,7 @@ const daysOld = d => d && validDate(d) ? Math.floor((new Date(today() + "T00:00:
 const hasScore = f => f.score !== "" && f.score != null && !isNaN(Number(f.score));
 // Runs before every render, so the rules hold however a role or application was added.
 function tidyFeed(){
+  const snap = snapshotState();
   let changed = false;
   const move = (f, section, reason) => { if(f.section !== section){ f.section = section; if(reason && !f.archiveReason) f.archiveReason = reason; changed = true; } };
   for(const f of state.feed){
@@ -940,17 +1368,17 @@ function tidyFeed(){
     else if(f.section === "Shortlist" && hasScore(f) && Number(f.score) < 60) move(f, "Archive", "Scored under 60");
     else if(f.section === "Shortlist" && daysOld(f.postedDate) > 30) move(f, "Archive", "Posted more than 30 days ago");
   }
-  if(changed) save();
+  if(changed && !save()){ state = JSON.parse(snap); warnNotSaved(); }
 }
 function openScan(){
   const s = state.settings;
   const profile = [s.targetRoles && "roles: " + s.targetRoles, s.locations && "locations: " + s.locations,
     s.payFloor && "pay floor: " + s.payFloor, s.hardNos && "hard no's: " + s.hardNos].filter(Boolean).join("; ");
-  const msg = "Scan for new roles for my TrackToHired feed" + (profile ? " (" + profile + ")" : " — use my profile in Settings") +
+  const msg = "Scan for new roles for my TrackToHired feed" + (profile ? " (" + profile + ")" : " — use my profile and Feed search settings") +
     ". Employer career pages and public job boards only, no LinkedIn scraping. Score each role 0–100 against my profile: Shortlist is Strong fit (70+) and Medium fit (60–69) only, ranked by score; archive weak fit, closed/expired and hard-gate roles with reasons. Exclude anything already in my tracker or already applied to. Mark ✓ only when verified live on the employer page, otherwise !. Then update Last scan and list what you checked and rejected.";
   openModal("Scan now — ask Muse to scan",
     `<p>This page can't browse job boards. <b>Scan now means asking Muse</b> to search employer career pages and public boards (never scraping LinkedIn), score roles against your profile, and fill this feed.</p>
-     ${profile ? "" : `<p class="muted">Tip: fill your profile in Settings first — what roles, locations, pay floor — so scores mean something.</p>`}
+     ${profile ? "" : `<p class="muted">Tip: fill your profile in Settings and your locations / pay floor in Feed → Profile &amp; resumes first, so scores mean something.</p>`}
      <p class="muted">Copy this message and send it to Muse in chat:</p>
      ${field("Message for Muse", `<textarea readonly>${esc(msg)}</textarea>`, true)}`,
     "Copy message", () => { copyText(msg, "Scan message copied"); closeModal(); });
@@ -992,43 +1420,61 @@ function openFeedForm(id){
       if(!validDate(data.postedDate)) return formError("That posted date isn't a real date — please fix it.");
       if(data.link && !safeUrl(data.link)) return formError("Apply link must start with http:// or https://");
       data.score = data.score === "" ? "" : Number(data.score);
+      const snap = snapshotState();
       if(f) Object.assign(f, data);
       else state.feed.unshift(Object.assign({id: uid()}, data));
-      save(); closeModal(); renderAll();
-      const saved = f || state.feed[0]; setFeedTab(saved.section);
+      if(!commitState(snap)) return notSaved(true);
+      closeModal(); renderAll();
+      const saved = byId(state.feed, f ? f.id : state.feed[0].id) || state.feed[0]; setFeedTab(saved.section);
       toast(saved.section === data.section ? "Feed role saved." : `Saved in ${saved.section}.`);
     });
 }
 function deleteFeed(id){
   const f = byId(state.feed, id); if(!f) return;
   ask(`Delete ${f.company} · ${f.role} from the feed?`, "Delete", () => {
+  const snap = snapshotState();
   state.feed = state.feed.filter(x => x.id !== id);
-  save(); renderAll(); toast("Feed role deleted.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll(); toast("Feed role deleted.");
   });
 }
 function moveFeed(id, section){
   const f = byId(state.feed, id); if(!f) return;
   if(section === "Pursuing" && !duplicateApp(f.company, f.role, null)) return feedToTracker(id, "Saved");
-  f.section = section; save(); renderAll();
-  toast(f.section === section ? `${f.company} moved to ${section}.` : `${f.company} belongs in ${f.section}, so it stays there.`);
+  const snap = snapshotState();
+  f.section = section;
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll();
+  const now = byId(state.feed, id);
+  toast(now && now.section === section ? `${f.company} moved to ${section}.` : `${f.company} belongs in ${now ? now.section : section}, so it stays there.`);
 }
 function feedToTracker(id, status){
   const f = byId(state.feed, id); if(!f) return;
   const app = state.apps.find(a => norm(a.company) === norm(f.company) && norm(a.role) === norm(f.role));
   if(app){
-    if(status === "Applied" && app.status === "Saved"){ app.dateApplied = app.dateApplied || today(); return setAppField(app.id, "status", "Applied"); }
-    return toast(`${f.company} is already in your tracker.`);
+    const snap = snapshotState();
+    if(!app.link && safeUrl(f.link)) app.link = safeUrl(f.link); // fill a missing job link only; touch nothing else
+    const appliedNow = status === "Applied" && app.status === "Saved";
+    if(appliedNow){
+      app.dateApplied = app.dateApplied || today();
+      logHistory(app, `Saved → Applied`); app.status = "Applied";
+    }
+    if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+    renderAll();
+    return toast(appliedNow ? `${f.company} is now Applied.` : `${f.company} is already in your tracker.`);
   }
   const n = {
     id: uid(), company: f.company, role: f.role, location: f.location || "",
     dateApplied: status === "Applied" ? today() : "", contact: "", resumeSent: "",
-    chaseLabel: "Chase outcome", chase: "", source: "Curated feed",
-    status, referral: "Direct application", notes: "", rounds: []
+    chaseLabel: "Chase outcome", chase: "", source: "Curated feed", link: safeUrl(f.link) || "",
+    status, referral: "Direct application", notes: "", rounds: [] // link copied; why/risks stay in Feed
   };
   logHistory(n, `Added from Feed as ${status}`);
+  const snap = snapshotState();
   state.apps.unshift(n);
   f.section = status === "Applied" ? "Already applied/excluded" : "Pursuing";
-  save(); renderAll();
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll();
   toast(`${f.company} added to your tracker as ${status}.`);
 }
 
@@ -1046,27 +1492,54 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       ${kind === "answer" ? field("Group", selectIn("group", ANSWER_GROUPS, v.group || "About me"), true) : ""}
       ${field(kind === "resume" ? "Résumé text" : kind === "workday" ? "Text to paste into Workday" : "Answer",
         areaIn("content", v.content, "Paste the text here so you can copy it in one tap."), true)}
-      ${kind === "resume" ? `<label class="checkline full"><input type="checkbox" name="isDefault" ${v.isDefault ? "checked" : ""}> Default résumé</label>` : ""}
+      ${kind === "resume" ? `${!FILES_ON ? "" : field(`Upload file (PDF, DOC, DOCX, TXT or MD · max ${RESUME_MAX_MB} MB)`,
+          `<input type="file" name="resumeFile" accept=".pdf,.doc,.docx,.txt,.md">
+           <span class="muted small">${v.file ? `Current file: ${esc(v.file.name)} · ${esc(fmtSize(v.file.size))}. Choosing a new file replaces it.` : "Or paste the text above, or do both."} A TXT/MD upload also fills the résumé text.</span>`, true)}
+        ${v.file ? `<label class="checkline full"><input type="checkbox" name="removeFile"> Remove the uploaded file (keep the text)</label>` : ""}
+        <label class="checkline full"><input type="checkbox" name="isDefault" ${v.isDefault ? "checked" : ""}> Default résumé</label>` : ""}
     </div>`,
     item ? "Save changes" : "Add",
-    data => {
+    async data => {
       if(!data.title) return formError("Give it a name first.");
       const isDefault = kind === "resume" && data.isDefault === "on";
-      delete data.isDefault;
-      if(item) Object.assign(item, data, kind === "resume" ? {isDefault} : {});
-      else list.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault} : {}));
+      const upload = kind === "resume" ? data.resumeFile : null;
+      const removeFile = data.removeFile === "on";
+      delete data.isDefault; delete data.resumeFile; delete data.removeFile;
+      const oldFile = item && item.file ? item.file : null;
+      let file = oldFile, newRec = null;
+      if(upload && upload.size){
+        const err = checkFile(upload, ["pdf","doc","docx","txt","md"], RESUME_MAX_MB, "Résumé file");
+        if(err) return formError(err);
+        try{
+          if(["txt","md"].includes(fileExt(upload.name))) data.content = await readAs(upload, "text");
+          newRec = await storeBlob(upload, upload.name, upload.type);
+          file = newRec;
+        }catch(e){
+          return formError("Not saved — that file could not be stored (storage full or blocked). This form stays open; free up space or choose a smaller file, then save again.");
+        }
+      }else if(removeFile) file = null;
+      const snap = snapshotState();
+      const liveList = kitList(kind), liveItem = item ? byId(liveList, item.id) : null;
+      if(liveItem) Object.assign(liveItem, data, kind === "resume" ? {isDefault, file} : {});
+      else liveList.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault, file} : {}));
       if(kind === "resume"){
-        const savedId = item ? item.id : list[0].id;
+        const savedId = liveItem ? liveItem.id : liveList[0].id;
         if(isDefault) state.kitResumes.forEach(r => { r.isDefault = r.id === savedId; });
         else if(!state.kitResumes.some(r => r.isDefault) && state.kitResumes.length)
           state.kitResumes[0].isDefault = true;
       }
-      save(); closeModal(); renderAll(); toast("Kit updated.");
+      if(!commitState(snap)){
+        if(newRec) await removeStoredFile(newRec);
+        return notSaved(true);
+      }
+      if(oldFile && (!file || oldFile.ref !== file.ref)) await removeStoredFile(oldFile);
+      closeModal(); renderAll(); toast("Kit updated.");
     });
 }
 function deleteKit(kind, id){
   const item = byId(kitList(kind), id); if(!item) return;
-  ask(`Delete “${item.title}” from your Kit?`, "Delete", () => {
+  ask(`Delete “${item.title}” from your Kit?`, "Delete", async () => {
+  const snap = snapshotState(), file = item.file;
   if(kind === "resume"){
     state.kitResumes = state.kitResumes.filter(x => x.id !== id);
     if(item.isDefault && state.kitResumes.length) state.kitResumes[0].isDefault = true;
@@ -1075,90 +1548,140 @@ function deleteKit(kind, id){
   }else{
     state.kitAnswers = state.kitAnswers.filter(x => x.id !== id);
   }
-  save(); renderAll(); toast("Deleted from Kit.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  await removeStoredFile(file);
+  renderAll(); toast("Deleted from Kit.");
   });
 }
 function setDefaultResume(id){
+  const snap = snapshotState();
   state.kitResumes.forEach(r => { r.isDefault = r.id === id; });
-  save(); renderAll(); toast("Default résumé set.");
+  if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+  renderAll(); toast("Default résumé set.");
 }
 function kitCard(kind, item){
   const content = item.content || "";
   return `
   <article class="card">
     <div class="row">
-      <h3>${esc(item.title)} ${kind === "resume" && item.isDefault ? '<span class="chip">Default</span>' : ""}</h3>
-      <span class="muted small">${content.length} characters</span>
+      <h3>${esc(item.title)}</h3><span>${kind==="resume"&&item.isDefault?'<span class="chip" style="background:var(--accent);color:#fff">Default</span> ':""}${item.group?`<span class="chip">${esc(item.group)}</span> `:""}${content?'<span class="chip grey">Text copy ready</span>':""}</span>
     </div>
-    ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">No text yet — edit to paste it in.</p>`}
+    ${item.file ? `<p class="fileline"><b>${esc(item.file.name)}</b> · ${esc(fmtSize(item.file.size))}</p>` : ""}
+    ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">${item.file ? "File stored. Add text too if you want one-tap copy." : "No text yet. Tap Edit to add it."}</p>`}
     <div class="btnrow">
-      <button class="btn small-btn primary" type="button" onclick="copyKit('${kind}','${item.id}')">Copy</button>
+      <button class="btn small-btn primary" type="button" data-action="copy-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Copy text</button>
       ${kind === "resume" && !item.isDefault
-        ? `<button class="btn small-btn" type="button" onclick="setDefaultResume('${item.id}')">Make default</button>` : ""}
-      <button class="btn small-btn" type="button" onclick="openKitForm('${kind}','${item.id}')">Edit</button>
-      <button class="btn small-btn danger" type="button" onclick="deleteKit('${kind}','${item.id}')">Delete</button>
+        ? `<button class="btn small-btn" type="button" data-action="set-default-resume" data-id="${esc(item.id)}">Make default</button>` : ""}
+      ${item.file ? `<button class="btn small-btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Download</button>` : ""}
+      <button class="btn small-btn" type="button" data-action="preview-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Preview</button><button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Edit</button><button class="iconbtn" type="button" aria-label="Delete" data-action="delete-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">${icon("bin")}</button>
     </div>
   </article>`;
+}
+function downloadKitFile(kind, id){ const i = byId(kitList(kind), id); if(i) downloadFile(i.file); }
+async function previewKit(kind, id){
+  const i = byId(kitList(kind), id); if(!i) return;
+  const url = i.file ? await resolveFile(i.file) : "";
+  let body;
+  if(i.file && fileExt(i.file.name) === "pdf" && url)
+    body = `<iframe class="preview" title="Résumé preview" src="${esc(url)}"></iframe>`;
+  else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
+  else if(i.file) body = `<p class="muted">${esc(fileExt(i.file.name).toUpperCase())} files can't be previewed here. Download it to open it.</p>
+    <p><button class="btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(i.id)}">Download ${esc(i.file.name)}</button></p>`;
+  else body = `<p class="muted">Nothing to preview yet. Tap Edit to add your text.</p>`;
+  openModal(i.title, body, "Close", () => closeModal());
 }
 function copyKit(kind, id){
   const item = byId(kitList(kind), id);
   if(!item) return;
-  if(!item.content){ toast("Nothing to copy yet — add the text first."); return; }
+  if(!item.content){ toast(item.file ? "No text to copy — download the file, or add text in Edit." : "Nothing to copy yet. Tap Edit to add the text first."); return; }
   copyText(item.content, `“${item.title}” copied`);
 }
 function renderKit(){
-  const all = [...state.kitResumes, ...state.kitWorkday, ...state.kitAnswers];
-  const ready = all.filter(x => x.content).length;
-  const checks = [
-    ["Default résumé", state.kitResumes.some(r => r.isDefault && r.content)],
-    ["Workday text", state.kitWorkday.some(x => x.content)],
-    ["Saved answers", state.kitAnswers.some(x => x.content)]
-  ];
-  const pct = all.length ? Math.round(ready / all.length * 100) : 0;
-  document.getElementById("kitReady").innerHTML = `
-    <div class="card" style="margin-bottom:0">
-      <div class="row"><h3>Readiness</h3><span class="muted"><b>${ready} of ${all.length} ready</b></span></div>
-      <div class="progress"><div style="width:${pct}%"></div></div>
-      <div class="btnrow">${checks.map(([label, ok]) =>
-        `<span class="chip${ok ? "" : " grey"}">${ok ? "✓" : "○"} ${esc(label)}</span>`).join("")}</div>
-      ${all.length ? "" : `<p class="muted">Add a résumé, Workday text and saved answers so applying takes one tap to copy.</p>`}
-    </div>`;
-  document.getElementById("kitResumes").innerHTML = state.kitResumes.length
-    ? `<div class="kitgrid">${state.kitResumes.map(r => kitCard("resume", r)).join("")}</div>`
-    : `<div class="empty">No résumé versions yet. Add your first version and mark it default.</div>`;
-  document.getElementById("kitWorkday").innerHTML = state.kitWorkday.length
-    ? `<div class="kitgrid">${state.kitWorkday.map(x => kitCard("workday", x)).join("")}</div>`
-    : `<div class="empty">No Workday text yet. Add the role descriptions Workday asks you to paste.</div>`;
+ const q=norm((document.getElementById("kitSearch")||{}).value||"");
+ const has=(list,pat)=>list.some(x=>x.content&&(!pat||norm(x.title+" "+(x.group||"")).includes(pat)));
+ const checks=[["Résumé in your kit",state.kitResumes.some(x=>x.content||x.file)],["“Tell us about yourself”",has(state.kitAnswers,"about")],["“Why this role?”",has(state.kitAnswers,"why this role")],["Workday role description",state.kitWorkday.some(x=>x.content)]];
+ const done=checks.filter(x=>x[1]).length;
+ document.getElementById("kitReady").innerHTML=`<div class="card" style="margin-bottom:0"><div class="row"><h3>Your Kit ${done===4?"is ready ✓":""}</h3><span class="muted">${done} of 4 essentials</span></div><div class="progress"><div style="width:${done*25}%"></div></div>${checks.map(([l,ok])=>`<div class="readycheck"><span>${ok?"✓":"○"}</span>${esc(l)}</div>`).join("")}<p class="muted">${done===4?"Résumé and essential answers are ready — applying is paste, paste, submit.":"Add the missing essentials so applying is paste, paste, submit."}</p></div>`;
+ document.getElementById("resumeHead").textContent=`Your résumés · ${state.kitResumes.length}`;
+ const kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")+" "+((x.file&&x.file.name)||"")).includes(q);
+ const noMatch = what => `<div class="empty">No ${what} match your Kit search. Clear the search to see everything.</div>`;
+ const resumes = state.kitResumes.filter(kitMatch), workday = state.kitWorkday.filter(kitMatch);
+ document.getElementById("kitResumes").innerHTML = !state.kitResumes.length
+    ? `<div class="empty">No résumé versions yet. Add your first version and mark it default.</div>`
+    : resumes.length ? `<div class="kitgrid">${resumes.map(r => kitCard("resume", r)).join("")}</div>` : noMatch("résumés");
+  document.getElementById("kitWorkday").innerHTML = !state.kitWorkday.length
+    ? `<div class="empty">No Workday text yet. Add the role descriptions Workday asks you to paste.</div>`
+    : workday.length ? `<div class="kitgrid">${workday.map(x => kitCard("workday", x)).join("")}</div>` : noMatch("Workday text");
   document.getElementById("kitPresets").innerHTML = ANSWER_GROUPS.filter(g => g !== "Other").map(g =>
-    `<button type="button" onclick="openKitForm('answer', null, '${esc(g)}', '${esc(g)}')">+ ${esc(g)}</button>`).join("");
-  document.getElementById("kitAnswers").innerHTML = state.kitAnswers.length
-    ? ANSWER_GROUPS.map(g => {
-        const items = state.kitAnswers.filter(a => (a.group || "Other") === g);
+    `<button type="button" data-action="open-kit-form" data-kind="answer" data-preset-title="${esc(g)}" data-preset-group="${esc(g)}">+ ${esc(g)}</button>`).join("");
+  const answers = state.kitAnswers.filter(kitMatch);
+  document.getElementById("kitAnswers").innerHTML = !state.kitAnswers.length
+    ? `<div class="empty">No saved answers yet. Start from a preset heading above.</div>`
+    : !answers.length ? noMatch("saved answers")
+    : ANSWER_GROUPS.map(g => {
+        const items = answers.filter(a => (a.group || "Other") === g);
         return items.length
           ? `<h3 class="grouphead">${esc(g)}</h3><div class="kitgrid">${items.map(a => kitCard("answer", a)).join("")}</div>`
           : "";
-      }).join("")
-    : `<div class="empty">No saved answers yet. Start from a preset heading above.</div>`;
+      }).join("");
 }
 /* ---------------- settings ---------------- */
+const PROFILE_FIELDS = ["name","email","country","experience","targetRoles"];
 function fillSettings(){
-  const s = state.settings;
-  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
-    document.getElementById("set-" + k).value = s[k] || "";
-  document.getElementById("set-emailProvider").value = s.emailProvider || "";
-  document.getElementById("set-dailyScan").checked = !!s.dailyScan;
-  if(!document.getElementById("set-dailyScanTime").value) document.getElementById("set-dailyScanTime").value = "08:00";
+  for(const k of PROFILE_FIELDS) document.getElementById("set-" + k).value = state.settings[k] || "";
   renderMailStatus();
 }
 function saveSettings(){
-  const s = state.settings;
-  for(const k of ["name","email","country","experience","targetRoles","locations","payFloor","notice","hardNos","lastSynced","dailyScanTime","lastScan"])
-    s[k] = document.getElementById("set-" + k).value.trim();
-  s.emailProvider = document.getElementById("set-emailProvider").value;
-  s.dailyScan = document.getElementById("set-dailyScan").checked;
-  save(); renderAll();
+  const snap = snapshotState();
+  for(const k of PROFILE_FIELDS) state.settings[k] = document.getElementById("set-" + k).value.trim();
+  if(!commitState(snap)){
+    document.getElementById("settingsSaved").textContent = "Not saved — storage is full or blocked. Your typing is still here; free up space, then Save again.";
+    notSaved(false); return; // inputs keep the typed values; stored profile is unchanged
+  }
+  renderAll();
   document.getElementById("settingsSaved").textContent = "Saved ✓";
-  toast("Settings saved.");
+  toast("Profile saved.");
+}
+function copyBackup(){
+  // state holds only file references, so this backup cannot include file/audio
+  // contents — say so in the backup itself as well as on screen.
+  const backup = {
+    tracktohiredBackup: 1,
+    exportedAt: new Date().toISOString(),
+    includesUploadedFilesAndAudio: false,
+    note: "Tracker data only (applications, actions, notes/transcripts, feed, Kit text, settings, and file/recording names and sizes). Uploaded files and recording audio are NOT included; download those separately.",
+    state: JSON.parse(JSON.stringify(state))
+  };
+  copyText(JSON.stringify(backup, null, 2), "Backup copied (files and audio not included)");
+}
+// Feed search settings live in Feed -> Profile & resumes, not Settings.
+function saveFeedSettings(){
+  const snap = snapshotState();
+  const s = state.settings, val = id => document.getElementById(id).value.trim();
+  s.locations = val("feed-locations"); s.payFloor = val("feed-payFloor");
+  s.notice = val("feed-notice"); s.hardNos = val("feed-hardNos");
+  s.dailyScan = document.getElementById("feed-dailyScan").checked;
+  s.dailyScanTime = val("feed-dailyScanTime") || "08:00";
+  s.lastScan = val("feed-lastScan");
+  if(!commitState(snap)){ notSaved(false); return; } // keep typed values on screen to retry
+  renderAll(); toast("Feed settings saved.");
+}
+function openFeedProfile(){ showPage("feed"); setFeedTab("Profile & resumes"); }
+function renderDailyText(){
+  const on = !!state.settings.dailyScan, t = state.settings.dailyScanTime || "08:00";
+  const set = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+  set("howDailyRefresh", on
+    ? `After that, your daily scan (around ${esc(t)}) covers just the last day or so.`
+    : "After that, sync again whenever you like — or set up a daily scan in Feed → Profile &amp; resumes.");
+  set("howDailyState", on
+    ? `<b>Daily scan is on</b> (around ${esc(t)}). It covers just the last day or so, so it's quick. Open the tracker after a week and that sync simply covers the week.`
+    : "<b>Daily scan is off.</b> Nothing runs automatically until you set it up in Feed → Profile &amp; resumes (below). A manual sync simply covers the time since your last sync.");
+  set("howDailySetup", on
+    ? `Your daily scan is on, around ${esc(t)}. Change the time or turn it off in <b>Feed → Profile &amp; resumes</b> — and ask Muse to stop the daily job if you turn it off.`
+    : 'In <b>Feed → Profile &amp; resumes</b>, choose a morning time, tap <b>Set up daily scan</b>, and send Muse the message it gives you. Tick “Muse has set up my daily scan” only once Muse confirms the daily job exists.');
+  set("feedDailyText", on
+    ? `Daily scan is on, around ${esc(t)}. Once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.`
+    : "Daily scan is off — nothing runs automatically. When set up, once a day Muse syncs Gmail or Outlook since the last sync and scans the Feed for new Strong/Medium-fit roles, then reports only what changed. Read-only; Muse never sends mail.");
 }
 function renderMailStatus(){
   const s = state.settings;
@@ -1179,10 +1702,10 @@ function renderBoxes(){
     ["All applications", state.apps.length, "sec-all", say([["saved",count("Saved")],["applied",count("Applied")],["rejected",count("Rejected")],["in process",inProc]]) || "Every job you apply to", "folder"]
   ];
   document.getElementById("boxes").innerHTML = boxes.map(([label, n, target, sub, ic], i) =>
-    `<button class="box${i ? "" : " dark"}" type="button" onclick="scrollToSection('${target}')"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
+    `<button class="box${target === selectedHub ? " dark" : ""}" type="button" data-action="scroll-to-section" data-target="${esc(target)}"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
   document.getElementById("n-inprocess").textContent = inProc || "";
   document.getElementById("n-actions").textContent = pending || "";
-  document.getElementById("n-all").textContent = state.apps.length || "";
+  document.getElementById("n-all").textContent = state.apps.length || ""; document.getElementById("allSub").textContent = `${count("Applied")} applied · ${count("Rejected")} rejected · ${inProc} in process`; document.getElementById("n-notes").textContent = state.notes.length || "";
   document.getElementById("tapHint").hidden = !inProc;
 }
 function renderInProcess(){
@@ -1191,7 +1714,7 @@ function renderInProcess(){
   document.getElementById("inprocess").innerHTML = list.length ? list.map(a => {
     const open = openCardId === a.id;
     return `<article class="card inproc${open ? " open" : ""}">
-      <button class="cardhead" type="button" onclick="toggleCard('${a.id}')" aria-expanded="${open}">
+      <button class="cardhead" type="button" data-action="toggle-card" data-id="${esc(a.id)}" aria-expanded="${open}">
         <span class="title"><b>${esc(a.company)}</b> · ${esc(a.role)}<span class="step">${esc(nextStep(a))}</span></span>
         ${pill(a.status)}<span class="chev">${icon(open ? "up" : "down")}</span>
       </button>
@@ -1224,7 +1747,7 @@ function actionCard(x, extra){
   return `
     <div class="card actionitem${x.done ? " done" : ""}">
       <input class="check" type="checkbox" ${x.done ? "checked" : ""} aria-label="Mark done: ${esc(x.title)}"
-             onchange="toggleAction('${x.id}', this.checked)">
+             data-action="toggle-action" data-id="${esc(x.id)}">
       <div class="grow">
         <div class="action-title"><span class="chip${x.done ? " grey" : ""}">${esc(x.kind)}</span> <b>${esc(x.title)}</b>
           <span class="chip ${age.cls}">${esc(age.text)}</span></div>
@@ -1233,13 +1756,12 @@ function actionCard(x, extra){
         ${extra || ""}
       </div>
       <div class="btnrow">
-        <button class="btn small-btn" type="button" onclick="openActionForm('${x.id}')">Edit</button>
-        <button class="btn small-btn danger" type="button" onclick="deleteAction('${x.id}')">Delete</button>
+        <button class="btn small-btn" type="button" data-action="open-action-form" data-id="${esc(x.id)}">Edit</button>
+        <button class="btn small-btn danger" type="button" data-action="delete-action" data-id="${esc(x.id)}">Delete</button>
       </div>
     </div>`;
 }
-function toggleClub(encodedKey){
-  const key = decodeURIComponent(encodedKey);
+function toggleClub(key){
   if(clubOpen.has(key)) clubOpen.delete(key); else clubOpen.add(key);
   renderActions();
 }
@@ -1251,7 +1773,7 @@ function renderActions(){
     String(x.createdAt || "").localeCompare(String(y.createdAt || "")));
   if(!list.length){
     document.getElementById("actions").innerHTML =
-      `<div class="empty">Nothing needs your action. Add one with <b>Add action</b> — apply, reply, submit, decide.</div>`;
+      `<div class="empty">Nothing needs you right now. Sync Gmail or Outlook above to check again.</div>`;
     return;
   }
   // Club similar items: same kind + same title (case/space-insensitive), same done state.
@@ -1266,24 +1788,38 @@ function renderActions(){
     if(g.items.length === 1) return actionCard(g.items[0]);
     const open = clubOpen.has(g.key);
     const extra = `<p><button class="btn small-btn" type="button" aria-expanded="${open}"
-        onclick="toggleClub('${encodeURIComponent(g.key)}')">${open ? "Hide" : `+${g.items.length - 1} similar`}</button></p>
+        data-action="toggle-club" data-key="${esc(g.key)}">${open ? "Hide" : `+${g.items.length - 1} similar`}</button></p>
       ${open ? `<div class="clubsub">${g.items.slice(1).map(x => actionCard(x)).join("")}</div>` : ""}`;
     return actionCard(g.items[0], extra);
   }).join("");
 }
+function toggleFilters(){
+  const row = document.getElementById("filtersRow"), open = !row.classList.contains("open");
+  row.classList.toggle("open", open);
+  document.getElementById("filtersToggle").setAttribute("aria-expanded", String(open));
+  renderAllApps();
+}
+function clearFilters(){
+  document.getElementById("statusFilter").value = "All statuses";
+  document.getElementById("sourceFilter").value = "All sources";
+  document.getElementById("referralFilter").value = "All referrals";
+  renderAllApps();
+}
 function renderAllApps(){
   const q = norm(document.getElementById("search").value);
   const filter = document.getElementById("statusFilter").value || "All statuses";
-  const src = document.getElementById("sourceFilter").value || "All sources", sort = document.getElementById("sortBy").value;
+  const src = document.getElementById("sourceFilter").value || "All sources", ref = document.getElementById("referralFilter").value || "All referrals", sort = document.getElementById("sortBy").value;
   const list = state.apps.filter(a =>
-    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) &&
-    (!q || norm(a.company).includes(q) || norm(a.role).includes(q)));
+    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) && (ref === "All referrals" || normalizeReferral(a.referral) === ref) &&
+    (!q || [a.company,a.role,a.status,a.location,normalizeReferral(a.referral),a.source,a.contact].some(v => norm(v).includes(q))));
   list.sort((x,y) => sort === "company" ? x.company.localeCompare(y.company)
     : !x.dateApplied || !y.dateApplied ? (x.dateApplied ? -1 : y.dateApplied ? 1 : 0)
     : (sort === "old" ? 1 : -1) * x.dateApplied.localeCompare(y.dateApplied));
-  document.getElementById("allCount").textContent =
-    `Showing ${list.length} of ${state.apps.length} application${state.apps.length === 1 ? "" : "s"}` +
-    (filter !== "All statuses" ? ` · status: ${filter}` : "") + (src !== "All sources" ? ` · source: ${src}` : "") + (q ? ` · matching “${document.getElementById("search").value.trim()}”` : "");
+  const activeFilters = [filter !== "All statuses", src !== "All sources", ref !== "All referrals"].filter(Boolean).length;
+  const filtersOpen = document.getElementById("filtersRow").classList.contains("open");
+  document.getElementById("filtersToggle").textContent = `Filters${activeFilters ? ` (${activeFilters})` : ""} ${filtersOpen ? "↑" : "↓"}`;
+  document.getElementById("clearFilters").disabled = !activeFilters;
+  document.getElementById("allCount").textContent = `Showing ${list.length} of ${state.apps.length}`;
   if(!state.apps.length){
     document.getElementById("all").innerHTML =
       `<div class="empty">No applications yet. Sync from Gmail or Outlook, or use <b>Add a job</b>.</div>`;
@@ -1299,14 +1835,14 @@ function renderAllApps(){
     <thead><tr><th>Company</th><th>Role</th><th>Date applied</th><th>Status</th><th>Source</th><th>Referral</th><th></th></tr></thead>
     <tbody>${list.map(a => `
       <tr>
-        <td data-label="Company"><b>${esc(a.company)}</b></td>
+        <td data-label="Company"><b>${esc(a.company)}</b>${a.location ? `<span class="locline muted">${esc(a.location)}</span>` : ""}</td>
         <td data-label="Role">${esc(a.role)}</td>
         <td data-label="Date applied">${fmtDate(a.dateApplied)}</td>
-        <td data-label="Status">${pill(a.status)}</td>
+        <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select class="compact" data-action="set-app-field" data-id="${esc(a.id)}" data-field="status" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
         <td data-label="Source">${esc(a.source || "—")}</td>
-        <td data-label="Referral">${esc(a.referral || "—")}</td>
-        <td class="nolabel"><div class="btnrow">
-          <button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${openRowId === a.id ? "Close" : "Open"}</button>
+        <td data-label="Referral"><select class="compact" data-action="set-app-field" data-id="${esc(a.id)}" data-field="referral" aria-label="Referral for ${esc(a.company)}">${REFERRALS.map(x=>`<option${x===normalizeReferral(a.referral)?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
+        <td class="nolabel actions"><div class="btnrow">
+          ${safeUrl(a.link) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Link ↗</a>` : ""}<button class="btn small-btn" type="button" data-action="open-app-form" data-id="${esc(a.id)}">Edit</button><button class="btn small-btn" type="button" data-action="toggle-row" data-id="${esc(a.id)}" aria-label="Notes for ${esc(a.company)}: ${appNotes(a).length}" title="Notes">${icon("note")} ${appNotes(a).length}</button><button class="iconbtn" type="button" data-action="delete-app" data-id="${esc(a.id)}" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
         </div></td>
       </tr>
       ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a)}</div></td></tr>` : ""}
@@ -1320,11 +1856,11 @@ function renderNotes(){
         <h3>${esc(n.title)}</h3>
         <div class="btnrow">
           ${n.date ? `<span class="muted small">${fmtDate(n.date)}</span>` : ""}
-          <button class="btn small-btn" type="button" onclick="openNoteForm('${n.id}')">Edit</button>
-          <button class="btn small-btn danger" type="button" onclick="deleteNote('${n.id}')">Delete</button>
+          <button class="btn small-btn" type="button" data-action="open-note-form" data-id="${esc(n.id)}">Edit</button>
+          <button class="btn small-btn danger" type="button" data-action="delete-note" data-id="${esc(n.id)}">Delete</button>
         </div>
       </div>
-      ${n.body ? `<p style="white-space:pre-wrap">${esc(n.body)}</p>` : `<p class="muted">Blank — add your notes after the round.</p>`}
+      ${noteBodyHtml(n)}
     </article>`).join("")
     : `<div class="empty">No interview notes yet. Notes stay blank until you add them.</div>`;
 }
@@ -1335,7 +1871,7 @@ function feedCard(f){
   const open = openFeedId === f.id;
   return `
   <article class="card${open ? " open" : ""}">
-    <button class="roleline" type="button" onclick="toggleFeed('${f.id}')" aria-expanded="${open}">
+    <button class="roleline" type="button" data-action="toggle-feed" data-id="${esc(f.id)}" aria-expanded="${open}">
       <span class="score ${label.cls}">${hasScore(f) ? esc(f.score) : "—"}</span>
       <span class="who"><b>${esc(f.company)}</b> · ${esc(f.role)}</span>
       <span class="loc">${esc(f.location || "City not stated")}</span>
@@ -1351,56 +1887,119 @@ function feedCard(f){
       ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Apply link ↗</a></p>` : ""}
       <div class="row" style="margin-top:14px">
         <label class="field" style="min-width:210px"><span class="k">Move to</span>
-          <select onchange="moveFeed('${f.id}', this.value)" aria-label="Move ${esc(f.company)} to section">
+          <select data-action="move-feed" data-id="${esc(f.id)}" aria-label="Move ${esc(f.company)} to section">
             ${FEED_SECTIONS.slice(0,4).map(x => `<option${x === f.section ? " selected" : ""}>${esc(x)}</option>`).join("")}
           </select></label>
         <div class="btnrow">
-          ${f.section === "Already applied/excluded" ? "" : `<button class="btn primary small-btn" type="button" onclick="feedToTracker('${f.id}','Applied')">I applied</button>`}
-          ${f.section === "Shortlist" || f.section === "Archive" ? `<button class="btn small-btn" type="button" onclick="feedToTracker('${f.id}','Saved')">Save for later</button>` : ""}
-          <button class="btn small-btn" type="button" onclick="openFeedForm('${f.id}')">Edit</button>
-          <button class="btn small-btn danger" type="button" onclick="deleteFeed('${f.id}')">Delete</button>
+          ${f.section === "Already applied/excluded" ? "" : `<button class="btn primary small-btn" type="button" data-action="feed-to-tracker" data-id="${esc(f.id)}" data-status="Applied">I applied</button>`}
+          ${f.section === "Shortlist" || f.section === "Archive" ? `<button class="btn small-btn" type="button" data-action="feed-to-tracker" data-id="${esc(f.id)}" data-status="Saved">Save for later</button>` : ""}
+          <button class="btn small-btn" type="button" data-action="open-feed-form" data-id="${esc(f.id)}">Edit</button>
+          <button class="btn small-btn danger" type="button" data-action="delete-feed" data-id="${esc(f.id)}">Delete</button>
         </div>
       </div>
     </div>
   </article>`;
 }
+async function uploadFeedResume(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const err = checkFile(file, ["pdf","docx"], RESUME_MAX_MB, "Feed résumé");
+  if(err){ toast(err); input.value = ""; return; }
+  const old = state.feedResume;
+  let rec;
+  try{ rec = await storeBlob(file, file.name, file.type); }
+  catch(e){ toast("Not saved — that résumé could not be stored (storage full or blocked). Your previous version is unchanged."); input.value = ""; return; }
+  const snap = snapshotState();
+  state.feedResume = rec;
+  if(!commitState(snap)){
+    await removeStoredFile(rec);
+    notSaved(false); renderAll(); input.value = ""; return;
+  }
+  if(old) await removeStoredFile(old);
+  renderAll(); toast("Feed résumé version saved.");
+}
+function deleteFeedResume(){
+  if(!state.feedResume) return;
+  ask(`Delete the Feed résumé version “${state.feedResume.name}”? Your Kit résumés stay.`, "Delete", async () => {
+    const snap = snapshotState(), old = state.feedResume;
+    state.feedResume = null;
+    if(!commitState(snap)){ notSaved(false); renderAll(); return; }
+    await removeStoredFile(old);
+    renderAll(); toast("Feed résumé version deleted.");
+  });
+}
+async function previewFeedResume(){
+  const fr = state.feedResume; if(!fr) return;
+  const url = await resolveFile(fr);
+  openModal(fr.name, fileExt(fr.name) === "pdf" && url
+    ? `<iframe class="preview" title="Feed résumé preview" src="${esc(url)}"></iframe>`
+    : `<p class="muted">DOCX files can't be previewed here. Download it to open it.</p>
+       <p><button class="btn" type="button" data-action="download-feed-resume">Download</button></p>`,
+    "Close", () => closeModal());
+}
 function renderFeed(){
   const st = state.settings, n = state.feed.filter(f => f.section === "Shortlist").length;
   document.getElementById("navFeedCount").textContent = n || "";
-  document.getElementById("scanStatus").textContent = (st.dailyScan ? `Daily scan set for ${st.dailyScanTime || "08:00"}` : "Daily scan is off") + " · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
+  document.getElementById("scanStatus").textContent = (st.dailyScan ? "Daily scan on" : "Daily scan off — set it up in Feed → Profile & resumes") + " · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
   document.getElementById("scanNotes").textContent = st.lastScanNotes || "Nothing yet. After a scan, Muse lists what it checked and rejected here.";
   document.getElementById("feedTools").hidden = feedTab === "Profile & resumes" || !state.feed.length;
   document.getElementById("feedTabs").innerHTML = FEED_SECTIONS.map(s => {
     const n = s === "Profile & resumes" ? "" : ` (${state.feed.filter(f => f.section === s).length})`;
-    return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" onclick="setFeedTab('${esc(s)}')">${esc(s)}${n}</button>`;
+    return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" data-action="set-feed-tab" data-tab="${esc(s)}">${esc(s.replace("Already applied/excluded","Already applied / excluded"))}${n}</button>`;
   }).join("");
   const box = document.getElementById("feedList");
   if(feedTab === "Profile & resumes"){
-    const s = state.settings;
-    const rows = [
-      ["Name", s.name], ["Email address", s.email], ["Country", s.country], ["Experience", s.experience],
-      ["What roles", s.targetRoles], ["Locations", s.locations],
-      ["Pay floor", s.payFloor], ["Notice period", s.notice], ["Hard no's", s.hardNos],
-      ["Imports from", s.emailProvider === "none" ? "None" : providerLabel()],
-      ["Last synced", s.lastSynced || "Not synced yet"]
-    ];
+    const s = state.settings, fr = state.feedResume;
+    const rows = [["Name", s.name], ["Email address", s.email], ["Country", s.country],
+      ["Experience", s.experience], ["What roles", s.targetRoles],
+      ["Imports from", providerLabel()], ["Last synced", s.lastSynced || "Not synced yet"]];
     box.innerHTML = `
       <div class="card">
         <h3>Profile</h3>
         ${rows.some(([,val]) => val)
           ? `<div class="grid" style="margin-top:14px">${rows.map(([k,val]) =>
               `<div><div class="k">${esc(k)}</div>${esc(val || "—")}</div>`).join("")}</div>`
-          : `<p class="muted">No profile yet. Add your name, country, experience and what roles you want in Settings so the feed can score roles for you.</p>`}
-        <p style="margin-top:16px"><button class="btn" type="button" onclick="showPage('settings')">Edit in Settings</button></p>
+          : `<p class="muted">No profile yet. Add your name, email, country, experience and what roles you want in Settings.</p>`}
+        <p style="margin-top:16px"><button class="btn" type="button" data-action="show-page" data-page="settings">Edit in Settings</button></p>
       </div>
       <div class="card">
-        <h3>Résumés</h3>
+        <h3>Feed search settings</h3>
+        <div class="settings-grid">
+          <label class="field full"><span class="k">Locations</span><input type="text" id="feed-locations" value="${esc(s.locations || "")}" placeholder="e.g. cities, or Remote"></label>
+          <label class="field"><span class="k">Pay floor</span><input type="text" id="feed-payFloor" value="${esc(s.payFloor || "")}" placeholder="Your minimum pay"></label>
+          <label class="field"><span class="k">Notice period</span><input type="text" id="feed-notice" value="${esc(s.notice || "")}" placeholder="e.g. 30 days"></label>
+          <label class="field full"><span class="k">Hard no's</span><input type="text" id="feed-hardNos" value="${esc(s.hardNos || "")}" placeholder="e.g. No sales quota roles"></label>
+        </div>
+        <h3 style="margin-top:22px">Daily scan</h3>
+        <div class="settings-grid">
+          <label class="checkline"><input type="checkbox" id="feed-dailyScan" ${s.dailyScan ? "checked" : ""}> Muse has set up my daily scan</label>
+          <label class="field"><span class="k">Around</span><input type="time" id="feed-dailyScanTime" value="${esc(s.dailyScanTime || "08:00")}"></label>
+          <label class="field"><span class="k">Last scan</span><input type="text" id="feed-lastScan" value="${esc(s.lastScan || "")}" placeholder="Not scanned yet"></label>
+        </div>
+        <p class="muted small" id="feedDailyText"></p>
+        <div class="btnrow"><button class="btn primary" type="button" data-action="save-feed-settings">Save feed settings</button>
+        <button class="btn ink" type="button" data-action="open-daily-scan">Set up daily scan</button></div>
+      </div>
+      <div class="card${fr ? "" : " needs-files"}">
+        <h3>Feed résumé version</h3>
+        <p class="muted small">The version Muse scores Feed roles against. Stored separately from your Kit résumés, and separately from your tracker data. PDF or DOCX, max ${RESUME_MAX_MB} MB.</p>
+        ${fr ? `<p class="fileline"><b>${esc(fr.name)}</b> · ${esc(fmtSize(fr.size))}${fr.uploadedAt ? " · added " + esc(fmtDate(fr.uploadedAt)) : ""}</p>
+        <div class="btnrow"><button class="btn small-btn" type="button" data-action="preview-feed-resume">Preview</button>
+        <button class="btn small-btn" type="button" data-action="download-feed-resume">Download</button>
+        <button class="btn small-btn danger" type="button" data-action="delete-feed-resume">Delete</button></div>`
+        : `<p class="muted">No Feed résumé version yet.</p>`}
+        <label class="field needs-files" style="margin-top:14px"><span class="k">${fr ? "Replace with" : "Upload"} PDF / DOCX</span>
+          <input type="file" id="feedResumeFile" accept=".pdf,.docx" data-action="feed-resume-upload"></label>
+      </div>
+      <div class="card">
+        <h3>Kit résumés</h3>
         ${state.kitResumes.length
           ? `<ul class="plainlist">${state.kitResumes.map(r =>
-              `<li><b>${esc(r.title)}</b>${r.isDefault ? ' <span class="chip">Default</span>' : ""} <span class="muted small">${(r.content || "").length} characters</span></li>`).join("")}</ul>`
-          : `<p class="muted">No résumé versions yet — add them in Kit.</p>`}
-        <p><button class="btn" type="button" onclick="showPage('kit')">Open Kit</button></p>
+              `<li><b>${esc(r.title)}</b>${r.isDefault ? ' <span class="chip">Default</span>' : ""} <span class="muted small">${r.file ? esc(r.file.name) : (r.content || "").length + " characters"}</span></li>`).join("")}</ul>`
+          : `<p class="muted">No Kit résumé versions yet — add them in Kit.</p>`}
+        <p><button class="btn" type="button" data-action="show-page" data-page="kit">Open Kit</button></p>
       </div>`;
+    renderDailyText();
     return;
   }
   renderFeedList();
@@ -1411,7 +2010,7 @@ function renderFeedList(){
   const all = state.feed.filter(f => f.section === feedTab);
   const strong = all.filter(f => hasScore(f) && Number(f.score) >= 70), medium = all.filter(f => hasScore(f) && Number(f.score) >= 60 && Number(f.score) < 70);
   document.getElementById("fitFilters").innerHTML = short ? [["All","All"],["Strong",`Strong fit 70+ (${strong.length})`],["Medium",`Medium fit 60–69 (${medium.length})`]]
-    .map(([k,t]) => `<button type="button" class="${fitFilter === k ? "active" : ""}" aria-pressed="${fitFilter === k}" onclick="fitFilter='${k}';renderFeedList()">${t}</button>`).join("") : "";
+    .map(([k,t]) => `<button type="button" class="${fitFilter === k ? "active" : ""}" aria-pressed="${fitFilter === k}" data-action="set-fit-filter" data-filter="${esc(k)}">${t}</button>`).join("") : "";
   let list = !short || fitFilter === "All" ? all : fitFilter === "Strong" ? strong : medium;
   list = list.filter(f => !q || norm([f.company, f.role, f.location].join(" ")).includes(q)).sort((x,y) => (Number(y.score) || 0) - (Number(x.score) || 0));
   const empties = {
@@ -1420,29 +2019,135 @@ function renderFeedList(){
     "Archive": "Archive is empty. Weak fit, closed/expired and hard-gate roles go here, with the reason.",
     "Already applied/excluded": "Nothing excluded yet. Roles you have already applied to are kept here so they never reappear in your Shortlist."
   };
-  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches.</p>` : "";
+  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches. ${state.settings.dailyScan ? "The daily scan keeps looking." : "Scan now, or set up a daily scan in Feed → Profile &amp; resumes to keep looking."}</p>` : "";
   box.innerHTML = notice + (list.length ? list.map(feedCard).join("")
     : `<div class="empty">${all.length ? "No roles match that search or filter." : empties[feedTab]}</div>`);
 }
 function renderAll(){
-  tidyFeed();
-  renderBoxes();
-  renderMailStatus();
-  renderInProcess();
-  renderActions();
-  renderAllApps();
-  renderNotes();
-  renderFeed();
-  renderKit();
+  // Each section renders on its own: one bad row must never kill the page.
+  // Click handling is delegated (below) and bound before the first render,
+  // so a failing section can never stop the rest of the page responding.
+  const sections = [
+    ["files", hydrateFiles], ["normalize", normalizeApps], ["feed cleanup", tidyFeed],
+    ["daily text", renderDailyText], ["hub boxes", renderBoxes],
+    ["mail status", renderMailStatus], ["in process", renderInProcess],
+    ["take action", renderActions], ["all applications", renderAllApps],
+    ["interview notes", renderNotes], ["feed", renderFeed], ["kit", renderKit]
+  ];
+  for(const [name, fn] of sections){
+    try{ fn(); }catch(e){ console.error("TrackToHired section failed:", name, e); }
+  }
 }
 
-/* ---------------- init ---------------- */
+/* ---------------- one delegated event handler ----------------
+   Every interactive element carries data-action (plus data-* arguments).
+   There are no inline handlers anywhere: markup, including rows rendered
+   later, never needs wiring of its own. ACTIONS maps each action to the
+   one event type it answers, so e.g. a checkbox click cannot also fire
+   its change action. bindDelegation() runs before the first render. */
+const ACTIONS = {
+  "show-page": ["click", el => showPage(el.dataset.page)],
+  "scroll-to-section": ["click", el => scrollToSection(el.dataset.target)],
+  "toggle-section": ["click", el => toggleSection(el.dataset.section)],
+  "toggle-filters": ["click", () => toggleFilters()],
+  "clear-filters": ["click", () => clearFilters()],
+  "open-sync": ["click", () => openSync()],
+  "refresh-sync-msg": ["change", () => refreshSyncMsg()],
+  "open-scan": ["click", () => openScan()],
+  "open-daily-scan": ["click", () => openDailyScan()],
+  "open-feed-profile": ["click", () => openFeedProfile()],
+  "save-settings": ["click", () => saveSettings()],
+  "save-feed-settings": ["click", () => saveFeedSettings()],
+  "copy-backup": ["click", () => copyBackup()],
+  "save-bar": ["click", () => saveBarAction()],
+  "try-close": ["click", () => tryClose()],
+  "ask-yes": ["click", () => answerAsk(true)],
+  "ask-no": ["click", () => answerAsk(false)],
+  "overlay-backdrop": ["click", (el, ev) => { if(ev.target === el) tryClose(); }],
+  "modal-submit": ["submit", (el, ev) => submitModal(ev)],
+  "render-all-apps": ["change", () => renderAllApps()],
+  "search-apps": ["input", () => renderAllApps()],
+  "search-feed": ["input", () => renderFeedList()],
+  "search-kit": ["input", () => renderKit()],
+  "open-app-form": ["click", el => openAppForm(el.dataset.id || undefined)],
+  "delete-app": ["click", el => deleteApp(el.dataset.id)],
+  "set-app-field": ["change", el => setAppField(el.dataset.id, el.dataset.field, el.value)],
+  "toggle-card": ["click", el => toggleCard(el.dataset.id)],
+  "toggle-row": ["click", el => toggleRow(el.dataset.id)],
+  "open-round": ["click", el => openRound(el.dataset.id, el.dataset.roundId || undefined)],
+  "delete-round": ["click", el => deleteRound(el.dataset.id, el.dataset.roundId)],
+  "open-app-notes": ["click", el => openAppNotes(el.dataset.id)],
+  "open-action-form": ["click", el => openActionForm(el.dataset.id || undefined)],
+  "toggle-action": ["change", el => toggleAction(el.dataset.id, el.checked)],
+  "delete-action": ["click", el => deleteAction(el.dataset.id)],
+  "toggle-club": ["click", el => toggleClub(el.dataset.key)],
+  "open-note-form": ["click", el => openNoteForm(el.dataset.id || undefined)],
+  "delete-note": ["click", el => deleteNote(el.dataset.id)],
+  "copy-note-field": ["click", el => copyNoteField(el.dataset.id, el.dataset.field, el.dataset.label)],
+  "download-note-audio": ["click", el => downloadNoteAudio(el.dataset.id)],
+  "toggle-note-recorder": ["change", () => toggleNoteRecorder()],
+  "start-recording": ["click", () => startRecording()],
+  "stop-recording": ["click", () => stopRecording()],
+  "download-draft-audio": ["click", () => downloadDraftAudio()],
+  "remove-note-audio": ["click", () => removeNoteAudio()],
+  "note-audio-upload": ["change", el => handleNoteAudioUpload(el)],
+  "open-feed-form": ["click", el => openFeedForm(el.dataset.id || undefined)],
+  "toggle-feed": ["click", el => toggleFeed(el.dataset.id)],
+  "move-feed": ["change", el => moveFeed(el.dataset.id, el.value)],
+  "feed-to-tracker": ["click", el => feedToTracker(el.dataset.id, el.dataset.status)],
+  "delete-feed": ["click", el => deleteFeed(el.dataset.id)],
+  "set-feed-tab": ["click", el => setFeedTab(el.dataset.tab)],
+  "set-fit-filter": ["click", el => setFitFilter(el.dataset.filter)],
+  "preview-feed-resume": ["click", () => previewFeedResume()],
+  "download-feed-resume": ["click", () => downloadFeedResume()],
+  "delete-feed-resume": ["click", () => deleteFeedResume()],
+  "feed-resume-upload": ["change", el => uploadFeedResume(el)],
+  "open-kit-form": ["click", el => openKitForm(el.dataset.kind, el.dataset.id || null,
+    el.dataset.presetTitle || undefined, el.dataset.presetGroup || undefined)],
+  "copy-kit": ["click", el => copyKit(el.dataset.kind, el.dataset.id)],
+  "set-default-resume": ["click", el => setDefaultResume(el.dataset.id)],
+  "download-kit-file": ["click", el => downloadKitFile(el.dataset.kind, el.dataset.id)],
+  "preview-kit": ["click", el => previewKit(el.dataset.kind, el.dataset.id)],
+  "delete-kit": ["click", el => deleteKit(el.dataset.kind, el.dataset.id)]
+};
+function handleDelegatedEvent(ev){
+  try{
+    if(ev.type === "keydown"){ if(ev.key === "Escape") escapeKey(); return; }
+    const el = ev.target.closest ? ev.target.closest("[data-action]") : null;
+    if(!el) return;
+    const action = ACTIONS[el.dataset.action];
+    if(!action) return;
+    const [type, run] = action;
+    if(ev.type !== type) return;
+    run(el, ev);
+  }catch(e){
+    console.error("TrackToHired action failed:", ev.type, e);
+    try{ toast("Something went wrong there — the rest of your tracker still works. Try again."); }catch(_){}
+  }
+}
+let delegationBound = false;
+function bindDelegation(){
+  if(delegationBound) return;
+  delegationBound = true;
+  for(const type of ["click", "change", "input", "submit", "keydown"])
+    document.addEventListener(type, handleDelegatedEvent);
+}
+
+/* ---------------- init ----------------
+   Handlers first, then static scaffolding, then the first render: even if
+   a section throws while rendering, every button already works. */
+bindDelegation();
 document.getElementById("nav").innerHTML = PAGES.map(([id,label],i) =>
-  `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" onclick="showPage('${id}')">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
+  `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" data-action="show-page">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
+document.getElementById("referralFilter").innerHTML=`<option>All referrals</option>`+REFERRALS.map(x=>`<option>${esc(x)}</option>`).join("");
 document.getElementById("sourceFilter").innerHTML = `<option>All sources</option>` + SOURCES.map(x => `<option>${esc(x)}</option>`).join("");
 document.getElementById("statusFilter").innerHTML =
   `<option>All statuses</option>` + STATUSES.map(s => `<option>${esc(s)}</option>`).join("");
+document.querySelectorAll("[data-max-mb]").forEach(el => {
+  el.textContent = (el.dataset.maxMb === "audio" ? AUDIO_MAX_MB : RESUME_MAX_MB) + " MB";
+});
 renderAll();
+migrateLegacyFiles().then(() => hydrateFiles());
 </script>
 </body>
 </html>

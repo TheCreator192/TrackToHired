@@ -2,7 +2,7 @@
 
 A free job application tracker that runs inside your own Muse. Your tracker, your Gmail or Outlook, your data.
 
-![Sample tracker with made-up jobs](images/sample-tracker.png)
+![Sample TrackToHired tracker with made-up jobs](images/sample-tracker.png)
 
 ## Install with Muse
 
@@ -12,7 +12,10 @@ Paste this one line into a new Muse chat:
 Install https://github.com/TheCreator192/TrackToHired
 ```
 
-Your Muse follows [INSTALL.md](INSTALL.md) and copies the finished app from [`app/`](app/). It starts empty, stays private to you, and asks once before building.
+Your Muse follows [INSTALL.md](INSTALL.md) and copies the finished app from [`app/`](app/). It starts empty and stays private to you. Already have a tracker? Muse will ask: overwrite, make a new one, or skip and use the existing one.
+
+Pasting that line is your go-ahead: Muse installs this code as it is, with no build-from-scratch alternative. Muse may still show its own safety prompt for outside code — confirm it and the install continues.
+
 
 **Were you sent here by an older TrackToHired message?** The files it names are now in the [`tracker/`](tracker/) folder. Muse should follow [INSTALL.md](INSTALL.md) instead.
 
@@ -27,10 +30,7 @@ New to Muse? Get it at https://muse.ai/join — referral code `78W4MF` in Settin
 
 ## After installing
 
-1. Connect Gmail or Outlook read-only. Say: `Import my applications from Gmail or Outlook, last 30 days`
-2. Share résumé + target roles to turn on the feed.
-3. Daily: `Update my tracker from Gmail or Outlook since yesterday`
-4. Change anything by prompting Muse.
+Muse asks once: Gmail or Outlook, and import the last 30, 60 (recommended) or 90 days, read-only. Then it asks for your résumé and target roles for the Feed, sets everything up, and opens your tracker. Change anything later by prompting Muse.
 
 ## Get a new version
 

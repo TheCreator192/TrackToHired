@@ -1,5 +1,7 @@
 # 01 — Tracker master prompt (copy-paste into Muse, attach SPEC.md)
 
+First check quietly whether I already have a TrackToHired tracker. If I do, say only: "You already have a TrackToHired tracker. Overwrite it, make a new one, or skip and use the existing one?" and wait. Skip = open the existing one and stop. Never overwrite without my yes (back up first). If I don't have one, don't mention it — install directly, no long explanations or feature lists.
+
 Build my TrackToHired exactly as specified below and in SPEC.md. This is a plain, simple, Gmail or Outlook-connected intelligent job-application tracker for a job seeker tracking their own applications. Build it complete in one build. Do not ask me to review a draft, check a checklist, or send fixes. Before presenting it, run the acceptance checklist yourself, fix every failure yourself, and repeat until every item passes. Only then present the finished tracker and tell me I can modify anything by prompting you.
 
 No pricing, no admin, no selling/why copy, no sample/private data inside the tracker. Start empty with a clear first action. Never invent my experience, metrics, titles, dates or skills.
@@ -35,12 +37,17 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 - Settled items close and never resurrect. Action bullets (apply/submit/calendar) are never parsed as interview rounds.
 
 ### All applications
-- Company-first table: company bold first, role second; unknown role = "Role not stated in email" in muted text.
-- Columns: Company · Role · Date applied · Status · Source · Referral.
-- Search, status filter, source filter, sort. Count line always matches rows shown. Stacks cleanly on phone, no sideways scroll.
+- Company-first table: company bold first with location on its own line under it, role second; unknown role = "Role not stated in email" in muted text. Words never break mid-word; status/referral dropdowns are small; the table stacks at tablet width (≤1279px), before phone width, with no sideways scroll.
+- Columns: Company · Role · Date applied · Status · Source · Referral, plus Job link / Edit / Notes actions.
+- Search, a Filters button that shows how many filters are active — "Filters (n)" — with Clear filters (status/source/referral), and sort. Count line always matches rows shown. Show/Hide stays at the right edge of the collapsed All applications and Interview notes cards, including on phone.
 
 ### Interview notes
-- Per application / per round, blank by default. I write my own. Recording/transcription only with explicit consent of all participants where lawful.
+- Per application / per round, blank by default: notes, transcript and prep brief, each copyable, with edit/delete.
+- Recorder is consent-gated: Record and audio upload stay disabled until I confirm everyone consented and recording is lawful where we are. Then: record with a timer, stop, preview the audio, download it.
+- Live transcription is optional and off by default; if I tick it, disclose that my browser's speech service may process the audio online, and let me check the transcript. If the browser cannot do it, say so.
+- Record at a low speech bitrate (about 32 kbps) with elapsed and time-left shown; stop automatically at the limit keeping the audio; closing the form while recording must ask; unticking consent stops the recording. Never discard a recording for size — if saving fails, keep the form open and offer Download.
+- Audio upload max 15 MB, and never auto-transcribe an uploaded file — the transcript stays what I type or paste.
+- Uploaded files and recordings live in the Space's own file storage, separately from tracker state, which holds only a reference — never base64 in state. Every save must be checked: if storage is full, undo the change, keep the form open and say it was not saved. Verify by uploading a 5 MB file, reloading, and confirming it is still there; if storage cannot hold the promised 10/15 MB, tell me the real limit and label it.
 
 ## Feed — personalised Opportunity Radar, in place
 - Sub-sections in this order: **Shortlist · Pursuing · Archive · Already applied/excluded · Profile & resumes**.
@@ -55,10 +62,13 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 - Experience as years bands only: 0–2, 3–5, 5–10, 10–15, 15+. JD-estimated labelled as estimated.
 - Each expanded role: why it fits (2 bullets), risks/gates, recommended résumé version, direct apply link, posted/checked dates.
 - Sources: employer career pages + public ATS boards only. No LinkedIn scraping; LinkedIn roles I paste in are fine.
-- The daily scan stays off until I ask for it. Never say it is running when it is not.
+- The daily scan stays off until I ask for it. Never say it is running when it is not: every daily-scan line (Feed scan status, the no-Strong-fit banner, How to use) is conditional on whether it is actually set up.
+- Marking a role applied, or saving it for later, copies its job link into my tracker row — only the link; why-it-fits and risks stay in Feed.
+- Feed → Profile & resumes holds my feed search settings (locations, pay floor, notice period, hard no's), the daily scan controls, and a separate Feed résumé version (PDF or DOCX, max 10 MB: upload/replace, preview, download, delete), stored separately from my Kit résumés.
 
 ## Kit
-- Résumé versions: multiple, one marked default, add/edit/delete.
+- Résumé versions: multiple, one marked default. Upload a PDF, DOC, DOCX, TXT or MD file (max 10 MB), paste the text, or both — a TXT/MD upload also fills the text. Download, copy text, preview (PDF and text inline; DOC/DOCX download to view), edit (replace or remove the file), delete.
+- Kit search that matches nothing says so in each section instead of leaving blank space.
 - Standard question answers / write-ups: about, why this role, why this company, why move, achievement, cover note.
 - Workday role descriptions.
 - One-tap copy on every item, character counts, readiness line "N of M ready".
@@ -66,19 +76,20 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## How to use — its own page
 - Reached from the left pane / bottom nav and from the How to use button on Home. Never a Home overlay or inline expansion.
-- Contents, in order: section map (what Home/Feed/Kit/Settings do), Gmail or Outlook sync rules, first-sync options, getting-started checklist, three ways to get applications in (Gmail or Outlook sync / paste link / add manually), manual-close note, **Open Home** button.
+- Contents, in order: section map (what Home/Feed/Kit/Settings do), Gmail or Outlook sync rules, first-sync options (30 / 60 recommended / 90 days — say so in full, no dangling "below"), three ways to get applications in (Gmail or Outlook sync / paste a job link into Add a job / add manually with no link), how to set up the daily scan in Feed → Profile & resumes (worded for whether it is on or off), manual-close note, **Open Home** button with a real icon, not a text glyph.
 
 ## Settings
-- Profile: name, target roles, locations, pay floor, notice period, hard no's.
-- Gmail or Outlook: status, last synced, Sync now, first-sync window.
-- No fake disconnect button if there is no OAuth connection to disconnect.
+- The mail row (Gmail or Outlook · last synced) + **Sync now**, Profile — **Name, Email, Country, Experience, What roles are you looking for?** — with a **Save** button, and **Copy a backup** stating that uploaded files and recording audio are not included in the copy.
+- Feed search settings (locations, pay floor, notice, hard no's) and the daily scan live in Feed → Profile & resumes, not Settings.
+- Sync now keeps a Gmail/Outlook picker. No fake disconnect button if there is no OAuth connection to disconnect.
 
 ## Data rules — hard rules, no exceptions
 - Statuses exactly, in this order: **Saved, Applied, Screening, Interviewing, Outcome awaited, Offer, Rejected**.
 - **Outcome awaited is a real status everywhere**: summary chip, dropdown, filters and counts must all show it and agree. Never show Interviewing in a summary when the dropdown says Outcome awaited. This consistency rule applies to every status: one status value drives chip, dropdown, filter membership and counts.
 - Editable status dropdown on every row. Filter chips include Outcome awaited.
 - Past interview dates auto-become Done, and after the final round the status becomes Outcome awaited. Never show a past round as upcoming. Once a timeline has passed, update status from email/my messages or ask me.
-- Referral label editable on every row: **Referral / Direct application / Looking for referral**.
+- Referral label from one shared list everywhere — row dropdown, Add/Edit form, filter, history: **Not set / Referral / Direct application / Looking for referral**. Migrate any legacy "Direct" to Direct application and blanks to Not set.
+- Every application has a **Job link** I can add and edit (http/https only), shown on the row and in its detail. Adding a job by pasting its link sets the source to Pasted link.
 - Sources exactly: **From email / Curated feed / Pasted link / Added manually**.
 - Notes: short labelled bullets only — Stage: / Done: / Next: / Due: / Watch: — one point per line; paragraphs auto-split into bullets. Company before role. City shown; Remote only when truly remote.
 - Duplicate guard: same company+role refused with a clear message. Impossible dates refused.
@@ -86,7 +97,7 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 
 ## Gmail or Outlook import — read-only, job email only
 - Gmail or Outlook read-only: search/read only. Never send, draft, edit, label, archive or trash. Only job-application email — do not check or surface non-job email unless I explicitly ask.
-- First import: last 30 days by default; offer 60/90 expand. Then sync since last sync, via Sync now and any daily update I approve.
+- First import: offer 30 / 60 (recommended, enough context to club rounds and name roles) / 90 days prominently; 60 if no pick. Before calling any role unknown, cross-check tracker, Feed including already applied/excluded, memory/notes, and earlier emails in the window. Then sync since last sync, via Sync now and any daily update I approve.
 - **Clubbing**: one row per company+role. Multiple emails (confirmation, interview invites, reschedules, rejection) update the same row and advance stage by latest signal. Unknown-role emails club into the known role at the same company. Same company, different role = separate rows.
 - Company = hiring employer, never a person/recruiter name, never an ATS/job board (LinkedIn, Greenhouse, Workday, Naukri, Indeed...). Read the email body for employer/role.
 - Interviewing only on an explicit invite/schedule. Rejection/closed wording marks Rejected. "Application did not go through" = Take action (Apply again), not Applied.
@@ -97,11 +108,11 @@ No "New here? Start" box, no hero, no concept explanation on Home.
 ## Visual
 - Super clean, simple, intuitive — a school-going kid should navigate it. Nothing to dig for. One consistent label per thing; label and score/status agree at a glance.
 - Archivo headings, system font body, IBM Plex Mono kickers; ink #0d2423, dim #515d56, bg #f3f6f2, surface #fcfcfc, border #d5ddd6, accent #e85130, teal #11524a, gold #96650f; status dots: Screening #b98014, Interviewing #9535ea, Outcome awaited #117670; flat cards radius 16, buttons radius 12.
-- Mobile-first. No overlap, clipping, wrapped/clipped words or horizontal scroll at phone width. Every entry-point box clickable, hand cursor/highlight on clickables.
+- Mobile-first. No overlap, clipping, wrapped/clipped words or horizontal scroll at phone width. Icons are drawn (inline SVG), never text-glyph icons. Every entry-point box clickable, hand cursor/highlight on clickables.
 
 ## Build order and self-check — your job, not mine
 1. Build the tracker (Home, Kit, How to use, Settings) and the Feed shell.
-2. Ask me only for what only I can give: Gmail or Outlook connection, and for the Feed my résumé, target roles, locations, pay floor and hard no's.
-3. Import my applications from Gmail or Outlook (last 30 days) and build my personalised Feed.
+2. Ask me only, in one short message: Gmail or Outlook, and import the last 30, 60 (recommended) or 90 days, read-only, job emails only.
+3. Import that period, then ask for my résumé, target roles, locations, pay floor, notice period and hard no's for the Feed (or "skip"). Set everything up once: import, Feed profile, first scan, daily scan unless I say no.
 4. **Before presenting anything**: run the acceptance checklist in SPEC.md item by item against the actual built space — click every box, button and nav item, expand rows, test filters/search/counts, test at phone width. Fix every failure yourself and re-check until every item passes. Do not present a version with a known failure, and do not ask me to find defects.
-5. Present the finished tracker with a short summary of what was imported and what is in my Feed, and tell me I can modify anything by prompting you.
+5. Open the finished tracker and send only "All set: [link]". No summary, tips or feature tour after that — let me explore. Answer only what I ask next.
