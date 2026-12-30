@@ -46,6 +46,8 @@ Fix what fails, then delete every made-up job. **Keep the results to yourself.**
 >
 > Which email do you use for job applications, Gmail or Outlook? I'll only read job emails and add your last 30 days.
 
+If you can show tappable replies, show exactly two: **Connect Gmail** and **Connect Outlook**.
+
 **8. Connect the one they pick.** Their answer is the yes for connecting that account and for this first import. Connect it read-only: never send, draft, edit, label, archive or delete anything. Then import the last 30 days and reply in one or two lines: how many jobs were added, and anything you need them to confirm. If they'd rather not connect, say they can add jobs by hand or by pasting links.
 
 Don't offer the Feed, a daily scan or a longer import here. When they ask for one:
