@@ -503,7 +503,7 @@ const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>
 const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };
 const dotClass = s => String(s).split(" ")[0];
 const pill = s => `<span class="pill"><span class="dot ${esc(dotClass(s))}"></span>${esc(s)}</span>`;
-function logHistory(a, text){ (a.history = a.history || []).unshift({at: today(), text}); }
+function logHistory(a, text){ if(!Array.isArray(a.history)) a.history = []; a.history.unshift({at: today(), text}); }
 
 function normalizeReferral(v){ return v === "Direct" ? "Direct application" : REFERRALS.includes(v) ? v : "Not set"; }
 // One referral list and one job-link field everywhere, however the data arrived.
@@ -524,7 +524,7 @@ function normalizeApps(){
   if(changed && !save()){ state = JSON.parse(snap); warnNotSaved(); return false; }
   return changed;
 }
-const newTextId = () => "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+function newTextId(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,10); }
 function ensureIds(base){
   const seen = new Set();
   const fixList = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object" && !Array.isArray(x) && Object.keys(x).length).map(x => {
@@ -533,7 +533,7 @@ function ensureIds(base){
     seen.add(id); x.id = id; return x;
   });
   base.apps = fixList(base.apps);
-  for(const a of base.apps) a.rounds = fixList(a.rounds);
+  for(const a of base.apps){ a.rounds = fixList(a.rounds); a.history = Array.isArray(a.history) ? a.history.filter(h => h && typeof h === "object" && !Array.isArray(h)) : []; }
   base.actions = fixList(base.actions);
   base.notes = fixList(base.notes);
   for(const n of base.notes) if(typeof n.appId === "number" && Number.isFinite(n.appId)) n.appId = String(n.appId);
@@ -544,8 +544,9 @@ function ensureIds(base){
   return base;
 }
 function load(){
+  let raw = null;
   try{
-    const raw = localStorage.getItem(STORE_KEY);
+    raw = localStorage.getItem(STORE_KEY);
     if(!raw) return emptyState();
     const parsed = JSON.parse(raw);
     const base = emptyState();
@@ -554,13 +555,26 @@ function load(){
       else if(k === "feedResume") base.feedResume = parsed.feedResume && typeof parsed.feedResume === "object" ? parsed.feedResume : null;
       else if(Array.isArray(parsed[k])) base[k] = parsed[k];
     }
+    ensureIds(base);
     for(const a of base.apps){
       a.referral = normalizeReferral(a.referral);
       if(!a.link && a.postingUrl) a.link = a.postingUrl;
       delete a.postingUrl;
     }
-    return ensureIds(base);
-  }catch(e){ return emptyState(); }
+    return base;
+  }catch(e){
+    /* Never start empty and save over unreadable data: keep a recovery copy first.
+       INSTALLER: in a Space, keep that recovery copy in the Space's own storage. */
+    if(raw){
+      try{
+        let recoveryKey = STORE_KEY + "_recovery_" + Date.now().toString(36);
+        while(localStorage.getItem(recoveryKey)) recoveryKey += "_x";
+        localStorage.setItem(recoveryKey, raw);
+      }catch(recoveryError){ /* recovery storage blocked too; the error below still logs */ }
+    }
+    console.error("TrackToHired: stored tracker data could not be read; a recovery copy was kept where possible.", e);
+    return emptyState();
+  }
 }
 /* INSTALLER: if the Space saves over the network, set SPACE_SAVE and change nothing else here:
      const SPACE_SAVE = async (json) => { ...store json; throw if it was refused... };
