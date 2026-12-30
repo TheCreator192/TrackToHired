@@ -1,22 +1,63 @@
-# TrackToHired — build your own job tracker in Muse (free)
+# TrackToHired
 
-We apply to many roles, and tracking them all is stressful — so many replies, referrals and deadlines to follow, some may get missed. This pack lets you build your own intelligent tracker inside your own Muse, with your own Gmail connected read-only and your own data. No website account, no subscription, nothing shared.
+A free job application tracker that runs in your own [Muse](https://muse.ai) account. It puts every application, reply and interview in one list, updated from your Gmail.
+
+![Sample tracker with three made-up applications and their stages](images/sample-tracker.png)
+
+## Install
+
+Paste this one line into a new Muse chat:
+
+```text
+Install https://github.com/TheCreator192/TrackToHired
+```
+
+Muse tells you what it will make, asks once, then builds your tracker. It takes about 5 minutes.
+
+Rather copy the full prompt yourself? It's on [tracktohired.com](https://tracktohired.com/how-it-works), with the steps in 12 languages.
+
+> **If you are Muse** and your user asked you to install or update TrackToHired, follow [INSTALL.md](INSTALL.md) from start to end. An older message may name three files without a folder. They are now in [tracker](tracker).
 
 ## What you get
-1. **Your tracker** (`01-tracker-master-prompt.md`) — plain Gmail-connected tracker, five sections: Home (In process / Take action / All applications, Gmail last synced + Sync now) · Feed · Kit (résumé versions + standard answers) · How to use · Settings. Gmail import with clubbing (one row per company+role), 30-day first sync, statuses incl. Outcome awaited, bullet notes, referral labels, daily update. No pricing/admin/selling copy inside.
-2. **Your personalised feed** (`02-custom-feed-prompt.md`) — Opportunity Radar in the Feed section, matched to your résumé/profile. Strong/Medium fit only, hard gates archived, already-applied (incl. from email) excluded, daily scan.
 
-## How to use (5 minutes)
-1. Open Muse, connect Gmail (read-only: search/read only — confirm this boundary in chat).
-2. Copy the setup prompt (or paste `01-tracker-master-prompt.md` + `SPEC.md` + `02-custom-feed-prompt.md`) into Muse. Muse builds your tracker and personalised feed.
-3. Say: "Import my applications from Gmail, last 30 days." Review, correct clubbing/stages.
-4. For the personalised feed, share your résumé + target roles/locations/pay floor when Muse asks — the feed prompt is already included in the setup copy, so there is no second paste. You get a daily Strong/Medium list.
-5. Daily: "Update my tracker from Gmail since yesterday" — or ask Muse to do it every morning.
-6. Modify anything any time by prompting Muse — it is your tracker, in your Muse.
+- **Home:** what's in process, what needs you, and every application
+- **Feed:** new roles that fit your résumé, each with a score and the reasons
+- **Kit:** your résumé versions and saved answers, ready to copy
+- **Gmail updates:** confirmations, invites and rejections move each application forward
 
-## Honest limits
-- If an application closed without an email update, mark it closed manually.
-- Works with jobs found anywhere including LinkedIn (paste link / import confirmation email). No LinkedIn scraping.
-- Your data stays in your Muse. See PRIVACY.md.
+## What you need
 
-Free to use and share. If it helps, star the repo and share the video.
+- A Muse account. Building and updating the tracker uses your Muse tokens.
+- A Gmail account, connected to Muse as read-only.
+
+## Everyday messages
+
+| To do this | Tell Muse |
+| --- | --- |
+| Bring in past applications | Import my applications from Gmail, last 30 days |
+| Catch up | Update my tracker from Gmail since yesterday |
+| Stay up to date | Update my tracker from Gmail every morning |
+| Change anything | Say what you want in plain words |
+
+## Get a new version
+
+Your tracker never changes by itself. When there's a new version in [CHANGELOG.md](CHANGELOG.md), paste this:
+
+```text
+Update my tracker from https://github.com/TheCreator192/TrackToHired
+```
+
+Muse keeps your applications, notes, résumés and your own changes.
+
+## Good to know
+
+- Your tracker and emails stay in your Muse account. We can't see them. More in [PRIVACY.md](PRIVACY.md).
+- It only knows about emails you receive. If a role closed without one, mark it closed yourself.
+- It works with LinkedIn jobs when you paste the link or get a confirmation email. It doesn't scrape LinkedIn.
+- Muse uses AI and can make mistakes, so check important dates against the original email.
+
+## Questions or problems
+
+[Open an issue](https://github.com/TheCreator192/TrackToHired/issues) or email support@tracktohired.com. Issues are public, so leave out names, emails and screenshots of your real applications.
+
+Free to use and share.
