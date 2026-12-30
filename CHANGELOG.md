@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2026-12-30
+
+- Visual match to the real tracker screenshots (recreation, not original source): collapsed All applications / Interview notes cards with counts and Show/Hide, All search/sort/Filters/Showing and table status/referral dropdowns with Posting/Edit/Notes/delete, Take action empty wording, Feed “Already applied / excluded” tab and daily-scan wording/banner, Kit readiness checklist/search/résumé cards, exact How to use cards with Gmail or Outlook wording.
+- Deletes ask in-page (ask/askBox) for applications, actions, notes, Feed roles and Kit items — no browser confirm/alert popups.
+- All v1.2.0 fixes retained: timezone-safe dates, Shortlist auto-cleanup (applied/under 60/over 30 days), forms ask before closing when typed, Sync Gmail/Outlook picker, empty start, one INSTALL.md copy-exactly with never-replace-without-yes.
+
 ## 1.2.0 — 2026-12-30
 - Dates now work in every time zone. Before, dates were refused in India, Singapore, Japan and much of Europe.
 - New look, matching the original tracker: menu icons, coloured status dots, live breakdowns, and an interview timeline with notes and history.

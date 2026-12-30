@@ -245,6 +245,7 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
   .mailrow .btn{width:100%}
   .roleline .who{min-width:140px}
 }
+.collapsedcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-top:18px}.collapsedcard h2{margin:0}.showbtn{color:var(--teal);font-weight:800;background:none;border:0}.howcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 26px;margin-bottom:18px;line-height:1.65}.kitsearch{margin:22px 0;width:100%}.readycheck{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -281,28 +282,21 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
       </div>
       <div id="actions" style="margin-top:14px"></div>
 
-      <div class="row" style="margin-top:30px">
-        <h2 id="sec-all" style="margin:0">All applications<span class="n" id="n-all"></span></h2>
-        <button class="btn small-btn" type="button" id="allToggle" aria-expanded="false" onclick="toggleSection('all')">Show</button>
-      </div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-all">All applications<span class="n" id="n-all"></span></h2><p class="muted" id="allSub" style="margin:4px 0 0"></p></div><button class="showbtn" type="button" id="allToggle" aria-expanded="false" onclick="toggleSection('all')">Show ↓</button></div></div>
       <div class="section-body" id="allSection" style="margin-top:14px">
         <div class="toolbar">
-          <input class="grow" type="text" id="search" placeholder="Search company or role…" aria-label="Search applications" oninput="renderAllApps()">
-          <select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
+          <input class="grow" type="text" id="search" placeholder="Search company, role, status, location, referral..." aria-label="Search applications" oninput="renderAllApps()">
+          <button class="btn small-btn" type="button" onclick="const f=document.getElementById('filtersRow');f.style.display=f.style.display==='flex'?'none':'flex'">Filters ↓</button>
+          <span id="filtersRow" style="display:none;gap:10px;flex-wrap:wrap"><select id="statusFilter" aria-label="Filter by status" onchange="renderAllApps()"></select>
           <select id="sourceFilter" aria-label="Filter by source" onchange="renderAllApps()"></select>
-          <select id="sortBy" aria-label="Sort applications" onchange="renderAllApps()"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
+          <select id="referralFilter" aria-label="Filter by referral" onchange="renderAllApps()"></select></span>
+          <select id="sortBy" aria-label="Sort applications" onchange="renderAllApps()"><option value="new">Recently applied first</option><option value="old">Oldest first</option><option value="company">Company A–Z</option></select>
         </div>
         <p class="muted small" id="allCount"></p>
         <div id="all"></div>
       </div>
 
-      <div class="row" style="margin-top:30px">
-        <h2 id="sec-notes" style="margin:0">Interview notes</h2>
-        <div class="btnrow">
-          <button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button>
-          <button class="btn small-btn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show</button>
-        </div>
-      </div>
+      <div class="collapsedcard"><div class="row"><div><h2 id="sec-notes">Interview notes<span class="n" id="n-notes"></span></h2><p class="muted" style="margin:4px 0 0">Notes, recordings and prep briefs for each round.</p></div><div class="btnrow"><button class="btn small-btn" type="button" onclick="openNoteForm()">Add note</button><button class="showbtn" type="button" id="notesToggle" aria-expanded="false" onclick="toggleSection('notes')">Show ↓</button></div></div></div>
       <div class="section-body" id="notesSection" style="margin-top:14px">
         <div id="interviewNotes"></div>
       </div>
@@ -329,12 +323,12 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
     <!-- ================= KIT ================= -->
     <section class="page" id="page-kit">
-      <h1>Kit</h1>
-      <div id="kitReady" style="margin-top:16px"></div>
+      <div class="row"><div><h1>Kit</h1><p class="muted">Résumé versions and standard answers, ready to paste.</p></div><button class="btn primary" type="button" onclick="openKitForm('answer')">+ Add answer</button></div>
+      <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" oninput="renderKit()">
 
       <div class="row" style="margin-top:26px">
-        <h2 style="margin:0">Résumés</h2>
-        <button class="btn small-btn" type="button" onclick="openKitForm('resume')">Add résumé</button>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. Upload the file, paste the text, or both — and note which version you sent with each job. Storage only; no tailoring.</p></div>
+        <button class="btn primary small-btn" type="button" onclick="openKitForm('resume')">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
 
@@ -356,55 +350,22 @@ pre.kitbody{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;back
 
     <!-- ================= HOW TO USE ================= -->
     <section class="page" id="page-how">
-      <h1>How to use</h1>
-      <div class="howgrid" style="margin-top:18px">
-        <div class="card">
-          <h3>The five sections</h3>
-          <ul class="plainlist">
-            <li><b>Home</b> — your tracker: In process, Take action, All applications, Interview notes.</li>
-            <li><b>Feed</b> — roles worth your next move: Shortlist, Pursuing, Archive, Already applied/excluded, Profile &amp; resumes.</li>
-            <li><b>Kit</b> — résumés (one default), Workday text and saved answers, ready to copy.</li>
-            <li><b>How to use</b> — this page.</li>
-            <li><b>Settings</b> — your email choice and profile.</li>
-          </ul>
-          <p class="muted">On your phone the five sections sit in the bottom bar.</p>
-        </div>
-        <div class="card">
-          <h3>Three ways jobs get in</h3>
-          <ul class="plainlist">
-            <li><b>Gmail or Outlook sync</b> — ask Muse to import (see below).</li>
-            <li><b>Paste a link</b> — give Muse a job link and ask it to add and score the role.</li>
-            <li><b>Add manually</b> — use <b>Add a job</b> on Home and fill the form.</li>
-          </ul>
-          <p class="muted">One row per company + role. Adding the same company and role twice is refused.</p>
-        </div>
-        <div class="card">
-          <h3>Gmail or Outlook sync</h3>
-          <p>Sync is done by Muse, not by this page. Tap <b>Sync now</b> on Home and send Muse the message it gives you. Access is <b>read-only</b> and for <b>job-application email only</b> — Muse never sends, edits, labels, archives or deletes your mail.</p>
-          <p>First import covers the last <b>30 days</b> (ask for 60 or 90 if you applied earlier). After that, each sync covers the time since the last one. Muse clubs emails into one row per company + role and reports what was added, updated, needs action, was ignored, or needs your confirmation.</p>
-        </div>
-        <div class="card">
-          <h3>Feed scan</h3>
-          <p>Tap <b>Scan for new roles now</b> on Feed and send Muse the message it gives you. Muse looks on employer career pages and public job boards — never by scraping LinkedIn — scores each role against your profile, and fills the Shortlist.</p>
-          <p>Scores: <b>70+ Strong fit</b>, <b>60–69 Medium fit</b>, under 60 goes to Archive. ✓ means verified live on the employer page; ! means proof is still pending. Roles you have already applied to never stay in the Shortlist.</p>
-          <p><b>Daily scan:</b> it is off until you ask. In Settings pick a time, tap <b>Set up daily scan</b> and send Muse the message. Tick the box once Muse confirms. Muse then runs the email sync + feed scan once a day and reports only changes and new Take action items.</p>
-        </div>
-        <div class="card">
-          <h3>Getting started</h3>
-          <ul class="plainlist">
-            <li>In <b>Settings</b>, pick Gmail or Outlook, then fill your profile: name, email, country, experience, what roles you want.</li>
-            <li>Tap <b>Sync now</b> on Home to import your applications.</li>
-            <li>Add your résumés, Workday text and standard answers in <b>Kit</b>; mark one résumé as default.</li>
-            <li>Tap <b>Scan for new roles now</b> on Feed for roles that fit.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Keeping it true</h3>
-          <p>If an application closed without an email update, mark it closed manually — set its status to Rejected. The seven statuses are Saved, Applied, Screening, Interviewing, Outcome awaited, Offer and Rejected. In process shows Screening, Interviewing, Outcome awaited and Offer.</p>
-          <p>This tracker starts empty and holds only what you or Muse add. Interview notes are blank until you write them. Nothing here is shared unless you share it.</p>
-          <p><button class="btn primary" type="button" onclick="showPage('home')">Open Home</button></p>
-        </div>
-      </div>
+      <div class="row"><h1>How to use</h1><button class="btn" type="button" onclick="showPage('home')">⌂ Open Home</button></div>
+      <div style="margin-top:22px"><div class="howcard">
+        <p><b>Home</b> is your tracker: roles in process, what needs you under Take action, and every application below.</p>
+        <p><b>Feed</b> is your Opportunity Radar: Strong and Medium fit roles ranked by score, with pursuing, archive and the already-applied registry. Marking a role applied there adds it to your tracker.</p>
+        <p><b>Kit</b> holds your résumé versions and standard answers, ready to paste.</p>
+        <p><b>Settings</b> holds your profile and Gmail or Outlook sync.</p>
+        <p><b>Gmail or Outlook</b> keeps Home current: the first sync covers the last 30 days (60/90 below, takes longer), every email about one company + role is clubbed into a single row, people and ATS senders (Greenhouse, Workday, foundit) are never treated as companies, and an application closed without an email must be marked closed manually. After that, daily refreshes cover just the last day or so.</p>
+      </div><div class="howcard">
+        <h2 style="margin-top:0">Sync Gmail or Outlook again</h2>
+        <p><b>First sync covers the last 30 days</b> by default. You can expand it to 60 or 90 days — it takes longer, and older applications are more likely to be stale or already closed.</p>
+        <p><b>One row per company + role.</b> Confirmations, referrals, replies, invites and rejections about the same application are clubbed into that single row — never repeated rows.</p>
+        <p><b>People and ATS senders are never companies.</b> A recruiter's name becomes the contact; Greenhouse, Workday, foundit and similar senders are read through to the real employer.</p>
+        <p><b>Closed without an email?</b> If an application closed but no email said so, sync can't know — mark it closed (Rejected) manually.</p>
+        <p><b>Then it stays current daily.</b> After the first sync, automatic daily refreshes only cover the last day or so, so they're quick. Open the tracker after a week and that sync simply covers the week.</p>
+        <p><button class="btn primary" type="button" onclick="openSync()">✉ Sync Gmail or Outlook now</button></p>
+      </div></div>
     </section>
 
     <!-- ================= SETTINGS ================= -->
@@ -603,7 +564,7 @@ function setSection(name, open){
   sectionOpen[name] = open;
   document.getElementById(name + "Section").classList.toggle("open", open);
   const btn = document.getElementById(name + "Toggle");
-  btn.textContent = open ? "Hide" : "Show";
+  btn.textContent = open ? "Hide ↑" : "Show ↓";
   btn.setAttribute("aria-expanded", String(open));
 }
 function toggleSection(name){ setSection(name, !sectionOpen[name]); }
@@ -1087,19 +1048,18 @@ function kitCard(kind, item){
   return `
   <article class="card">
     <div class="row">
-      <h3>${esc(item.title)} ${kind === "resume" && item.isDefault ? '<span class="chip">Default</span>' : ""}</h3>
-      <span class="muted small">${content.length} characters</span>
+      <h3>${esc(item.title)}</h3><span>${kind==="resume"&&item.isDefault?'<span class="chip" style="background:var(--accent);color:#fff">Default</span> ':""}${item.group?`<span class="chip">${esc(item.group)}</span> `:""}${content?'<span class="chip grey">Text copy ready</span>':""}</span>
     </div>
     ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">No text yet — edit to paste it in.</p>`}
     <div class="btnrow">
-      <button class="btn small-btn primary" type="button" onclick="copyKit('${kind}','${item.id}')">Copy</button>
+      <button class="btn small-btn primary" type="button" onclick="copyKit('${kind}','${item.id}')">Copy text</button>
       ${kind === "resume" && !item.isDefault
         ? `<button class="btn small-btn" type="button" onclick="setDefaultResume('${item.id}')">Make default</button>` : ""}
-      <button class="btn small-btn" type="button" onclick="openKitForm('${kind}','${item.id}')">Edit</button>
-      <button class="btn small-btn danger" type="button" onclick="deleteKit('${kind}','${item.id}')">Delete</button>
+      <button class="btn small-btn" type="button" onclick="previewKit('${kind}','${item.id}')">Preview</button><button class="btn small-btn" type="button" onclick="openKitForm('${kind}','${item.id}')">Edit</button><button class="iconbtn" type="button" aria-label="Delete" onclick="deleteKit('${kind}','${item.id}')">${icon("bin")}</button>
     </div>
   </article>`;
 }
+function previewKit(kind,id){const i=byId(kitList(kind),id);if(i)openModal(i.title,`<pre class="kitbody">${esc(i.content||"No text yet.")}</pre>`,"Close",()=>closeModal());}
 function copyKit(kind, id){
   const item = byId(kitList(kind), id);
   if(!item) return;
@@ -1107,27 +1067,18 @@ function copyKit(kind, id){
   copyText(item.content, `“${item.title}” copied`);
 }
 function renderKit(){
-  const all = [...state.kitResumes, ...state.kitWorkday, ...state.kitAnswers];
-  const ready = all.filter(x => x.content).length;
-  const checks = [
-    ["Default résumé", state.kitResumes.some(r => r.isDefault && r.content)],
-    ["Workday text", state.kitWorkday.some(x => x.content)],
-    ["Saved answers", state.kitAnswers.some(x => x.content)]
-  ];
-  const pct = all.length ? Math.round(ready / all.length * 100) : 0;
-  document.getElementById("kitReady").innerHTML = `
-    <div class="card" style="margin-bottom:0">
-      <div class="row"><h3>Readiness</h3><span class="muted"><b>${ready} of ${all.length} ready</b></span></div>
-      <div class="progress"><div style="width:${pct}%"></div></div>
-      <div class="btnrow">${checks.map(([label, ok]) =>
-        `<span class="chip${ok ? "" : " grey"}">${ok ? "✓" : "○"} ${esc(label)}</span>`).join("")}</div>
-      ${all.length ? "" : `<p class="muted">Add a résumé, Workday text and saved answers so applying takes one tap to copy.</p>`}
-    </div>`;
-  document.getElementById("kitResumes").innerHTML = state.kitResumes.length
-    ? `<div class="kitgrid">${state.kitResumes.map(r => kitCard("resume", r)).join("")}</div>`
+ const q=norm((document.getElementById("kitSearch")||{}).value||"");
+ const has=(list,pat)=>list.some(x=>x.content&&(!pat||norm(x.title+" "+(x.group||"")).includes(pat)));
+ const checks=[["Résumé in your kit",state.kitResumes.some(x=>x.content)],["“Tell us about yourself”",has(state.kitAnswers,"about")],["“Why this role?”",has(state.kitAnswers,"why this role")],["Workday role description",state.kitWorkday.some(x=>x.content)]];
+ const done=checks.filter(x=>x[1]).length;
+ document.getElementById("kitReady").innerHTML=`<div class="card" style="margin-bottom:0"><div class="row"><h3>Your Kit ${done===4?"is ready ✓":""}</h3><span class="muted">${done} of 4 essentials</span></div><div class="progress"><div style="width:${done*25}%"></div></div>${checks.map(([l,ok])=>`<div class="readycheck"><span>${ok?"✓":"○"}</span>${esc(l)}</div>`).join("")}<p class="muted">${done===4?"Résumé and essential answers are ready — applying is paste, paste, submit.":"Add the missing essentials so applying is paste, paste, submit."}</p></div>`;
+ document.getElementById("resumeHead").textContent=`Your résumés · ${state.kitResumes.length}`;
+ window._kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")).includes(q);
+ document.getElementById("kitResumes").innerHTML = state.kitResumes.length
+    ? `<div class="kitgrid">${state.kitResumes.filter(window._kitMatch).map(r => kitCard("resume", r)).join("")}</div>`
     : `<div class="empty">No résumé versions yet. Add your first version and mark it default.</div>`;
   document.getElementById("kitWorkday").innerHTML = state.kitWorkday.length
-    ? `<div class="kitgrid">${state.kitWorkday.map(x => kitCard("workday", x)).join("")}</div>`
+    ? `<div class="kitgrid">${state.kitWorkday.filter(window._kitMatch).map(x => kitCard("workday", x)).join("")}</div>`
     : `<div class="empty">No Workday text yet. Add the role descriptions Workday asks you to paste.</div>`;
   document.getElementById("kitPresets").innerHTML = ANSWER_GROUPS.filter(g => g !== "Other").map(g =>
     `<button type="button" onclick="openKitForm('answer', null, '${esc(g)}', '${esc(g)}')">+ ${esc(g)}</button>`).join("");
@@ -1135,7 +1086,7 @@ function renderKit(){
     ? ANSWER_GROUPS.map(g => {
         const items = state.kitAnswers.filter(a => (a.group || "Other") === g);
         return items.length
-          ? `<h3 class="grouphead">${esc(g)}</h3><div class="kitgrid">${items.map(a => kitCard("answer", a)).join("")}</div>`
+          ? `<h3 class="grouphead">${esc(g)}</h3><div class="kitgrid">${items.filter(window._kitMatch).map(a => kitCard("answer", a)).join("")}</div>`
           : "";
       }).join("")
     : `<div class="empty">No saved answers yet. Start from a preset heading above.</div>`;
@@ -1182,7 +1133,7 @@ function renderBoxes(){
     `<button class="box${i ? "" : " dark"}" type="button" onclick="scrollToSection('${target}')"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
   document.getElementById("n-inprocess").textContent = inProc || "";
   document.getElementById("n-actions").textContent = pending || "";
-  document.getElementById("n-all").textContent = state.apps.length || "";
+  document.getElementById("n-all").textContent = state.apps.length || ""; document.getElementById("allSub").textContent = `${count("Applied")} applied · ${count("Rejected")} rejected · ${inProc} in process`; document.getElementById("n-notes").textContent = state.notes.length || "";
   document.getElementById("tapHint").hidden = !inProc;
 }
 function renderInProcess(){
@@ -1251,7 +1202,7 @@ function renderActions(){
     String(x.createdAt || "").localeCompare(String(y.createdAt || "")));
   if(!list.length){
     document.getElementById("actions").innerHTML =
-      `<div class="empty">Nothing needs your action. Add one with <b>Add action</b> — apply, reply, submit, decide.</div>`;
+      `<div class="empty">Nothing needs you right now. Sync Gmail or Outlook above to check again.</div>`;
     return;
   }
   // Club similar items: same kind + same title (case/space-insensitive), same done state.
@@ -1274,16 +1225,14 @@ function renderActions(){
 function renderAllApps(){
   const q = norm(document.getElementById("search").value);
   const filter = document.getElementById("statusFilter").value || "All statuses";
-  const src = document.getElementById("sourceFilter").value || "All sources", sort = document.getElementById("sortBy").value;
+  const src = document.getElementById("sourceFilter").value || "All sources", ref = document.getElementById("referralFilter").value || "All referrals", sort = document.getElementById("sortBy").value;
   const list = state.apps.filter(a =>
-    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) &&
-    (!q || norm(a.company).includes(q) || norm(a.role).includes(q)));
+    (filter === "All statuses" || a.status === filter) && (src === "All sources" || a.source === src) && (ref === "All referrals" || (a.referral || "Not set") === ref) &&
+    (!q || [a.company,a.role,a.status,a.location,a.referral,a.source,a.contact].some(v => norm(v).includes(q))));
   list.sort((x,y) => sort === "company" ? x.company.localeCompare(y.company)
     : !x.dateApplied || !y.dateApplied ? (x.dateApplied ? -1 : y.dateApplied ? 1 : 0)
     : (sort === "old" ? 1 : -1) * x.dateApplied.localeCompare(y.dateApplied));
-  document.getElementById("allCount").textContent =
-    `Showing ${list.length} of ${state.apps.length} application${state.apps.length === 1 ? "" : "s"}` +
-    (filter !== "All statuses" ? ` · status: ${filter}` : "") + (src !== "All sources" ? ` · source: ${src}` : "") + (q ? ` · matching “${document.getElementById("search").value.trim()}”` : "");
+  document.getElementById("allCount").textContent = `Showing ${list.length} of ${state.apps.length}`;
   if(!state.apps.length){
     document.getElementById("all").innerHTML =
       `<div class="empty">No applications yet. Sync from Gmail or Outlook, or use <b>Add a job</b>.</div>`;
@@ -1299,14 +1248,14 @@ function renderAllApps(){
     <thead><tr><th>Company</th><th>Role</th><th>Date applied</th><th>Status</th><th>Source</th><th>Referral</th><th></th></tr></thead>
     <tbody>${list.map(a => `
       <tr>
-        <td data-label="Company"><b>${esc(a.company)}</b></td>
+        <td data-label="Company"><b>${esc(a.company)}</b>${a.location ? ` · <span class="muted">${esc(a.location)}</span>` : ""}</td>
         <td data-label="Role">${esc(a.role)}</td>
         <td data-label="Date applied">${fmtDate(a.dateApplied)}</td>
-        <td data-label="Status">${pill(a.status)}</td>
+        <td data-label="Status"><span style="display:flex;gap:7px;align-items:center"><span class="dot ${esc(dotClass(a.status))}"></span><select onchange="setAppField('${a.id}','status',this.value)" aria-label="Status for ${esc(a.company)}">${STATUSES.map(x=>`<option${x===a.status?" selected":""}>${esc(x)}</option>`).join("")}</select></span></td>
         <td data-label="Source">${esc(a.source || "—")}</td>
-        <td data-label="Referral">${esc(a.referral || "—")}</td>
+        <td data-label="Referral"><select onchange="setAppField('${a.id}','referral',this.value)" aria-label="Referral for ${esc(a.company)}"><option${!a.referral?" selected":""}>Not set</option>${[...REFERRALS,"Direct"].map(x=>`<option${x===a.referral?" selected":""}>${esc(x)}</option>`).join("")}</select></td>
         <td class="nolabel"><div class="btnrow">
-          <button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${openRowId === a.id ? "Close" : "Open"}</button>
+          ${safeUrl(a.link||a.postingUrl) ? `<a class="btn small-btn" href="${esc(safeUrl(a.link||a.postingUrl))}" target="_blank" rel="noopener">Posting ↗</a>` : ""}<button class="btn small-btn" type="button" onclick="openAppForm('${a.id}')">Edit</button><button class="btn small-btn" type="button" onclick="toggleRow('${a.id}')">${icon("mic")} Notes · ${appNotes(a).length}</button><button class="iconbtn" type="button" onclick="deleteApp('${a.id}')" aria-label="Delete ${esc(a.company)}">${icon("bin")}</button>
         </div></td>
       </tr>
       ${openRowId === a.id ? `<tr class="detailrow"><td class="nolabel" colspan="7"><div class="detail" style="display:block;border-top:0;margin-top:0;padding-top:6px">${appDetail(a)}</div></td></tr>` : ""}
@@ -1367,12 +1316,12 @@ function feedCard(f){
 function renderFeed(){
   const st = state.settings, n = state.feed.filter(f => f.section === "Shortlist").length;
   document.getElementById("navFeedCount").textContent = n || "";
-  document.getElementById("scanStatus").textContent = (st.dailyScan ? `Daily scan set for ${st.dailyScanTime || "08:00"}` : "Daily scan is off") + " · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
+  document.getElementById("scanStatus").textContent = "Daily scan runs automatically · " + (st.lastScan ? "last scan " + st.lastScan : "not scanned yet");
   document.getElementById("scanNotes").textContent = st.lastScanNotes || "Nothing yet. After a scan, Muse lists what it checked and rejected here.";
   document.getElementById("feedTools").hidden = feedTab === "Profile & resumes" || !state.feed.length;
   document.getElementById("feedTabs").innerHTML = FEED_SECTIONS.map(s => {
     const n = s === "Profile & resumes" ? "" : ` (${state.feed.filter(f => f.section === s).length})`;
-    return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" onclick="setFeedTab('${esc(s)}')">${esc(s)}${n}</button>`;
+    return `<button type="button" role="tab" class="${feedTab === s ? "active" : ""}" onclick="setFeedTab('${esc(s)}')">${esc(s.replace("Already applied/excluded","Already applied / excluded"))}${n}</button>`;
   }).join("");
   const box = document.getElementById("feedList");
   if(feedTab === "Profile & resumes"){
@@ -1420,7 +1369,7 @@ function renderFeedList(){
     "Archive": "Archive is empty. Weak fit, closed/expired and hard-gate roles go here, with the reason.",
     "Already applied/excluded": "Nothing excluded yet. Roles you have already applied to are kept here so they never reappear in your Shortlist."
   };
-  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches.</p>` : "";
+  const notice = short && medium.length && !strong.length ? `<p class="notice">No role currently scores 70+ (Strong fit). The Medium fit roles below (60–69) are the closest matches. The daily scan keeps looking.</p>` : "";
   box.innerHTML = notice + (list.length ? list.map(feedCard).join("")
     : `<div class="empty">${all.length ? "No roles match that search or filter." : empties[feedTab]}</div>`);
 }
@@ -1439,6 +1388,7 @@ function renderAll(){
 /* ---------------- init ---------------- */
 document.getElementById("nav").innerHTML = PAGES.map(([id,label],i) =>
   `<button type="button" data-page="${id}" class="${i === 0 ? "active" : ""}" onclick="showPage('${id}')">${icon({how:"help"}[id] || id)}<span>${esc(label)}</span>${id === "feed" ? `<span class="n" id="navFeedCount"></span>` : ""}</button>`).join("");
+document.getElementById("referralFilter").innerHTML=`<option>All referrals</option><option>Not set</option>`+[...REFERRALS,"Direct"].map(x=>`<option>${esc(x)}</option>`).join("");
 document.getElementById("sourceFilter").innerHTML = `<option>All sources</option>` + SOURCES.map(x => `<option>${esc(x)}</option>`).join("");
 document.getElementById("statusFilter").innerHTML =
   `<option>All statuses</option>` + STATUSES.map(s => `<option>${esc(s)}</option>`).join("");
