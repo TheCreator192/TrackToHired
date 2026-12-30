@@ -68,7 +68,11 @@ Nothing after that. No summary, no tips, no feature tour — let them explore. A
 
 - Before calling any role unknown ("role not stated"), cross-check the tracker, the Feed including already applied/excluded, your memory/notes of their search, and earlier emails in the import window. Only if none names it, mark it unknown and put one Take action item to confirm it.
 - One row per company and role. The company is the employer, never a recruiter, job board or application system.
-- Use **Interviewing** only for a clear invitation. If an email is unclear, ask.
+- **Staging — Applied vs Screening (the bone of contention, get this right):** Stage by the strongest real signal in the thread, never by optimism.
+  - **Applied** = application submitted/confirmed only: auto-acknowledgement, ATS receipt ("thanks for applying", "application received"), referral submitted, "we'll review / be in touch", profile viewed, application under review with no ask. None of these is Screening.
+  - **Screening** = something happened *beyond* the application confirmation: a recruiter/hiring-team reply engaging on the role, a questionnaire or written task to complete, an assessment/test link, a screening/HR call invite or scheduling ask, or referral review that names a next step. Example: "Thanks for applying" → Applied; "Please complete this questionnaire" / "Can we do a 30-min screening call?" → Screening.
+  - **Interviewing** = interview round(s) scheduled or done with interviewers (not just a recruiter screen). **Outcome awaited** = final round done, waiting on decision. **Offer/Rejected** only on explicit wording.
+  - Ambiguous signal → keep **Applied** and add one Take action item to confirm the stage; never promote to Screening on a guess. In process counts Screening+ only, so over-promoting inflates it.
 - After an import, set `settings.lastSynced`. After a scan, set `settings.lastScan`, and list what you checked and rejected in `settings.lastScanNotes`.
 - Set `settings.dailyScan` to true only while a daily scan really exists.
 - Never invent applications, statuses, dates, contacts or scores.
