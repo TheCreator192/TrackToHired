@@ -12,7 +12,7 @@ Paste this one line into a new Muse chat:
 Install https://github.com/TheCreator192/TrackToHired
 ```
 
-Your Muse follows [INSTALL.md](INSTALL.md) and copies the finished app from [`app/`](app/). It starts empty, stays private to you, and asks once before building.
+Your Muse follows [INSTALL.md](INSTALL.md) and copies the finished app from [`app/`](app/). It starts empty and stays private to you. Muse asks before it connects your email.
 
 **Were you sent here by an older TrackToHired message?** The files it names are now in the [`tracker/`](tracker/) folder. Muse should follow [INSTALL.md](INSTALL.md) instead.
 

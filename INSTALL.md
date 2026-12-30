@@ -8,11 +8,14 @@ If the user asked for another language, talk to them in it and translate the vis
 
 ## Install
 
-**1. Look first.** Check whether this user already has a TrackToHired tracker. If they do, ask whether to update it or make a second one. Never replace it without a yes.
+**1. Look first, quietly.** Check whether this user already has a TrackToHired tracker.
+
+- **If they don't, say nothing about it** and go straight to step 2.
+- **If they do,** ask one short question: update it, or make a second one? Never replace it without a yes. If they already told you which, don't ask.
 
 **2. Read these files in full:** [app/index.html](app/index.html), [tracker/SPEC.md](tracker/SPEC.md), [tracker/01-tracker-master-prompt.md](tracker/01-tracker-master-prompt.md), [tracker/02-custom-feed-prompt.md](tracker/02-custom-feed-prompt.md) and [VERSION](VERSION). If one won't open, tell the user which one. If the code and a description disagree, the code wins.
 
-**3. Say what you will do, and ask once.** Keep it to a few lines: one private Space called TrackToHired, starting empty; it uses their Muse tokens; they connect Gmail or Outlook themselves; you only search and read job application emails. Wait for a yes.
+**3. Just install.** Asking you to install was their go-ahead to build it. Don't explain the plan, list the features or describe these steps. Say only "Installing TrackToHired…", then build one private Space called TrackToHired, starting empty. Speak up before step 6 only if something fails or you truly need an answer. Connecting email is separate, and you ask for that in step 6.
 
 **4. Copy the code.** Use app/index.html exactly. Make only these wiring changes:
 
@@ -35,9 +38,9 @@ If the user asked for another language, talk to them in it and translate the vis
 
 Fix what fails, then delete every made-up job.
 
-**6. Connect email.** Ask for Gmail or Outlook, read-only. Tell the user you will only search and read job application emails, and never send, draft, edit, label, archive or delete anything. If they'd rather not connect, the tracker still works with links and jobs added by hand.
+**6. Say it's ready, then offer email.** Give the link to the tracker and one line on anything that is switched off. Then ask: "Connect Gmail or Outlook? I'll only search and read job application emails, never send, change or delete anything." Wait for a yes. Without email, the tracker still works with links and jobs added by hand.
 
-**7. Offer these, and do each one only after a yes:**
+**7. Then offer these one at a time, in one line each, and do each one only after a yes:**
 
 - Import the last 30 days of applications (60 or 90 if they want). Then show what was added, updated, needs action, and what you weren't sure about.
 - Set up the Feed. Ask for their résumé, target roles, locations, lowest pay, notice period and firm no's.
@@ -45,7 +48,7 @@ Fix what fails, then delete every made-up job.
 
 **8. Remember it.** Save a short note with the tracker's name, the version from VERSION and this address: https://github.com/TheCreator192/TrackToHired. Leave applications, contacts and email content out of the note.
 
-**9. Finish with a short message:** where the tracker is, how to update it from email, that jobs closed without an email need marking by hand, and that they can change anything by asking.
+**9. Finish in two short lines:** how to update the tracker from email, and that jobs closed without an email need marking by hand.
 
 ## When you import or scan
 
