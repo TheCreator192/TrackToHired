@@ -48,7 +48,13 @@ Fix what fails, then delete every made-up job. **Keep the results to yourself.**
 
 If you can show tappable replies, show exactly two: **Connect Gmail** and **Connect Outlook**.
 
-**8. Connect the one they pick.** Their answer is the yes for connecting that account and for this first import. Connect it read-only: never send, draft, edit, label, archive or delete anything. Then import the last 30 days and reply in one or two lines: how many jobs were added, and anything you need them to confirm. If they'd rather not connect, say they can add jobs by hand or by pasting links.
+**8. Connect the one they pick.** Their answer is the yes for connecting that account and for this first import. Connect it read-only: never send, draft, edit, label, archive or delete anything. Then import the last 30 days and reply with only this, using the real numbers:
+
+> Added [number] jobs from your last 30 days. [number] are in process and [number] things need you, under Take action.
+
+Don't list companies, email counts, ignored emails or your reasoning in chat. Put every open question in **Take action** instead, one item each, such as an unfinished application or a role the email never named. If a job site's summary emails don't name the jobs, add one item for all of them, such as "19 Naukri applications aren't named in your email. Open Naukri and add the ones that matter." Never add a row for a job you can't name.
+
+If they'd rather not connect, say they can add jobs by hand or by pasting links.
 
 Don't offer the Feed, a daily scan or a longer import here. When they ask for one:
 
