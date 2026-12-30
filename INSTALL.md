@@ -15,15 +15,15 @@ If the user asked for another language, talk to them in it and translate the vis
 
 **2. Read these files in full:** [app/index.html](app/index.html), [tracker/SPEC.md](tracker/SPEC.md), [tracker/01-tracker-master-prompt.md](tracker/01-tracker-master-prompt.md), [tracker/02-custom-feed-prompt.md](tracker/02-custom-feed-prompt.md) and [VERSION](VERSION). If one won't open, tell the user which one. If the code and a description disagree, the code wins.
 
-**3. Just install.** Asking you to install was their go-ahead to build it. Don't explain the plan, list the features or describe these steps. Say only "Installing TrackToHired…", then build one private Space called TrackToHired, starting empty. Speak up before step 6 only if something fails or you truly need an answer. Connecting email is separate, and you ask for that in step 6.
+**3. Just install.** Asking you to install was their go-ahead to build it. Don't explain the plan, list the features or describe these steps. Say only "Installing TrackToHired…", then build one private Space called TrackToHired, starting empty. Say nothing more until step 7, unless something fails or you truly need an answer.
 
 **4. Copy the code.** Use app/index.html exactly. Make only these wiring changes:
 
 - **Tracker data:** where `load()` and `save()` use localStorage, use the Space's own storage, with the same `state` object and field names. You must be able to read and write that data later, because you do the email import and the job scan. If the Space saves over the network, set `SPACE_SAVE` at the top of `save()` and leave the rest of the saving code alone: it already sends one save at a time, retries, and shows "Not saved yet" until a save is confirmed. `SPACE_SAVE` must throw when a save is refused. Keep a version number with the stored data, and throw an error with `code` "stale" when the stored copy is newer than the one the page loaded, so an open page never overwrites an email import. If saving is instant, `save()` returns false on failure. Never hide a storage error.
 - **Files and audio go somewhere else.** Uploaded résumés (Kit and Feed, max 10 MB each) and interview recordings/audio uploads (max 15 MB) must NOT be stored inside `state` (no base64/data URLs in the state object — one shared store of a few MB cannot hold them, and a state-size cap will reject saves). In the standalone page they live in IndexedDB via `FileStore.put/get/remove`; in the Space, replace those three functions with the Space's own file storage — a separate files table/store in the user's own Muse Space, keyed by the `ref` the page gives you, chunking the upload if one request cannot carry 10–15 MB. `state` keeps only the small reference `{ref, name, type, size, uploadedAt}`. Deleting a résumé/note must delete its stored bytes too, after the state change has saved.
-- **Real limits only.** If the Space storage you wire up cannot really hold a 10 MB résumé or a 15 MB recording (test it — step 5), lower `RESUME_MAX_MB` / `AUDIO_MAX_MB` in the code and every label that shows them to the real limit, and tell the user the real limit. Never leave a 10/15 MB promise the storage cannot keep.
-- **Two switches:** `FILES_ON` and `RECORDING_ON` near the top of the code. Keep each one `true` only if its check in step 5 passed in this Space. If you can't test it, or it fails, set it to `false`: the buttons and wording disappear and everything else still works. Tell the user which are off.
-- **Microphone:** recording uses the browser microphone (`getUserMedia` + `MediaRecorder`, consent-gated, 32 kbps). Check it in the built Space (step 5). If the Space's web view blocks the microphone on phone or desktop, say so plainly to the user and keep audio upload working — do not claim recording works where you have not seen it work.
+- **Real limits only.** If the Space storage you wire up cannot really hold a 10 MB résumé or a 15 MB recording (test it — step 5), lower `RESUME_MAX_MB` / `AUDIO_MAX_MB` in the code and every label that shows them to the real limit. Never leave a 10/15 MB promise the storage cannot keep.
+- **Two switches:** `FILES_ON` and `RECORDING_ON` near the top of the code. Set `FILES_ON` to `false` if a stored file doesn't survive a reload in step 5. Set `RECORDING_ON` to `false` if you know this Space can't record. The buttons and wording then disappear and everything else still works.
+- **Microphone:** recording uses the browser microphone, only after the consent box is ticked. If you have no microphone to test with, leave recording on: the page itself says so if the microphone is blocked, and audio upload still works. Never claim you tested it if you didn't.
 
 **5. Check it.** At desktop and phone width, with made-up jobs:
 
@@ -32,23 +32,27 @@ If the user asked for another language, talk to them in it and translate the vis
 - Search and filters work in All applications and in Feed.
 - Feed, Kit and Settings all save.
 - **Upload a 5 MB file** (a résumé in Kit), reload / close and reopen the Space, and confirm the file is still there and downloads. Also confirm the saved `state` contains only a file reference, not the file contents. If 5 MB does not survive, your file storage wiring is wrong or its limit is lower than promised — fix it or lower the stated limits (step 4) before presenting.
-- Record a few seconds in an interview note (consent box ticked), stop, save, reload, and confirm the recording plays. Try it at phone width and desktop width. If the microphone is blocked in the Space, note exactly where and tell the user; audio upload must still work.
+- Record a few seconds in an interview note (consent box ticked), stop, save, reload, and confirm the recording plays. Try it at phone width and desktop width. If you have no microphone, skip this and check audio upload instead.
 - If saves go over the network: block one save and confirm the "Not saved yet" bar appears, then goes away once it saves.
 - Menu icons, coloured status dots and the green and orange timeline are showing.
 
-Fix what fails, then delete every made-up job.
+Fix what fails, then delete every made-up job. **Keep the results to yourself.** Don't list what you checked, what passed or what you couldn't test. Speak up only if something the user needs is broken and you can't fix it, and answer honestly if they ask.
 
-**6. Say it's ready, then offer email.** Give the link to the tracker and one line on anything that is switched off. Then ask: "Connect Gmail or Outlook? I'll only search and read job application emails, never send, change or delete anything." Wait for a yes. Without email, the tracker still works with links and jobs added by hand.
+**6. Remember it, quietly.** Save a short note with the tracker's name, the version from VERSION and this address: https://github.com/TheCreator192/TrackToHired. Leave applications, contacts and email content out of the note.
 
-**7. Then offer these one at a time, in one line each, and do each one only after a yes:**
+**7. Give the link and ask one question.** Send only this, with nothing before or after it:
 
-- Import the last 30 days of applications (60 or 90 if they want). Then show what was added, updated, needs action, and what you weren't sure about.
-- Set up the Feed. Ask for their résumé, target roles, locations, lowest pay, notice period and firm no's.
-- A daily scan at a time they choose. It imports new job emails and looks for new roles.
+> Your tracker is ready: [link]
+>
+> Which email do you use for job applications, Gmail or Outlook? I'll only read job emails and add your last 30 days.
 
-**8. Remember it.** Save a short note with the tracker's name, the version from VERSION and this address: https://github.com/TheCreator192/TrackToHired. Leave applications, contacts and email content out of the note.
+**8. Connect the one they pick.** Their answer is the yes for connecting that account and for this first import. Connect it read-only: never send, draft, edit, label, archive or delete anything. Then import the last 30 days and reply in one or two lines: how many jobs were added, and anything you need them to confirm. If they'd rather not connect, say they can add jobs by hand or by pasting links.
 
-**9. Finish in two short lines:** how to update the tracker from email, and that jobs closed without an email need marking by hand.
+Don't offer the Feed, a daily scan or a longer import here. When they ask for one:
+
+- **Feed:** ask for their résumé, target roles, locations, lowest pay, notice period and firm no's.
+- **Daily scan:** set it up at the time they choose. It imports new job emails and looks for new roles.
+- **Longer import:** 60 or 90 days.
 
 ## When you import or scan
 

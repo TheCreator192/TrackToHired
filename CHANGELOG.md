@@ -4,7 +4,7 @@
 
 - Table buttons are no longer cut off on laptops, and long dropdown text fits.
 - If a save goes over the network and fails late, a "Not saved yet" bar stays until it is saved, and an open page never overwrites newer data.
-- Installing is quieter: Muse just installs, and asks only if you already have a tracker or before connecting email.
+- Installing is quieter: Muse just installs, gives you the link and asks which email to connect.
 - File upload and recording can each be switched off where a Space doesn't support them.
 - Round-2 review fixes (data loss first): every save is now checked — if storage is full or blocked, the change is undone, the form stays open and the app says "Not saved" instead of pretending (add/edit/status/referral/rounds/actions/settings/feed/Kit/notes). Uploaded files and recording audio are stored separately from tracker `state` (IndexedDB in the standalone page; the Space's own file storage when installed — see INSTALL.md step 4), with only a reference in `state`, so the 10 MB résumé / 15 MB audio limits are no longer squeezed into one ~5 MB browser store; legacy in-state files are migrated, and if a file cannot be stored you are told and keep the file. Recording is 32 kbps speech (about an hour fits 15 MB), shows time left, stops by itself at the limit keeping the audio, and offers Download if saving fails; closing the form while recording asks first, and unticking consent stops the recording. Record/Stop/Remove no longer show together (`[hidden]` fix). Settings has "Copy a backup" again, stating files/audio are not included. README sample picture restored. Desktop table actions (Job link/Edit/Notes/delete) sit on one line.
 
