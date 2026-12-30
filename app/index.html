@@ -779,6 +779,7 @@ function showPage(id){
   window.scrollTo({top:0});
 }
 const sectionOpen = {all:false, notes:false};
+let selectedHub = "sec-inprocess";
 function setSection(name, open){
   sectionOpen[name] = open;
   document.getElementById(name + "Section").classList.toggle("open", open);
@@ -788,6 +789,7 @@ function setSection(name, open){
 }
 function toggleSection(name){ setSection(name, !sectionOpen[name]); }
 function scrollToSection(id){
+  selectedHub = id; renderBoxes();
   showPage("home");
   if(id === "sec-all") setSection("all", true);
   if(id === "sec-notes") setSection("notes", true);
@@ -1700,7 +1702,7 @@ function renderBoxes(){
     ["All applications", state.apps.length, "sec-all", say([["saved",count("Saved")],["applied",count("Applied")],["rejected",count("Rejected")],["in process",inProc]]) || "Every job you apply to", "folder"]
   ];
   document.getElementById("boxes").innerHTML = boxes.map(([label, n, target, sub, ic], i) =>
-    `<button class="box${i ? "" : " dark"}" type="button" data-action="scroll-to-section" data-target="${esc(target)}"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
+    `<button class="box${target === selectedHub ? " dark" : ""}" type="button" data-action="scroll-to-section" data-target="${esc(target)}"><span class="tile">${icon(ic)}</span><span class="down">${icon("down")}</span><span class="boxlabel">${label}</span><b>${n}</b><span class="sub">${esc(sub)}</span></button>`).join("");
   document.getElementById("n-inprocess").textContent = inProc || "";
   document.getElementById("n-actions").textContent = pending || "";
   document.getElementById("n-all").textContent = state.apps.length || ""; document.getElementById("allSub").textContent = `${count("Applied")} applied · ${count("Rejected")} rejected · ${inProc} in process`; document.getElementById("n-notes").textContent = state.notes.length || "";
