@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrackToHired</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--muted:#5a6577;--bg:#f7f8fa;--card:#fff;--border:#e3e7ee;--teal:#0f766e;--amber:#f59e0b;--navy:#101c38;--mint:#d9f5e9}
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,select,input,textarea{font:inherit}.layout{display:flex;min-height:100vh}
+nav{width:230px;padding:28px 18px;flex:none}nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:16px 18px;border-radius:14px;font-weight:700;font-size:18px;cursor:pointer;color:var(--ink);margin-bottom:8px}
+nav button.active{background:var(--navy);color:#fff}main{flex:1;padding:28px;max-width:1180px}
+h1{font-size:28px;margin:0 0 18px}h2{font-size:22px;margin:28px 0 14px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;text-align:left}
+.box b{font-size:34px;display:block}.box span{color:var(--muted);font-weight:600}
+.gmail{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:14px}
+.cardhead{display:flex;align-items:center;gap:10px;cursor:pointer}.cardhead .title{font-size:20px}.cardhead .chev{margin-left:auto;color:var(--muted)}
+.chip{background:var(--mint);color:#065f46;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.detail{border-top:1px solid var(--border);margin-top:18px;padding-top:20px;display:none}.card.open .detail{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px}.k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}select,input,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.notes{margin:22px 0}.notes ul{margin:8px 0;padding-left:22px;line-height:1.7}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border)}
+.empty{background:#fff;border:1px dashed var(--border);border-radius:16px;padding:22px;color:var(--muted)}
+section.page{display:none}section.page.active{display:block}.editwrap{text-align:right}
+@media(max-width:760px){.layout{flex-direction:column}nav{width:auto;display:flex;overflow-x:auto;padding:12px}nav button{white-space:nowrap}.boxes,.grid,.grid2{grid-template-columns:1fr}main{padding:16px}table{display:block;overflow-x:auto}}
+</style></head><body>
+<div class="layout">
+<nav id="nav"></nav>
+<main>
+<section class="page active" id="page-home">
+ <div class="row"><h1>TrackToHired</h1><div><button class="btn" onclick="show('how')">How to use</button> <button class="btn primary" onclick="addJob()">Add a job</button></div></div>
+ <div class="boxes" id="boxes"></div>
+ <div class="gmail"><span id="gmailText">Gmail or Outlook · Not synced yet</span><button class="btn" onclick="alert('Ask Muse: Import my applications from Gmail or Outlook, last 30 days')">Sync now</button></div>
+ <h2>In process</h2><div id="inprocess"></div>
+ <h2>Take action</h2><div id="actions"></div>
+ <h2>All applications</h2><div id="all"></div>
+ <h2>Interview notes</h2><div class="empty">No interview notes yet. Notes are blank until you add them.</div>
+</section>
+<section class="page" id="page-feed"><h1>Feed</h1><div class="empty">Your personalised feed starts empty. Share your résumé, target roles, locations and pay floor with Muse to turn it on. Shortlist shows Strong fit (70+) and Medium fit (60–69) only; Archive, Already applied/excluded and Profile &amp; resumes sit below the shortlist.</div></section>
+<section class="page" id="page-kit"><h1>Kit</h1><div class="empty">Add résumé versions (one default) and standard answers here. One-tap copy, character counts, readiness count.</div><div id="kit"></div></section>
+<section class="page" id="page-how"><h1>How to use</h1><div class="card"><p><b>Home</b> is your tracker. <b>Feed</b> is roles matched to you. <b>Kit</b> holds résumés and standard answers.</p><p>Connect Gmail or Outlook read-only, then ask Muse to import the last 30 days (60/90 available). One row per company + role. If an application closed without an email update, mark it closed manually.</p><button class="btn primary" onclick="show('home')">Open Home</button></div></section>
+<section class="page" id="page-settings"><h1>Settings</h1><div class="card"><div class="k">Profile</div><p class="muted">Name, target roles, locations, pay floor, notice period, hard no's.</p><div class="k">Gmail or Outlook</div><p id="settingsGmail">Not synced yet</p></div></section>
+</main></div>
+<script>
+// TrackToHired app code — recreation of the reference tracker view. Starts EMPTY.
+// Data shape: {id,company,role,location,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes:[],rounds:[]}
+const STATUSES=["Saved","Applied","Screening","Interviewing","Outcome awaited","Offer","Rejected","Withdrawn"];
+const REFERRALS=["Referral","Direct application","Looking for referral"];
+const INPROCESS=["Screening","Interviewing","Outcome awaited","Offer"];
+const PAGES=[["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"],["settings","Settings"]];
+let apps=JSON.parse(localStorage.getItem("tth_apps")||"[]");
+let actions=JSON.parse(localStorage.getItem("tth_actions")||"[]");
+const save=()=>{localStorage.setItem("tth_apps",JSON.stringify(apps));localStorage.setItem("tth_actions",JSON.stringify(actions))};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id))}
+document.getElementById("nav").innerHTML=PAGES.map(([id,label],i)=>`<button data-page="${id}" class="${i===0?"active":""}" onclick="show('${id}')">${label}</button>`).join("");
+function fmtDate(d){if(!d)return"—";const x=new Date(d+"T00:00:00");return isNaN(x)?esc(d):x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+function card(a){
+ const notes=(a.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("");
+ const rounds=(a.rounds||[]).length?(a.rounds||[]).map(r=>`<li>${esc(r)}</li>`).join(""):"";
+ return `<article class="card" id="card-${a.id}">
+  <div class="cardhead" onclick="toggleCard('${a.id}')"><span class="title"><b>${esc(a.company)}</b> · ${esc(a.role||"Role not stated in email")}</span><span class="chip">${esc(a.status)}</span><span class="chev">▾</span></div>
+  <div class="detail">
+   <div class="grid">
+    <div><div class="k">Location</div>${esc(a.location||"—")}</div>
+    <div><div class="k">Date applied</div>${fmtDate(a.dateApplied)}</div>
+    <div><div class="k">Contact</div>${esc(a.contact||"—")}</div>
+    <div><div class="k">Résumé sent</div>${esc(a.resumeSent||"—")}</div>
+    <div><div class="k">${esc(a.chaseLabel||"Chase outcome")}</div>${esc(a.chase||"—")}</div>
+    <div><div class="k">Source</div>${esc(a.source||"Added manually")}</div>
+   </div>
+   <div class="editwrap"><button class="btn" onclick="editJob('${a.id}')">Edit</button></div>
+   <div class="grid2">
+    <label><span class="k">Status</span><select onchange="setField('${a.id}','status',this.value)">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select></label>
+    <label><span class="k">Referral</span><select onchange="setField('${a.id}','referral',this.value)">${REFERRALS.map(s=>`<option ${s===a.referral?"selected":""}>${s}</option>`).join("")}</select></label>
+   </div>
+   <div class="notes"><div class="k">Notes</div>${notes?`<ul>${notes}</ul>`:'<p class="muted">No notes yet.</p>'}</div>
+   <div><div class="k">Rounds</div>${rounds?`<ul>${rounds}</ul>`:'<p class="muted">No rounds recorded yet.</p>'}<button class="btn" onclick="addRound('${a.id}')">Add a round</button></div>
+  </div></article>`}
+function toggleCard(id){document.querySelectorAll(".card").forEach(c=>{if(c.id!=="card-"+id)c.classList.remove("open")});
+ document.getElementById("card-"+id)?.classList.toggle("open")}
+function setField(id,f,v){const a=apps.find(x=>x.id===id);if(a){a[f]=v;save();render()}}
+function addJob(){const company=prompt("Company");if(!company)return;const role=prompt("Role")||"Role not stated in email";
+ if(apps.some(a=>a.company.toLowerCase()===company.toLowerCase()&&a.role.toLowerCase()===role.toLowerCase())){alert("Already tracked: one row per company + role.");return}
+ apps.unshift({id:Date.now()+"",company,role,status:"Applied",referral:"Direct application",source:"Added manually",notes:[],rounds:[]});save();render()}
+function editJob(id){const a=apps.find(x=>x.id===id);if(!a)return;
+ a.location=prompt("Location",a.location||"")??a.location;a.contact=prompt("Contact",a.contact||"")??a.contact;
+ a.resumeSent=prompt("Résumé sent",a.resumeSent||"")??a.resumeSent;a.chase=prompt(a.chaseLabel||"Chase outcome",a.chase||"")??a.chase;save();render()}
+function addRound(id){const a=apps.find(x=>x.id===id);const r=prompt("Round (e.g. Panel — Thu 3 pm)");if(a&&r){a.rounds=a.rounds||[];a.rounds.push(r);save();render()}}
+function render(){
+ const inproc=apps.filter(a=>INPROCESS.includes(a.status));
+ document.getElementById("boxes").innerHTML=[["In process",inproc.length],["Take action",actions.length],["All applications",apps.length]]
+  .map(([l,n])=>`<button class="box" onclick="document.querySelector('h2').scrollIntoView({behavior:'smooth'})"><b>${n}</b><span>${l}</span></button>`).join("");
+ document.getElementById("inprocess").innerHTML=inproc.length?inproc.map(card).join(""):'<div class="empty">Nothing in process yet. Import from Gmail or Outlook or add a job.</div>';
+ document.getElementById("actions").innerHTML=actions.length?actions.map(x=>`<div class="card"><b>${esc(x.kind)}</b> · ${esc(x.company)} — ${esc(x.detail||"")}</div>`).join(""):'<div class="empty">Nothing needs your action.</div>';
+ document.getElementById("all").innerHTML=apps.length?`<table><tr><th>Company</th><th>Role</th><th>Date applied</th><th>Status</th><th>Source</th><th>Referral</th></tr>${apps.map(a=>`<tr><td><b>${esc(a.company)}</b></td><td>${esc(a.role)}</td><td>${fmtDate(a.dateApplied)}</td><td>${esc(a.status)}</td><td>${esc(a.source||"")}</td><td>${esc(a.referral||"")}</td></tr>`).join("")}</table>`:'<div class="empty">No applications yet.</div>';
+}
+render();
+</script></body></html>
