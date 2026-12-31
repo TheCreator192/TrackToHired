@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 — 2026-12-31
+
+- Kit: preview the uploaded résumé file itself — **Preview file** on every version with an upload. PDF opens inline in the tracker, TXT/MD shows the uploaded file's own text (not only pasted text), and Word (DOC/DOCX) shows a clear can't-preview-here message with a Download button (any pasted text still shows below). The original filename is shown in the preview and kept on download; multiple versions, the default and the per-application picker from 1.3.1 are unchanged.
+
 ## 1.3.1 — 2026-12-31
 
 - Kit résumé versions, finished: keep multiple versions, each with its own internal version name (your label only — downloads always keep the original filename, exactly as uploaded), optional roles it suits and notes, and one default (the first version is default until you pick another; deleting the default promotes the next). Simple Add/Edit form: Version name*, paste résumé text, upload PDF/Word/TXT/MD (max 10 MB), Default, optional roles/notes, Cancel/Add. A TXT/MD upload fills the résumé text straight away so you can check or edit it before saving, and saving never overwrites text you edited.

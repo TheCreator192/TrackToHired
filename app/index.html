@@ -344,7 +344,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:13px;margi
       <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" data-action="search-kit">
 
       <div class="row" style="margin-top:26px">
-        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Keep as many versions as you apply with. The version name is your own label — downloads always keep the original filename. <span class="needs-files">Upload a PDF, Word, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text.</span> Pick the version you sent on each application.</p></div>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Keep as many versions as you apply with. The version name is your own label — downloads always keep the original filename. <span class="needs-files">Upload a PDF, Word, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text.</span> Preview any uploaded version here — PDF and TXT/MD open in the tracker, Word downloads to open. Pick the version you sent on each application.</p></div>
         <button class="btn primary small-btn" type="button" data-action="open-kit-form" data-kind="resume">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
@@ -1683,21 +1683,48 @@ function kitCard(kind, item){
       ${kind === "resume" && !item.isDefault
         ? `<button class="btn small-btn" type="button" data-action="set-default-resume" data-id="${esc(item.id)}">Make default</button>` : ""}
       ${item.file ? `<button class="btn small-btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Download file</button>` : ""}
-      <button class="btn small-btn" type="button" data-action="preview-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Preview</button><button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Edit</button><button class="iconbtn" type="button" aria-label="Delete" data-action="delete-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">${icon("bin")}</button>
+      <button class="btn small-btn" type="button" data-action="preview-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">${item.file ? "Preview file" : "Preview"}</button><button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Edit</button><button class="iconbtn" type="button" aria-label="Delete" data-action="delete-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">${icon("bin")}</button>
     </div>
   </article>`;
 }
 function downloadKitFile(kind, id){ const i = byId(kitList(kind), id); if(i) downloadFile(i.file); }
+/* Preview an uploaded résumé file itself, not just any pasted text:
+   PDF opens inline, TXT/MD shows the file's own text, Word (DOC/DOCX)
+   cannot render here so it falls back to a message + Download (with the
+   original filename), showing any pasted text below. The original
+   filename is always shown; the version name stays a label only. */
 async function previewKit(kind, id){
   const i = byId(kitList(kind), id); if(!i) return;
-  const url = i.file ? await resolveFile(i.file) : "";
+  const file = i.file || null;
+  const ext = file ? fileExt(file.name) : "";
+  const fileLine = file ? `<p class="fileline"><b>${esc(file.name)}</b>${file.size ? ` · ${esc(fmtSize(file.size))}` : ""}</p>` : "";
+  const downloadBtn = file ? `<p><button class="btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(i.id)}">Download ${esc(file.name)}</button></p>` : "";
+  const pasted = i.content ? `<h3>Pasted text</h3><pre class="kitbody">${esc(i.content)}</pre>` : "";
   let body;
-  if(i.file && fileExt(i.file.name) === "pdf" && url)
-    body = `<iframe class="preview" title="Résumé preview" src="${esc(url)}"></iframe>`;
-  else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
-  else if(i.file) body = `<p class="muted">${esc(fileExt(i.file.name).toUpperCase())} files can't be previewed here. Download it to open it.</p>
-    <p><button class="btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(i.id)}">Download ${esc(i.file.name)}</button></p>`;
-  else body = `<p class="muted">Nothing to preview yet. Tap Edit to add your text.</p>`;
+  if(file && ext === "pdf"){
+    const url = await resolveFile(file);
+    body = fileLine + (url
+      ? `<iframe class="preview" title="Résumé preview: ${esc(file.name)}" src="${esc(url)}"></iframe>`
+      : `<p class="muted">This PDF could not be loaded from storage here. Download it to open it.</p>`) + downloadBtn;
+  }else if(file && isTextResumeFile(file.name)){
+    let text = "";
+    try{
+      const url = await resolveFile(file);
+      if(url) text = await (await fetch(url)).text();
+    }catch(e){ text = ""; }
+    const shown = text.length > 200000
+      ? text.slice(0, 200000) + "\n\n[Preview trimmed — download the file for the full text.]"
+      : text;
+    body = fileLine + (text.trim()
+      ? `<pre class="kitbody">${esc(shown)}</pre>`
+      : pasted || `<p class="muted">This file's text could not be read here. Download it to open it.</p>`) + downloadBtn;
+  }else if(file){
+    const label = ["doc", "docx"].includes(ext) ? "Word" : ext.toUpperCase();
+    body = fileLine
+      + `<p class="muted">${esc(label)} files can't be previewed here. Download ${esc(file.name)} to open it.</p>`
+      + downloadBtn + pasted;
+  }else if(i.content) body = `<pre class="kitbody">${esc(i.content)}</pre>`;
+  else body = `<p class="muted">Nothing to preview yet. Tap Edit to add your text or upload a file.</p>`;
   openModal(i.title, body, "Close", () => closeModal());
 }
 function copyKit(kind, id){
