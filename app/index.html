@@ -344,7 +344,7 @@ audio{width:100%;margin-top:10px}.fileline{color:var(--dim);font-size:13px;margi
       <div id="kitReady" style="margin-top:16px"></div><input class="kitsearch" type="text" id="kitSearch" placeholder="Search your kit — résumés, Workday, “about yourself”" data-action="search-kit">
 
       <div class="row" style="margin-top:26px">
-        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Every version you apply with, labelled and retrievable in seconds. <span class="needs-files">Upload a PDF, DOC, DOCX, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text below it.</span> Keep the text here so you can copy it in one tap, and note which version you sent with each job.</p></div>
+        <div><h2 style="margin:0" id="resumeHead">Your résumés</h2><p class="muted">Keep as many versions as you apply with. The version name is your own label — downloads always keep the original filename. <span class="needs-files">Upload a PDF, Word, TXT or MD file (max <span data-max-mb="resume">10 MB</span> each), or paste the text.</span> Pick the version you sent on each application.</p></div>
         <button class="btn primary small-btn" type="button" data-action="open-kit-form" data-kind="resume">+ Add résumé</button>
       </div>
       <div id="kitResumes" style="margin-top:14px"></div>
@@ -477,11 +477,11 @@ const FEED_SECTIONS = ["Shortlist","Pursuing","Archive","Already applied/exclude
 const PAGES = [["home","Home"],["feed","Feed"],["kit","Kit"],["how","How to use"],["settings","Settings"]];
 
 const emptyState = () => ({
-  apps: [],        // {id,company,role,location,link,dateApplied,contact,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
+  apps: [],        // {id,company,role,location,link,dateApplied,contact,resumeId,resumeSent,chaseLabel,chase,source,status,referral,notes,rounds:[{id,text,date,state:"done"|"next",note}],history:[{at,text}]}
   actions: [],     // {id,kind,title,detail,due,done,createdAt}
   notes: [],       // interview notes {id,appId,title,date,body,transcript,prepBrief,audio:{ref,name,type,size,duration}|null} — audio bytes live in FileStore, never in state
   feed: [],        // {id,company,role,location,score,section,link,why,risks,resumeVersion,postedDate,verified,archiveReason}
-  kitResumes: [],  // {id,title,content,isDefault,file:{ref,name,type,size,uploadedAt}|null} — file bytes live in FileStore, never in state
+  kitResumes: [],  // {id,title,content,roles,notes,isDefault,file:{ref,name,type,size,uploadedAt}|null} — title is the internal version label only; file.name is the original filename and is what downloads use. File bytes live in FileStore, never in state
   kitWorkday: [],  // {id,title,content} Workday role descriptions
   kitAnswers: [],  // {id,title,group,content}
   feedResume: null, // Feed Profile résumé version, stored separately from Kit: {ref,name,type,size,uploadedAt} | null — bytes in FileStore
@@ -561,6 +561,7 @@ function load(){
       if(!a.link && a.postingUrl) a.link = a.postingUrl;
       delete a.postingUrl;
     }
+    normalizeKitResumes(base.kitResumes);
     return base;
   }catch(e){
     /* Never start empty and save over unreadable data: keep a recovery copy first.
@@ -650,6 +651,39 @@ function checkFile(file, exts, maxMB, label){
   if(exts && !exts.includes(fileExt(file.name))) return `${label} must be ${exts.map(e => e.toUpperCase()).join(", ")}.`;
   if(file.size > maxMB * MB) return `${label} is ${fmtSize(file.size)} — the limit is ${maxMB} MB.`;
   return "";
+}
+/* ---- résumé versions (Kit) ----
+   title = internal version label ("Operations — one page"); it never renames
+   the uploaded file. file.name stays the original filename, and downloads
+   always use it exactly. Exactly one version is default when any exist. */
+function downloadName(rec){ return rec && rec.name ? rec.name : "download"; }
+function isTextResumeFile(name){ return ["txt","md"].includes(fileExt(name)); }
+function defaultResume(list){ return (list || []).find(r => r.isDefault) || (list || [])[0] || null; }
+function normalizeKitResumes(list){
+  if(!Array.isArray(list)) return list;
+  for(const r of list){
+    r.title = String(r.title || ""); r.content = String(r.content || "");
+    r.roles = String(r.roles || ""); r.notes = String(r.notes || "");
+  }
+  const first = list.find(r => r.isDefault) || list[0];
+  for(const r of list) r.isDefault = r === first;
+  return list;
+}
+function applyResumeDefault(list, id, makeDefault){
+  if(!list.length) return null;
+  let chosen = null;
+  if(makeDefault) chosen = list.find(r => r.id === id) || null;
+  if(!chosen) chosen = list.find(r => r.isDefault && r.id !== id) || list.find(r => r.id === id) || list[0];
+  for(const r of list) r.isDefault = r === chosen;
+  return chosen;
+}
+function resolveResumeChoice(choice, list, legacyText, otherText){
+  const other = String(otherText || "").trim();
+  if(other) return {resumeId: "", resumeSent: other};
+  if(!choice) return {resumeId: "", resumeSent: ""};
+  if(choice === "__legacy__") return {resumeId: "", resumeSent: String(legacyText || "")};
+  const r = (list || []).find(x => x.id === choice);
+  return r ? {resumeId: r.id, resumeSent: r.title} : {resumeId: "", resumeSent: String(legacyText || "")};
 }
 const readAs = (file, how) => new Promise((resolve, reject) => {
   const r = new FileReader();
@@ -769,7 +803,7 @@ async function downloadFile(rec){
   const url = rec ? await resolveFile(rec) : "";
   if(!url) return toast("That file could not be found in storage, so there is nothing to download.");
   const a = document.createElement("a");
-  a.href = url; a.download = rec.name || "download";
+  a.href = url; a.download = downloadName(rec); // original filename, never the internal version label
   document.body.appendChild(a); a.click(); a.remove();
 }
 function fmtDate(d){
@@ -948,6 +982,17 @@ function openDailyScan(){
 function duplicateApp(company, role, exceptId){
   return state.apps.some(a => a.id !== exceptId && norm(a.company) === norm(company) && norm(a.role) === norm(role));
 }
+function resumePickerIn(v){
+  const list = state.kitResumes;
+  const matched = list.find(r => r.id === v.resumeId) || list.find(r => v.resumeSent && norm(r.title) === norm(v.resumeSent));
+  const legacy = !matched && v.resumeSent ? v.resumeSent : "";
+  const selected = matched ? matched.id : legacy ? "__legacy__" : (!v.company && defaultResume(list) ? defaultResume(list).id : "");
+  const opts = [`<option value=""${selected === "" ? " selected" : ""}>Not set</option>`]
+    .concat(list.map(r => `<option value="${esc(r.id)}"${r.id === selected ? " selected" : ""}>${esc(r.title)}${r.isDefault ? " (default)" : ""}${r.roles ? " — " + esc(r.roles) : ""}</option>`))
+    .concat(legacy ? [`<option value="__legacy__" selected>${esc(legacy)} (typed earlier)</option>`] : []);
+  return `<select name="resumeChoice">${opts.join("")}</select>` +
+    (list.length ? "" : `<span class="muted small">No versions in Kit yet — add them in Kit, or type one below.</span>`);
+}
 function openAppForm(id){
   const a = id ? byId(state.apps, id) : null;
   const v = a || {status:"Applied", referral:"Not set", source:"Added manually", chaseLabel:"Chase outcome"};
@@ -958,7 +1003,8 @@ function openAppForm(id){
       ${field("Location", textIn("location", v.location, "City / Remote"))}
       ${field("Date applied", dateIn("dateApplied", v.dateApplied))}
       ${field("Contact", textIn("contact", v.contact, "Recruiter / referrer"))}
-      ${field("Résumé sent", textIn("resumeSent", v.resumeSent, "Which version"))}
+      ${field("Résumé sent", resumePickerIn(v))}
+      ${field("Or type a version not in Kit", textIn("resumeSentOther", "", "Only if it is not in Kit"))}
       ${field("Follow-up label", selectIn("chaseLabel", ["Chase outcome","Next round","Decide by"], v.chaseLabel || "Chase outcome"))}
       ${field("Follow-up date / note", textIn("chase", v.chase, "e.g. 12 Jan"))}
       ${field("Status", selectIn("status", STATUSES, v.status))}
@@ -973,6 +1019,8 @@ function openAppForm(id){
       if(!validDate(data.dateApplied)) return formError("That date applied isn't a real date — please fix it.");
       if(data.link && !safeUrl(data.link)) return formError("Job link must start with http:// or https://");
       data.referral = normalizeReferral(data.referral);
+      Object.assign(data, resolveResumeChoice(data.resumeChoice, state.kitResumes, a && a.resumeSent, data.resumeSentOther));
+      delete data.resumeChoice; delete data.resumeSentOther;
       if(duplicateApp(data.company, data.role, id))
         return formError(`Already tracked: ${data.company} · ${data.role}. One row per company + role — edit that row instead.`);
       const snap = snapshotState(), wasEdit = !!a;
@@ -1481,6 +1529,11 @@ function moveFeed(id, section){
   const now = byId(state.feed, id);
   toast(now && now.section === section ? `${f.company} moved to ${section}.` : `${f.company} belongs in ${now ? now.section : section}, so it stays there.`);
 }
+function feedResumeChoice(f){
+  const matched = state.kitResumes.find(r => f.resumeVersion && norm(r.title) === norm(f.resumeVersion));
+  const chosen = matched || defaultResume(state.kitResumes);
+  return chosen ? {resumeId: chosen.id, resumeSent: chosen.title} : {resumeId: "", resumeSent: f.resumeVersion || ""};
+}
 function feedToTracker(id, status){
   const f = byId(state.feed, id); if(!f) return;
   const app = state.apps.find(a => norm(a.company) === norm(f.company) && norm(a.role) === norm(f.role));
@@ -1489,6 +1542,7 @@ function feedToTracker(id, status){
     if(!app.link && safeUrl(f.link)) app.link = safeUrl(f.link); // fill a missing job link only; touch nothing else
     const appliedNow = status === "Applied" && app.status === "Saved";
     if(appliedNow){
+      if(!app.resumeSent) Object.assign(app, feedResumeChoice(f));
       app.dateApplied = app.dateApplied || today();
       logHistory(app, `Saved → Applied`); app.status = "Applied";
     }
@@ -1498,7 +1552,8 @@ function feedToTracker(id, status){
   }
   const n = {
     id: uid(), company: f.company, role: f.role, location: f.location || "",
-    dateApplied: status === "Applied" ? today() : "", contact: "", resumeSent: "",
+    dateApplied: status === "Applied" ? today() : "", contact: "",
+    ...(status === "Applied" ? feedResumeChoice(f) : {resumeId: "", resumeSent: ""}),
     chaseLabel: "Chase outcome", chase: "", source: "Curated feed", link: safeUrl(f.link) || "",
     status, referral: "Direct application", notes: "", rounds: [] // link copied; why/risks stay in Feed
   };
@@ -1521,15 +1576,18 @@ function openKitForm(kind, id, presetTitle, presetGroup){
   openModal(item ? `Edit ${kitNoun(kind)}` : `Add ${kitNoun(kind)}`,
     `<div class="formgrid">
       ${field(kind === "resume" ? "Version name *" : kind === "workday" ? "Heading *" : "Question / title *",
-        textIn("title", v.title, kind === "resume" ? "e.g. Operations — one page" : kind === "workday" ? "e.g. Current role description" : "e.g. Why this company?"), true)}
+        textIn("title", v.title, kind === "resume" ? "e.g. Operations — one page" : kind === "workday" ? "e.g. Current role description" : "e.g. Why this company?") +
+        (kind === "resume" ? `<span class="muted small">Your label only — downloads keep the original filename.</span>` : ""), true)}
       ${kind === "answer" ? field("Group", selectIn("group", ANSWER_GROUPS, v.group || "About me"), true) : ""}
-      ${field(kind === "resume" ? "Résumé text" : kind === "workday" ? "Text to paste into Workday" : "Answer",
-        areaIn("content", v.content, "Paste the text here so you can copy it in one tap."), true)}
-      ${kind === "resume" ? `${!FILES_ON ? "" : field(`Upload file (PDF, DOC, DOCX, TXT or MD · max ${RESUME_MAX_MB} MB)`,
-          `<input type="file" name="resumeFile" accept=".pdf,.doc,.docx,.txt,.md">
-           <span class="muted small">${v.file ? `Current file: ${esc(v.file.name)} · ${esc(fmtSize(v.file.size))}. Choosing a new file replaces it.` : "Or paste the text above, or do both."} A TXT/MD upload also fills the résumé text.</span>`, true)}
+      ${field(kind === "resume" ? "Paste résumé text" : kind === "workday" ? "Text to paste into Workday" : "Answer",
+        areaIn("content", v.content, kind === "resume" ? "Paste the text here so you can copy it in one tap." : "Paste the text here so you can copy it in one tap."), true)}
+      ${kind === "resume" ? `${!FILES_ON ? "" : field(`Upload PDF / Word / TXT / MD (max ${RESUME_MAX_MB} MB)`,
+          `<input type="file" name="resumeFile" accept=".pdf,.doc,.docx,.txt,.md" data-action="kit-resume-file">
+           <span class="muted small" id="kitFileNote">${v.file ? `Current file: ${esc(v.file.name)} · ${esc(fmtSize(v.file.size))}. Choosing a new file replaces it.` : "Paste the text above, upload a file, or do both."} A TXT/MD upload fills the text above straight away.</span>`, true)}
         ${v.file ? `<label class="checkline full"><input type="checkbox" name="removeFile"> Remove the uploaded file (keep the text)</label>` : ""}
-        <label class="checkline full"><input type="checkbox" name="isDefault" ${v.isDefault ? "checked" : ""}> Default résumé</label>` : ""}
+        <label class="checkline full"><input type="checkbox" name="isDefault" ${(v.isDefault || (!item && !state.kitResumes.length)) ? "checked" : ""}> Default résumé <span class="muted small">(picked first for new applications)</span></label>
+        ${field("Roles it suits (optional)", textIn("roles", v.roles, "e.g. Head of Operations, GCC"), true)}
+        ${field("Notes (optional)", areaIn("notes", v.notes, "e.g. One page, metrics-heavy, updated Jan"), true)}` : ""}
     </div>`,
     item ? "Save changes" : "Add",
     async data => {
@@ -1544,7 +1602,7 @@ function openKitForm(kind, id, presetTitle, presetGroup){
         const err = checkFile(upload, ["pdf","doc","docx","txt","md"], RESUME_MAX_MB, "Résumé file");
         if(err) return formError(err);
         try{
-          if(["txt","md"].includes(fileExt(upload.name))) data.content = await readAs(upload, "text");
+          if(isTextResumeFile(upload.name) && !data.content) data.content = (await readAs(upload, "text")).trim();
           newRec = await storeBlob(upload, upload.name, upload.type);
           file = newRec;
         }catch(e){
@@ -1557,9 +1615,7 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       else liveList.unshift(Object.assign({id: uid()}, data, kind === "resume" ? {isDefault, file} : {}));
       if(kind === "resume"){
         const savedId = liveItem ? liveItem.id : liveList[0].id;
-        if(isDefault) state.kitResumes.forEach(r => { r.isDefault = r.id === savedId; });
-        else if(!state.kitResumes.some(r => r.isDefault) && state.kitResumes.length)
-          state.kitResumes[0].isDefault = true;
+        applyResumeDefault(state.kitResumes, savedId, isDefault);
       }
       if(!commitState(snap)){
         if(newRec) await removeStoredFile(newRec);
@@ -1569,13 +1625,32 @@ function openKitForm(kind, id, presetTitle, presetGroup){
       closeModal(); renderAll(); toast("Kit updated.");
     });
 }
+async function handleKitResumeFile(input){
+  const file = input.files && input.files[0];
+  const note = document.getElementById("kitFileNote");
+  if(!file) return;
+  const err = checkFile(file, ["pdf","doc","docx","txt","md"], RESUME_MAX_MB, "Résumé file");
+  if(err){ if(note) note.textContent = err; return; }
+  const title = document.querySelector('#modalBody [name="title"]');
+  if(title && !title.value.trim()) title.value = file.name.replace(/\.[^.]+$/, "");
+  if(isTextResumeFile(file.name)){
+    try{
+      const text = (await readAs(file, "text")).trim();
+      const area = document.querySelector('#modalBody [name="content"]');
+      if(area) area.value = text;
+      if(note) note.textContent = `Text filled from ${file.name}. Edit it above if you like — the file still downloads as ${file.name}.`;
+    }catch(e){ if(note) note.textContent = "That file's text could not be read here. Paste the text above instead; the file itself can still be saved."; }
+  }else if(note){
+    note.textContent = `${file.name} will be saved as-is and downloads with that name. Paste the text above too if you want one-tap copy.`;
+  }
+}
 function deleteKit(kind, id){
   const item = byId(kitList(kind), id); if(!item) return;
   ask(`Delete “${item.title}” from your Kit?`, "Delete", async () => {
   const snap = snapshotState(), file = item.file;
   if(kind === "resume"){
     state.kitResumes = state.kitResumes.filter(x => x.id !== id);
-    if(item.isDefault && state.kitResumes.length) state.kitResumes[0].isDefault = true;
+    normalizeKitResumes(state.kitResumes); // deleting the default promotes the next version
   }else if(kind === "workday"){
     state.kitWorkday = state.kitWorkday.filter(x => x.id !== id);
   }else{
@@ -1588,7 +1663,7 @@ function deleteKit(kind, id){
 }
 function setDefaultResume(id){
   const snap = snapshotState();
-  state.kitResumes.forEach(r => { r.isDefault = r.id === id; });
+  applyResumeDefault(state.kitResumes, id, true);
   if(!commitState(snap)){ notSaved(false); renderAll(); return; }
   renderAll(); toast("Default résumé set.");
 }
@@ -1599,13 +1674,15 @@ function kitCard(kind, item){
     <div class="row">
       <h3>${esc(item.title)}</h3><span>${kind==="resume"&&item.isDefault?'<span class="chip" style="background:var(--accent);color:#fff">Default</span> ':""}${item.group?`<span class="chip">${esc(item.group)}</span> `:""}${content?'<span class="chip grey">Text copy ready</span>':""}</span>
     </div>
-    ${item.file ? `<p class="fileline"><b>${esc(item.file.name)}</b> · ${esc(fmtSize(item.file.size))}</p>` : ""}
+    ${kind === "resume" && item.roles ? `<p class="muted small">For: ${esc(item.roles)}</p>` : ""}
+    ${kind === "resume" && item.notes ? `<p class="muted small">${esc(item.notes)}</p>` : ""}
+    ${item.file ? `<p class="fileline"><b>${esc(item.file.name)}</b> · ${esc(fmtSize(item.file.size))} <span class="muted small">(downloads with this name)</span></p>` : ""}
     ${content ? `<pre class="kitbody">${esc(content)}</pre>` : `<p class="muted">${item.file ? "File stored. Add text too if you want one-tap copy." : "No text yet. Tap Edit to add it."}</p>`}
     <div class="btnrow">
       <button class="btn small-btn primary" type="button" data-action="copy-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Copy text</button>
       ${kind === "resume" && !item.isDefault
         ? `<button class="btn small-btn" type="button" data-action="set-default-resume" data-id="${esc(item.id)}">Make default</button>` : ""}
-      ${item.file ? `<button class="btn small-btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Download</button>` : ""}
+      ${item.file ? `<button class="btn small-btn" type="button" data-action="download-kit-file" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Download file</button>` : ""}
       <button class="btn small-btn" type="button" data-action="preview-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Preview</button><button class="btn small-btn" type="button" data-action="open-kit-form" data-kind="${esc(kind)}" data-id="${esc(item.id)}">Edit</button><button class="iconbtn" type="button" aria-label="Delete" data-action="delete-kit" data-kind="${esc(kind)}" data-id="${esc(item.id)}">${icon("bin")}</button>
     </div>
   </article>`;
@@ -1636,7 +1713,7 @@ function renderKit(){
  const done=checks.filter(x=>x[1]).length;
  document.getElementById("kitReady").innerHTML=`<div class="card" style="margin-bottom:0"><div class="row"><h3>Your Kit ${done===4?"is ready ✓":""}</h3><span class="muted">${done} of 4 essentials</span></div><div class="progress"><div style="width:${done*25}%"></div></div>${checks.map(([l,ok])=>`<div class="readycheck"><span>${ok?"✓":"○"}</span>${esc(l)}</div>`).join("")}<p class="muted">${done===4?"Résumé and essential answers are ready — applying is paste, paste, submit.":"Add the missing essentials so applying is paste, paste, submit."}</p></div>`;
  document.getElementById("resumeHead").textContent=`Your résumés · ${state.kitResumes.length}`;
- const kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.content||"")+" "+((x.file&&x.file.name)||"")).includes(q);
+ const kitMatch=x=>!q||norm(x.title+" "+(x.group||"")+" "+(x.roles||"")+" "+(x.notes||"")+" "+(x.content||"")+" "+((x.file&&x.file.name)||"")).includes(q);
  const noMatch = what => `<div class="empty">No ${what} match your Kit search. Clear the search to see everything.</div>`;
  const resumes = state.kitResumes.filter(kitMatch), workday = state.kitWorkday.filter(kitMatch);
  document.getElementById("kitResumes").innerHTML = !state.kitResumes.length
@@ -2135,6 +2212,7 @@ const ACTIONS = {
   "download-feed-resume": ["click", () => downloadFeedResume()],
   "delete-feed-resume": ["click", () => deleteFeedResume()],
   "feed-resume-upload": ["change", el => uploadFeedResume(el)],
+  "kit-resume-file": ["change", el => handleKitResumeFile(el)],
   "open-kit-form": ["click", el => openKitForm(el.dataset.kind, el.dataset.id || null,
     el.dataset.presetTitle || undefined, el.dataset.presetGroup || undefined)],
   "copy-kit": ["click", el => copyKit(el.dataset.kind, el.dataset.id)],

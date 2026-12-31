@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 — 2026-12-31
+
+- Kit résumé versions, finished: keep multiple versions, each with its own internal version name (your label only — downloads always keep the original filename, exactly as uploaded), optional roles it suits and notes, and one default (the first version is default until you pick another; deleting the default promotes the next). Simple Add/Edit form: Version name*, paste résumé text, upload PDF/Word/TXT/MD (max 10 MB), Default, optional roles/notes, Cancel/Add. A TXT/MD upload fills the résumé text straight away so you can check or edit it before saving, and saving never overwrites text you edited.
+- Per-application résumé picker: Add/Edit application now picks the version sent from your Kit versions (default picked first for a new application), with a type-it-yourself fallback for a version not in Kit; older typed values are kept. Marking a Feed role applied records the recommended Kit version, or your default.
+
 ## 1.3.0 — 2026-12-30
 
 - Compact scale matching the real tracker (14.5px base, hub boxes ~140px tall, smaller cards/nav/buttons) — boxes no longer look oversized next to the original. Click wiring hardened: each Home/Feed/Kit section renders independently so one bad row cannot kill the page, inline handlers no longer reference closure-local state directly (`setFitFilter`, `downloadFeedResume`), and INSTALL.md now requires Space installs to register handlers before first render and click-test with jobs present.

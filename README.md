@@ -25,7 +25,7 @@ New to Muse? Get it at https://muse.ai/join — referral code `78W4MF` in Settin
 
 - **Home** — In process / Take action / All applications, one-line Gmail or Outlook sync row
 - **Feed** — personalised Strong/Medium-fit shortlist; already-applied roles kept out
-- **Kit** — résumé versions and standard answers, one-tap copy
+- **Kit** — multiple résumé versions (your own labels, original filenames kept on download, one default, pick the version sent on each application) and standard answers, one-tap copy
 - **How to use** and **Settings**
 
 ## After installing
